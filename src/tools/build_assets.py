@@ -248,6 +248,18 @@ REGION = {
     "冰凌花": "星屿", "百子莲": "星屿", "美人蕉": "星屿",
 }
 
+# 5×5 成品花田：只放“不再当父本”的最终产物（25 个）。
+# 排布规则：第 1~3 行是星屿（15 个，前两行每列一个品种，第 3 行美人蕉 2 + 马齿苋 3），
+# 第 4 行禾夏（百合 2 + 雏菊 1 + 月季 2），第 5 行塔法（帝王 2 + 向日葵 1 + 朱顶红 2）。
+# 每项是 (品种, 该品种里的第几号组合)，最终产物由 combos_of() 反查，写死名字容易打错。
+FINAL_GRID = [
+    [("小丽花", 2), ("风铃草", 2), ("冰凌花", 0), ("百子莲", 2), ("紫罗兰", 3)],
+    [("小丽花", 3), ("风铃草", 3), ("冰凌花", 3), ("百子莲", 3), ("紫罗兰", 4)],
+    [("美人蕉", 2), ("美人蕉", 3), ("大花马齿苋", 1), ("大花马齿苋", 3), ("大花马齿苋", 4)],
+    [("百合花", 0), ("百合花", 2), ("雏菊", 2), ("月季", 1), ("月季", 2)],
+    [("帝王花", 0), ("帝王花", 2), ("向日葵", 2), ("朱顶红", 0), ("朱顶红", 2)],
+]
+
 GRID = [
     [("小丽花", 0), ("小丽花", 1), ("紫罗兰", 0), ("大花马齿苋", 0), ("美人蕉", 0), ("美人蕉", 1)],
     [("小丽花", 2), ("小丽花", 3), ("紫罗兰", 1), ("大花马齿苋", 1), ("美人蕉", 2), ("美人蕉", 3)],
@@ -299,16 +311,39 @@ def main():
             cells.append({"r": r, "col": c, "sp": sp, "idx": idx,
                           "a": a, "b": b, "res": cc})
 
+    # 最终产物 = 从没被当作父本用过的花色；它们的格子种完就不用再留种了
+    used = set()
+    for c in cells:
+        used.add(c["a"])
+        used.add(c["b"])
+    finals = {c["res"] for c in cells if c["res"] not in used}
+
+    # 5×5 成品花田（校验：不多不少，正好覆盖 25 个最终产物）
+    by_key = {(c["sp"], c["idx"]): c for c in cells}
+    final_cells = []
+    for r, row in enumerate(FINAL_GRID):
+        for col, (sp, idx) in enumerate(row):
+            src = by_key[(sp, idx)]
+            name = src["res"]
+            if name not in finals:
+                raise RuntimeError("成品花田里放了还要继续杂交的花：%s（%s）" % (name, sp))
+            final_cells.append({"r": r, "col": col, "sp": sp, "idx": idx, "name": name,
+                                "fromR": src["r"], "fromCol": src["col"]})
+    placed = {f["name"] for f in final_cells}
+    if placed != finals:
+        raise RuntimeError("成品花田漏了：%s；多了：%s" % (finals - placed, placed - finals))
+
     species = [{"name": sp, "region": REGION[sp], "fill": SPECIES_STYLE[sp][0], "line": SPECIES_STYLE[sp][1],
                 "count": len(combos[sp])} for sp in combos]
 
     data = {"version": 1, "rows": 8, "cols": 6,
-            "species": species, "flowers": flowers, "cells": cells}
+            "finalRows": 5, "finalCols": 5,
+            "species": species, "flowers": flowers, "cells": cells, "finals": final_cells}
     js = "/* 由 tools/build_assets.py 自动生成，请勿手改 */\nwindow.FLOWER_DATA = " + \
          json.dumps(data, ensure_ascii=False, indent=1) + ";\n"
     with open(os.path.join(OUT, "data.js"), "w", encoding="utf-8") as f:
         f.write(js)
-    print("图标", len(order), "个；格子", len(cells), "个；data.js 已生成")
+    print("图标", len(order), "个；格子", len(cells), "个；最终产物", len(final_cells), "个；data.js 已生成")
 
 
 if __name__ == "__main__":

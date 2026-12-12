@@ -3,6 +3,8 @@ window.FLOWER_DATA = {
  "version": 1,
  "rows": 8,
  "cols": 6,
+ "finalRows": 5,
+ "finalCols": 5,
  "species": [
   {
    "name": "小丽花",
@@ -878,6 +880,233 @@ window.FLOWER_DATA = {
    "a": "雀黄朱顶红",
    "b": "雀黄朱顶红",
    "res": "青夏朱顶红"
+  }
+ ],
+ "finals": [
+  {
+   "r": 0,
+   "col": 0,
+   "sp": "小丽花",
+   "idx": 2,
+   "name": "嫣紫小丽花",
+   "fromR": 1,
+   "fromCol": 0
+  },
+  {
+   "r": 0,
+   "col": 1,
+   "sp": "风铃草",
+   "idx": 2,
+   "name": "绯粉风铃草",
+   "fromR": 3,
+   "fromCol": 0
+  },
+  {
+   "r": 0,
+   "col": 2,
+   "sp": "冰凌花",
+   "idx": 0,
+   "name": "奶桃冰凌花",
+   "fromR": 4,
+   "fromCol": 0
+  },
+  {
+   "r": 0,
+   "col": 3,
+   "sp": "百子莲",
+   "idx": 2,
+   "name": "摇蓝百子莲",
+   "fromR": 7,
+   "fromCol": 0
+  },
+  {
+   "r": 0,
+   "col": 4,
+   "sp": "紫罗兰",
+   "idx": 3,
+   "name": "黑绒紫罗兰",
+   "fromR": 3,
+   "fromCol": 2
+  },
+  {
+   "r": 1,
+   "col": 0,
+   "sp": "小丽花",
+   "idx": 3,
+   "name": "奶桃小丽花",
+   "fromR": 1,
+   "fromCol": 1
+  },
+  {
+   "r": 1,
+   "col": 1,
+   "sp": "风铃草",
+   "idx": 3,
+   "name": "星漫风铃草",
+   "fromR": 3,
+   "fromCol": 1
+  },
+  {
+   "r": 1,
+   "col": 2,
+   "sp": "冰凌花",
+   "idx": 3,
+   "name": "寒霜冰凌花",
+   "fromR": 5,
+   "fromCol": 1
+  },
+  {
+   "r": 1,
+   "col": 3,
+   "sp": "百子莲",
+   "idx": 3,
+   "name": "黑绒百子莲",
+   "fromR": 7,
+   "fromCol": 1
+  },
+  {
+   "r": 1,
+   "col": 4,
+   "sp": "紫罗兰",
+   "idx": 4,
+   "name": "星什紫罗兰",
+   "fromR": 4,
+   "fromCol": 2
+  },
+  {
+   "r": 2,
+   "col": 0,
+   "sp": "美人蕉",
+   "idx": 2,
+   "name": "玉金美人蕉",
+   "fromR": 1,
+   "fromCol": 4
+  },
+  {
+   "r": 2,
+   "col": 1,
+   "sp": "美人蕉",
+   "idx": 3,
+   "name": "香槟美人蕉",
+   "fromR": 1,
+   "fromCol": 5
+  },
+  {
+   "r": 2,
+   "col": 2,
+   "sp": "大花马齿苋",
+   "idx": 1,
+   "name": "炽橙大花马齿苋",
+   "fromR": 1,
+   "fromCol": 3
+  },
+  {
+   "r": 2,
+   "col": 3,
+   "sp": "大花马齿苋",
+   "idx": 3,
+   "name": "炽霞大花马齿苋",
+   "fromR": 3,
+   "fromCol": 3
+  },
+  {
+   "r": 2,
+   "col": 4,
+   "sp": "大花马齿苋",
+   "idx": 4,
+   "name": "霞粉大花马齿苋",
+   "fromR": 4,
+   "fromCol": 3
+  },
+  {
+   "r": 3,
+   "col": 0,
+   "sp": "百合花",
+   "idx": 0,
+   "name": "灿黄百合",
+   "fromR": 2,
+   "fromCol": 4
+  },
+  {
+   "r": 3,
+   "col": 1,
+   "sp": "百合花",
+   "idx": 2,
+   "name": "黑绒百合",
+   "fromR": 4,
+   "fromCol": 4
+  },
+  {
+   "r": 3,
+   "col": 2,
+   "sp": "雏菊",
+   "idx": 2,
+   "name": "堇紫雏菊",
+   "fromR": 7,
+   "fromCol": 2
+  },
+  {
+   "r": 3,
+   "col": 3,
+   "sp": "月季",
+   "idx": 1,
+   "name": "奶黄月季",
+   "fromR": 6,
+   "fromCol": 3
+  },
+  {
+   "r": 3,
+   "col": 4,
+   "sp": "月季",
+   "idx": 2,
+   "name": "黑绒月季",
+   "fromR": 7,
+   "fromCol": 3
+  },
+  {
+   "r": 4,
+   "col": 0,
+   "sp": "帝王花",
+   "idx": 0,
+   "name": "奶桃帝王花",
+   "fromR": 2,
+   "fromCol": 5
+  },
+  {
+   "r": 4,
+   "col": 1,
+   "sp": "帝王花",
+   "idx": 2,
+   "name": "炽霞帝王花",
+   "fromR": 4,
+   "fromCol": 5
+  },
+  {
+   "r": 4,
+   "col": 2,
+   "sp": "向日葵",
+   "idx": 2,
+   "name": "淡粉向日葵",
+   "fromR": 7,
+   "fromCol": 4
+  },
+  {
+   "r": 4,
+   "col": 3,
+   "sp": "朱顶红",
+   "idx": 0,
+   "name": "奶桃朱顶红",
+   "fromR": 5,
+   "fromCol": 5
+  },
+  {
+   "r": 4,
+   "col": 4,
+   "sp": "朱顶红",
+   "idx": 2,
+   "name": "青夏朱顶红",
+   "fromR": 7,
+   "fromCol": 5
   }
  ]
 };

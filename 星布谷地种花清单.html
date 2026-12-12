@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  星布谷地 · 48 组合种花清单（单文件版）
+  星布谷地 · 种花清单（单文件版）
   CSS / JS / 87 个图标全部内联，双击即可打开，不用联网。
   进度保存在打开它的那个浏览器里；换电脑前记得「导出存档」。
 -->
@@ -9,7 +9,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>星布谷地 · 48 组合种花清单</title>
+<title>星布谷地 · 种花清单（48 组合 + 25 成品）</title>
 <style>
 :root {
   --bg: #f7f2e8;
@@ -403,6 +403,64 @@ html, body {
   padding: 6px 0;
 }
 
+/* ---------- 成品花田（25 种最终产物） ---------- */
+.harvest {
+  margin-top: 12px;
+}
+
+.harvest .stats-head h2 { color: #4a6b3f; }
+
+.hcount {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.grid5-wrap { overflow-x: auto; }
+
+.grid5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 1000px;
+  padding-bottom: 4px;
+}
+
+.fcell { padding: 7px 9px 9px; }
+
+.fcell .fbody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fcell .chip {
+  width: 44px;
+  height: 44px;
+}
+
+.fcell .cbs {
+  margin-top: 6px;
+  gap: 6px;
+}
+
+.fcell .fname {
+  margin-top: 5px;
+  font-size: 11px;
+  line-height: 1.25;
+  min-height: 0;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.fcell.done {
+  border-color: var(--ok);
+  background: #f2f8f1;
+  box-shadow: inset 0 0 0 1px rgba(79, 138, 91, .18);
+}
+
 /* ---------- 页脚 ---------- */
 .foot {
   padding: 10px clamp(14px, 3vw, 32px) 34px;
@@ -448,6 +506,8 @@ html, body {
   .topbar, .statusbar, .foot, .toast { display: none; }
   .grid-wrap { overflow: visible; }
   .grid { min-width: 0; }
+  .grid5-wrap { overflow: visible; }
+  .grid5 { min-width: 0; }
   .cell { break-inside: avoid; }
 }
 </style>
@@ -457,7 +517,7 @@ html, body {
 <header class="topbar">
   <div class="brand">
     <h1>星布谷地 · 种花清单</h1>
-    <p class="sub">13 种花 · 48 个杂交组合 · 8 行 × 6 列 · 每格 4 株（两个父本各 2 株）· 禾夏 3 / 塔法 3 / 星屿 7</p>
+    <p class="sub">13 种花 · 48 个杂交组合 · 8 行 × 6 列 · 每格 4 株（两个父本各 2 株）· 禾夏 3 / 塔法 3 / 星屿 7 · 25 种成品花</p>
   </div>
   <div class="actions">
     <button id="btn-export" class="btn">导出存档</button>
@@ -491,8 +551,20 @@ html, body {
   <div id="shortfall" class="shortfall"></div>
 </section>
 
+<section class="stats harvest" id="harvest">
+  <div class="stats-head">
+    <h2>成品花田 · 25 种最终产物</h2>
+    <span class="hint">这些花只收不再当父本 · 每种留 4 朵（收满就打勾）</span>
+    <span class="hcount" id="harvest-count">已收 0 / 100 朵 · 收满 0 / 25 种</span>
+  </div>
+  <div class="grid5-wrap">
+    <div id="grid5" class="grid5" aria-label="25 种最终产物的收获清单"></div>
+  </div>
+</section>
+
 <footer class="foot">
   <p>勾选 = 已经把这株种下去了；一个组合要把父本 A 两株、父本 B 两株都种上，收花后再去种下一格。</p>
+  <p>成品花田 = 只需要种一次、收够 4 朵就好的最终花色；上面 48 格里它们都是「=」右边那朵。鼠标悬停格子能看到它来自哪一格。</p>
   <p>进度只存在这台电脑的浏览器里（localStorage）。换电脑、清缓存、换浏览器之前，记得先「导出存档」。</p>
 </footer>
 
@@ -504,6 +576,8 @@ window.FLOWER_DATA = {
  "version": 1,
  "rows": 8,
  "cols": 6,
+ "finalRows": 5,
+ "finalCols": 5,
  "species": [
   {
    "name": "小丽花",
@@ -1380,6 +1454,233 @@ window.FLOWER_DATA = {
    "b": "雀黄朱顶红",
    "res": "青夏朱顶红"
   }
+ ],
+ "finals": [
+  {
+   "r": 0,
+   "col": 0,
+   "sp": "小丽花",
+   "idx": 2,
+   "name": "嫣紫小丽花",
+   "fromR": 1,
+   "fromCol": 0
+  },
+  {
+   "r": 0,
+   "col": 1,
+   "sp": "风铃草",
+   "idx": 2,
+   "name": "绯粉风铃草",
+   "fromR": 3,
+   "fromCol": 0
+  },
+  {
+   "r": 0,
+   "col": 2,
+   "sp": "冰凌花",
+   "idx": 0,
+   "name": "奶桃冰凌花",
+   "fromR": 4,
+   "fromCol": 0
+  },
+  {
+   "r": 0,
+   "col": 3,
+   "sp": "百子莲",
+   "idx": 2,
+   "name": "摇蓝百子莲",
+   "fromR": 7,
+   "fromCol": 0
+  },
+  {
+   "r": 0,
+   "col": 4,
+   "sp": "紫罗兰",
+   "idx": 3,
+   "name": "黑绒紫罗兰",
+   "fromR": 3,
+   "fromCol": 2
+  },
+  {
+   "r": 1,
+   "col": 0,
+   "sp": "小丽花",
+   "idx": 3,
+   "name": "奶桃小丽花",
+   "fromR": 1,
+   "fromCol": 1
+  },
+  {
+   "r": 1,
+   "col": 1,
+   "sp": "风铃草",
+   "idx": 3,
+   "name": "星漫风铃草",
+   "fromR": 3,
+   "fromCol": 1
+  },
+  {
+   "r": 1,
+   "col": 2,
+   "sp": "冰凌花",
+   "idx": 3,
+   "name": "寒霜冰凌花",
+   "fromR": 5,
+   "fromCol": 1
+  },
+  {
+   "r": 1,
+   "col": 3,
+   "sp": "百子莲",
+   "idx": 3,
+   "name": "黑绒百子莲",
+   "fromR": 7,
+   "fromCol": 1
+  },
+  {
+   "r": 1,
+   "col": 4,
+   "sp": "紫罗兰",
+   "idx": 4,
+   "name": "星什紫罗兰",
+   "fromR": 4,
+   "fromCol": 2
+  },
+  {
+   "r": 2,
+   "col": 0,
+   "sp": "美人蕉",
+   "idx": 2,
+   "name": "玉金美人蕉",
+   "fromR": 1,
+   "fromCol": 4
+  },
+  {
+   "r": 2,
+   "col": 1,
+   "sp": "美人蕉",
+   "idx": 3,
+   "name": "香槟美人蕉",
+   "fromR": 1,
+   "fromCol": 5
+  },
+  {
+   "r": 2,
+   "col": 2,
+   "sp": "大花马齿苋",
+   "idx": 1,
+   "name": "炽橙大花马齿苋",
+   "fromR": 1,
+   "fromCol": 3
+  },
+  {
+   "r": 2,
+   "col": 3,
+   "sp": "大花马齿苋",
+   "idx": 3,
+   "name": "炽霞大花马齿苋",
+   "fromR": 3,
+   "fromCol": 3
+  },
+  {
+   "r": 2,
+   "col": 4,
+   "sp": "大花马齿苋",
+   "idx": 4,
+   "name": "霞粉大花马齿苋",
+   "fromR": 4,
+   "fromCol": 3
+  },
+  {
+   "r": 3,
+   "col": 0,
+   "sp": "百合花",
+   "idx": 0,
+   "name": "灿黄百合",
+   "fromR": 2,
+   "fromCol": 4
+  },
+  {
+   "r": 3,
+   "col": 1,
+   "sp": "百合花",
+   "idx": 2,
+   "name": "黑绒百合",
+   "fromR": 4,
+   "fromCol": 4
+  },
+  {
+   "r": 3,
+   "col": 2,
+   "sp": "雏菊",
+   "idx": 2,
+   "name": "堇紫雏菊",
+   "fromR": 7,
+   "fromCol": 2
+  },
+  {
+   "r": 3,
+   "col": 3,
+   "sp": "月季",
+   "idx": 1,
+   "name": "奶黄月季",
+   "fromR": 6,
+   "fromCol": 3
+  },
+  {
+   "r": 3,
+   "col": 4,
+   "sp": "月季",
+   "idx": 2,
+   "name": "黑绒月季",
+   "fromR": 7,
+   "fromCol": 3
+  },
+  {
+   "r": 4,
+   "col": 0,
+   "sp": "帝王花",
+   "idx": 0,
+   "name": "奶桃帝王花",
+   "fromR": 2,
+   "fromCol": 5
+  },
+  {
+   "r": 4,
+   "col": 1,
+   "sp": "帝王花",
+   "idx": 2,
+   "name": "炽霞帝王花",
+   "fromR": 4,
+   "fromCol": 5
+  },
+  {
+   "r": 4,
+   "col": 2,
+   "sp": "向日葵",
+   "idx": 2,
+   "name": "淡粉向日葵",
+   "fromR": 7,
+   "fromCol": 4
+  },
+  {
+   "r": 4,
+   "col": 3,
+   "sp": "朱顶红",
+   "idx": 0,
+   "name": "奶桃朱顶红",
+   "fromR": 5,
+   "fromCol": 5
+  },
+  {
+   "r": 4,
+   "col": 4,
+   "sp": "朱顶红",
+   "idx": 2,
+   "name": "青夏朱顶红",
+   "fromR": 7,
+   "fromCol": 5
+  }
  ]
 };
 
@@ -1394,12 +1695,16 @@ window.FLOWER_DATA = {
   const STORE_KEY = 'xbgd-flower-checklist-v1';
   const CIRCLED = ['①', '②', '③', '④', '⑤', '⑥'];
   const CELLS = D.cells;
+  const FINALS = D.finals || [];          // 25 个最终产物（不再当父本）
   const FLOWERS = D.flowers;
   const SPECIES = new Map(D.species.map(s => [s.name, s]));
   const TOTAL_PLANTS = CELLS.length * 4;
   const TOTAL_CELLS = CELLS.length;
+  const TOTAL_HARVEST = FINALS.length * 4;
 
   const gridEl = document.getElementById('grid');
+  const grid5El = document.getElementById('grid5');
+  const harvestCountEl = document.getElementById('harvest-count');
   const shortfallEl = document.getElementById('shortfall');
   const barEl = document.getElementById('bar-fill');
   const doneEl = document.getElementById('stat-done');
@@ -1409,7 +1714,8 @@ window.FLOWER_DATA = {
   const saveEl = document.getElementById('save-state');
   const toastEl = document.getElementById('toast');
 
-  let state = {};
+  let state = {};        // 48 格的种植进度，key = r-col
+  let harvest = {};      // 25 种成品花的收集进度，key = 花名
   let storageOK = true;
   let saveTimer = null;
 
@@ -1486,6 +1792,39 @@ window.FLOWER_DATA = {
     });
   }
 
+  /* ---------- 成品花田（5×5，每种留 4 朵） ---------- */
+  function finalCellHTML(f) {
+    const sp = SPECIES.get(f.sp) || { fill: '#fffdf8', line: '#c8ac68', region: '' };
+    const rowTip = '第' + (f.fromR + 1) + '行第' + (f.fromCol + 1) + '列的组合产出';
+    return (
+      '<article class="cell fcell" data-fkey="' + f.name + '" title="' + rowTip + '"' +
+      ' style="--fill:' + sp.fill + ';--line:' + sp.line + '">' +
+      '<div class="head">' +
+      '<span class="sp">' + f.sp +
+      '<span class="region">（' + (sp.region || '') + '）</span></span>' +
+      '<span class="idx">' + (CIRCLED[f.idx] || '') + '</span>' +
+      '<span class="spacer"></span>' +
+      '<button class="quick" data-quick="1" title="这一种 4 朵一起勾上 / 取消">全选</button>' +
+      '<span class="prog">0/4</span>' +
+      '</div>' +
+      '<div class="fbody">' +
+      '<div class="chip"><img src="' + icon(f.name) + '" alt="" draggable="false"></div>' +
+      '<div class="cbs">' +
+      [0, 1, 2, 3].map(i =>
+        '<input type="checkbox" data-i="' + i + '" aria-label="第 ' + (i + 1) + ' 朵 ' + f.name + '"' +
+        ' title="第 ' + (i + 1) + ' 朵 ' + f.name + '">').join('') +
+      '</div>' +
+      '<div class="fname result">' + f.name + '</div>' +
+      '</div>' +
+      '</article>'
+    );
+  }
+
+  function buildFinals() {
+    if (!grid5El) return;
+    grid5El.innerHTML = FINALS.map(finalCellHTML).join('');
+  }
+
   /* ---------- 状态 ---------- */
   function applyState() {
     CELLS.forEach(cell => {
@@ -1497,7 +1836,18 @@ window.FLOWER_DATA = {
       });
       paintCell(el, arr);
     });
+    FINALS.forEach(f => {
+      if (!grid5El) return;
+      const el = grid5El.querySelector('[data-fkey="' + f.name + '"]');
+      if (!el) return;
+      const arr = harvest[f.name] || [false, false, false, false];
+      el.querySelectorAll('input[type=checkbox]').forEach(cb => {
+        cb.checked = !!arr[+cb.dataset.i];
+      });
+      paintCell(el, arr);
+    });
     paintTotals();
+    paintHarvestTotals();
   }
 
   function paintCell(el, arr) {
@@ -1526,6 +1876,25 @@ window.FLOWER_DATA = {
     totalEl.textContent = TOTAL_PLANTS;
     barEl.style.width = (plants / TOTAL_PLANTS * 100).toFixed(1) + '%';
     paintShortfall();
+  }
+
+  function countHarvest() {
+    let flowers = 0, kinds = 0;
+    FINALS.forEach(f => {
+      const arr = harvest[f.name];
+      if (!arr) return;
+      const n = arr.filter(Boolean).length;
+      flowers += n;
+      if (n === 4) kinds++;
+    });
+    return { flowers, kinds };
+  }
+
+  function paintHarvestTotals() {
+    if (!harvestCountEl) return;
+    const { flowers, kinds } = countHarvest();
+    harvestCountEl.textContent = '已收 ' + flowers + ' / ' + TOTAL_HARVEST + ' 朵 · 收满 ' +
+      kinds + ' / ' + FINALS.length + ' 种';
   }
 
   /* ---------- 还差的花 ---------- */
@@ -1589,7 +1958,7 @@ window.FLOWER_DATA = {
   function persist(showTime) {
     if (!storageOK) return;
     try {
-      localStorage.setItem(STORE_KEY, JSON.stringify({ v: 1, checks: state, savedAt: Date.now() }));
+      localStorage.setItem(STORE_KEY, JSON.stringify({ v: 1, checks: state, harvest: harvest, savedAt: Date.now() }));
       if (showTime !== false) {
         const d = new Date();
         saveEl.textContent = '已保存 ' + d.toLocaleTimeString('zh-CN', { hour12: false });
@@ -1613,6 +1982,8 @@ window.FLOWER_DATA = {
       if (!raw) return;
       const obj = JSON.parse(raw);
       state = normalize(obj.checks || obj);
+      // 旧存档没有 harvest 字段，读成空即可，不影响 48 格的进度
+      harvest = normalize(obj.harvest || obj.finals || {});
       saveEl.textContent = '已读取上次进度';
       saveEl.classList.add('on');
     } catch (e) {
@@ -1622,16 +1993,16 @@ window.FLOWER_DATA = {
   }
 
   /* ---------- 交互 ---------- */
-  function toggleAll(el) {
-    const k = el.dataset.key;
-    const arr = state[k] || [false, false, false, false];
+  function toggleAll(el, store, k) {
+    const arr = store[k] || [false, false, false, false];
     const all = arr.every(Boolean);
-    if (all) delete state[k];
-    else state[k] = [true, true, true, true];
-    const now = state[k] || [false, false, false, false];
+    if (all) delete store[k];
+    else store[k] = [true, true, true, true];
+    const now = store[k] || [false, false, false, false];
     el.querySelectorAll('input[type=checkbox]').forEach(cb => { cb.checked = !!now[+cb.dataset.i]; });
     paintCell(el, now);
     paintTotals();
+    paintHarvestTotals();
     scheduleSave();
   }
 
@@ -1651,7 +2022,28 @@ window.FLOWER_DATA = {
   gridEl.addEventListener('click', e => {
     const btn = e.target.closest('button.quick');
     if (!btn) return;
-    toggleAll(btn.closest('.cell'));
+    const el = btn.closest('.cell');
+    toggleAll(el, state, el.dataset.key);
+  });
+
+  if (grid5El) grid5El.addEventListener('change', e => {
+    const cb = e.target.closest('input[type=checkbox]');
+    if (!cb) return;
+    const el = cb.closest('.cell');
+    const k = el.dataset.fkey;
+    const arr = harvest[k] || [false, false, false, false];
+    arr[+cb.dataset.i] = cb.checked;
+    if (arr.some(Boolean)) harvest[k] = arr; else delete harvest[k];
+    paintCell(el, arr);
+    paintHarvestTotals();
+    scheduleSave();
+  });
+
+  if (grid5El) grid5El.addEventListener('click', e => {
+    const btn = e.target.closest('button.quick');
+    if (!btn) return;
+    const el = btn.closest('.cell');
+    toggleAll(el, harvest, el.dataset.fkey);
   });
 
   /* ---------- 导入导出 ---------- */
@@ -1671,7 +2063,8 @@ window.FLOWER_DATA = {
       exportedAt: new Date().toISOString(),
       rows: D.rows,
       cols: D.cols,
-      checks: state
+      checks: state,
+      harvest: harvest
     };
     const blob = new Blob([JSON.stringify(payload, null, 1)], { type: 'application/json' });
     const a = document.createElement('a');
@@ -1698,8 +2091,12 @@ window.FLOWER_DATA = {
         const src = obj && obj.checks ? obj.checks : obj;
         if (!src || typeof src !== 'object') throw new Error('不是这个清单的存档');
         const next = normalize(src);
-        if (!confirm('导入会覆盖当前的勾选进度（' + countDone().plants + ' 株 → ' + Object.keys(next).length + ' 个格子有勾选）。确定吗？')) return;
+        const nextH = normalize((obj && (obj.harvest || obj.finals)) || {});
+        if (!confirm('导入会覆盖当前进度（种植 ' + countDone().plants + ' 株 → ' +
+          Object.keys(next).length + ' 格有勾选；成品 ' + countHarvest().flowers + ' 朵 → ' +
+          Object.keys(nextH).length + ' 种有收获）。确定吗？')) return;
         state = next;
+        harvest = nextH;
         applyState();
         persist(true);
         toast('存档已导入');
@@ -1717,9 +2114,10 @@ window.FLOWER_DATA = {
   });
 
   document.getElementById('btn-reset').addEventListener('click', () => {
-    if (!Object.keys(state).length) return toast('现在本来就是空的');
-    if (!confirm('清空所有勾选？这一步不能撤销，建议先「导出存档」。')) return;
+    if (!Object.keys(state).length && !Object.keys(harvest).length) return toast('现在本来就是空的');
+    if (!confirm('清空所有勾选（种植进度 + 成品收获）？这一步不能撤销，建议先「导出存档」。')) return;
     state = {};
+    harvest = {};
     applyState();
     persist(true);
     toast('已清空');
@@ -1730,6 +2128,7 @@ window.FLOWER_DATA = {
     try {
       const obj = JSON.parse(e.newValue);
       state = normalize(obj.checks || obj);
+      harvest = normalize(obj.harvest || obj.finals || {});
       applyState();
       toast('已同步另一个标签页的改动');
     } catch (err) { /* 忽略 */ }
@@ -1738,11 +2137,12 @@ window.FLOWER_DATA = {
   /* ---------- 启动 ---------- */
   buildGrid();
   buildBoxes();
+  buildFinals();
   load();
   applyState();
 
   // 没有存档时给个引导
-  if (!Object.keys(state).length) {
+  if (!Object.keys(state).length && !Object.keys(harvest).length) {
     saveEl.textContent = '勾选后会自动保存在本机';
   }
 })();

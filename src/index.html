@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>星布谷地 · 48 组合种花清单</title>
+<title>星布谷地 · 种花清单（48 组合 + 25 成品）</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,7 +11,7 @@
 <header class="topbar">
   <div class="brand">
     <h1>星布谷地 · 种花清单</h1>
-    <p class="sub">13 种花 · 48 个杂交组合 · 8 行 × 6 列 · 每格 4 株（两个父本各 2 株）· 禾夏 3 / 塔法 3 / 星屿 7</p>
+    <p class="sub">13 种花 · 48 个杂交组合 · 8 行 × 6 列 · 每格 4 株（两个父本各 2 株）· 禾夏 3 / 塔法 3 / 星屿 7 · 25 种成品花</p>
   </div>
   <div class="actions">
     <button id="btn-export" class="btn">导出存档</button>
@@ -45,8 +45,20 @@
   <div id="shortfall" class="shortfall"></div>
 </section>
 
+<section class="stats harvest" id="harvest">
+  <div class="stats-head">
+    <h2>成品花田 · 25 种最终产物</h2>
+    <span class="hint">这些花只收不再当父本 · 每种留 4 朵（收满就打勾）</span>
+    <span class="hcount" id="harvest-count">已收 0 / 100 朵 · 收满 0 / 25 种</span>
+  </div>
+  <div class="grid5-wrap">
+    <div id="grid5" class="grid5" aria-label="25 种最终产物的收获清单"></div>
+  </div>
+</section>
+
 <footer class="foot">
   <p>勾选 = 已经把这株种下去了；一个组合要把父本 A 两株、父本 B 两株都种上，收花后再去种下一格。</p>
+  <p>成品花田 = 只需要种一次、收够 4 朵就好的最终花色；上面 48 格里它们都是「=」右边那朵。鼠标悬停格子能看到它来自哪一格。</p>
   <p>进度只存在这台电脑的浏览器里（localStorage）。换电脑、清缓存、换浏览器之前，记得先「导出存档」。</p>
 </footer>
 

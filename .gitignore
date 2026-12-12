@@ -19,4 +19,7 @@ desktop.ini
 dump*.html
 _test*.html
 _shot*.html
+_*.html
+_*.png
+d.html
 single.png

@@ -390,6 +390,64 @@ html, body {
   padding: 6px 0;
 }
 
+/* ---------- 成品花田（25 种最终产物） ---------- */
+.harvest {
+  margin-top: 12px;
+}
+
+.harvest .stats-head h2 { color: #4a6b3f; }
+
+.hcount {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.grid5-wrap { overflow-x: auto; }
+
+.grid5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 1000px;
+  padding-bottom: 4px;
+}
+
+.fcell { padding: 7px 9px 9px; }
+
+.fcell .fbody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fcell .chip {
+  width: 44px;
+  height: 44px;
+}
+
+.fcell .cbs {
+  margin-top: 6px;
+  gap: 6px;
+}
+
+.fcell .fname {
+  margin-top: 5px;
+  font-size: 11px;
+  line-height: 1.25;
+  min-height: 0;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.fcell.done {
+  border-color: var(--ok);
+  background: #f2f8f1;
+  box-shadow: inset 0 0 0 1px rgba(79, 138, 91, .18);
+}
+
 /* ---------- 页脚 ---------- */
 .foot {
   padding: 10px clamp(14px, 3vw, 32px) 34px;
@@ -435,5 +493,7 @@ html, body {
   .topbar, .statusbar, .foot, .toast { display: none; }
   .grid-wrap { overflow: visible; }
   .grid { min-width: 0; }
+  .grid5-wrap { overflow: visible; }
+  .grid5 { min-width: 0; }
   .cell { break-inside: avoid; }
 }

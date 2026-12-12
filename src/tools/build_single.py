@@ -1,18 +1,18 @@
 # -*- coding: utf-8 -*-
-"""把 checklist/ 打成一个自包含的单文件 HTML（图标转 base64 内联）。
+"""把 src/ 打成一个自包含的单文件 HTML（图标转 base64 内联）。
 
 用法：python build_single.py
-输出：仓库根目录/分享版/星布谷地种花清单_单文件版.html
+输出：仓库根目录/星布谷地种花清单.html（唯一需要分发的文件）
 """
 import base64
 import os
 import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.dirname(HERE)                 # checklist/
+SRC = os.path.dirname(HERE)                 # src/
 ROOT = os.path.dirname(SRC)                 # 星布谷地花朵/
 
-OUT_NAME = "星布谷地种花清单_单文件版.html"
+OUT_NAME = "星布谷地种花清单.html"
 
 
 def read(p):
@@ -47,13 +47,12 @@ def main():
     html = html.replace('<script src="app.js"></script>',
                         "<script>\n" + app + "\n</script>")
 
-    note = ("<!--\n  星布谷地 · 48 组合种花清单（单文件版）\n"
+    note = ("<!--\n  星布谷地 · 种花清单（单文件版）\n"
             "  CSS / JS / 87 个图标全部内联，双击即可打开，不用联网。\n"
             "  进度保存在打开它的那个浏览器里；换电脑前记得「导出存档」。\n-->\n")
     html = html.replace("<!DOCTYPE html>", "<!DOCTYPE html>\n" + note, 1)
 
-    out = os.path.join(ROOT, "分享版", OUT_NAME)
-    os.makedirs(os.path.dirname(out), exist_ok=True)
+    out = os.path.join(ROOT, OUT_NAME)
     with open(out, "w", encoding="utf-8") as f:
         f.write(html)
 
