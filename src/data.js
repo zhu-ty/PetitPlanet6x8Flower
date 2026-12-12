@@ -231,11 +231,11 @@ window.FLOWER_DATA = {
    "icon": "icons/33.png",
    "sp": "紫罗兰"
   },
-  "暗夜紫罗兰": {
+  "嫣夜紫罗兰": {
    "icon": "icons/34.png",
    "sp": "紫罗兰"
   },
-  "黑绒紫罗兰": {
+  "雾绒紫罗兰": {
    "icon": "icons/35.png",
    "sp": "紫罗兰"
   },
@@ -267,7 +267,7 @@ window.FLOWER_DATA = {
    "icon": "icons/42.png",
    "sp": "大花马齿苋"
   },
-  "炽霞大花马齿苋": {
+  "绮霞大花马齿苋": {
    "icon": "icons/43.png",
    "sp": "大花马齿苋"
   },
@@ -407,7 +407,7 @@ window.FLOWER_DATA = {
    "icon": "icons/77.png",
    "sp": "雏菊"
   },
-  "香槟雏菊": {
+  "淡粉雏菊": {
    "icon": "icons/78.png",
    "sp": "雏菊"
   },
@@ -582,7 +582,7 @@ window.FLOWER_DATA = {
    "idx": 2,
    "a": "嫣红紫罗兰",
    "b": "紫罗兰",
-   "res": "暗夜紫罗兰"
+   "res": "嫣夜紫罗兰"
   },
   {
    "r": 2,
@@ -626,7 +626,7 @@ window.FLOWER_DATA = {
    "sp": "风铃草",
    "idx": 3,
    "a": "淡蓝风铃草",
-   "b": "浅粉风铃草",
+   "b": "绯粉风铃草",
    "res": "星漫风铃草"
   },
   {
@@ -634,9 +634,9 @@ window.FLOWER_DATA = {
    "col": 2,
    "sp": "紫罗兰",
    "idx": 3,
-   "a": "暗夜紫罗兰",
-   "b": "暗夜紫罗兰",
-   "res": "黑绒紫罗兰"
+   "a": "嫣夜紫罗兰",
+   "b": "嫣夜紫罗兰",
+   "res": "雾绒紫罗兰"
   },
   {
    "r": 3,
@@ -645,7 +645,7 @@ window.FLOWER_DATA = {
    "idx": 3,
    "a": "奶桃大花马齿苋",
    "b": "黄大花马齿苋",
-   "res": "炽霞大花马齿苋"
+   "res": "绮霞大花马齿苋"
   },
   {
    "r": 3,
@@ -689,7 +689,7 @@ window.FLOWER_DATA = {
    "sp": "紫罗兰",
    "idx": 4,
    "a": "鹅黄紫罗兰",
-   "b": "暗夜紫罗兰",
+   "b": "嫣夜紫罗兰",
    "res": "星什紫罗兰"
   },
   {
@@ -744,7 +744,7 @@ window.FLOWER_DATA = {
    "idx": 0,
    "a": "白雏菊",
    "b": "黄雏菊",
-   "res": "香槟雏菊"
+   "res": "淡粉雏菊"
   },
   {
    "r": 5,
@@ -851,7 +851,7 @@ window.FLOWER_DATA = {
    "sp": "雏菊",
    "idx": 2,
    "a": "青夏雏菊",
-   "b": "香槟雏菊",
+   "b": "淡粉雏菊",
    "res": "堇紫雏菊"
   },
   {
@@ -896,10 +896,10 @@ window.FLOWER_DATA = {
    "r": 0,
    "col": 1,
    "sp": "风铃草",
-   "idx": 2,
-   "name": "绯粉风铃草",
+   "idx": 3,
+   "name": "星漫风铃草",
    "fromR": 3,
-   "fromCol": 0
+   "fromCol": 1
   },
   {
    "r": 0,
@@ -924,7 +924,7 @@ window.FLOWER_DATA = {
    "col": 4,
    "sp": "紫罗兰",
    "idx": 3,
-   "name": "黑绒紫罗兰",
+   "name": "雾绒紫罗兰",
    "fromR": 3,
    "fromCol": 2
   },
@@ -935,15 +935,6 @@ window.FLOWER_DATA = {
    "idx": 3,
    "name": "奶桃小丽花",
    "fromR": 1,
-   "fromCol": 1
-  },
-  {
-   "r": 1,
-   "col": 1,
-   "sp": "风铃草",
-   "idx": 3,
-   "name": "星漫风铃草",
-   "fromR": 3,
    "fromCol": 1
   },
   {
@@ -1005,7 +996,7 @@ window.FLOWER_DATA = {
    "col": 3,
    "sp": "大花马齿苋",
    "idx": 3,
-   "name": "炽霞大花马齿苋",
+   "name": "绮霞大花马齿苋",
    "fromR": 3,
    "fromCol": 3
   },

@@ -110,7 +110,7 @@
     const rowTip = '第' + (f.fromR + 1) + '行第' + (f.fromCol + 1) + '列的组合产出';
     return (
       '<article class="cell fcell" data-fkey="' + f.name + '" title="' + rowTip + '"' +
-      ' style="--fill:' + sp.fill + ';--line:' + sp.line + '">' +
+      ' style="grid-column:' + (f.col + 1) + ';grid-row:' + (f.r + 1) + ';--fill:' + sp.fill + ';--line:' + sp.line + '">' +
       '<div class="head">' +
       '<span class="sp">' + f.sp +
       '<span class="region">（' + (sp.region || '') + '）</span></span>' +
