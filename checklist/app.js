@@ -61,7 +61,8 @@
       '<article class="cell" data-key="' + k + '" data-a="' + cell.a + '" data-b="' + cell.b + '"' +
       ' style="--fill:' + sp.fill + ';--line:' + sp.line + '">' +
       '<div class="head">' +
-      '<span class="sp">' + cell.sp + '</span>' +
+      '<span class="sp">' + cell.sp +
+      '<span class="region">（' + (sp.region || '') + '）</span></span>' +
       '<span class="idx">' + (CIRCLED[cell.idx] || '') + '</span>' +
       '<span class="spacer"></span>' +
       '<button class="quick" data-quick="1" title="本格 4 株一起勾上 / 取消">全选</button>' +
@@ -179,7 +180,8 @@
       if (items.length) {
         html +=
           '<div class="sp-block">' +
-          '<div class="sp-name">' + sp.name + '</div>' +
+          '<div class="sp-name">' + sp.name +
+          '<span class="region">（' + (sp.region || '') + '）</span></div>' +
           '<div class="sp-items">' + items.join('') + '</div>' +
           '</div>';
       }

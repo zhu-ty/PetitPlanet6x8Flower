@@ -152,7 +152,17 @@ html, body {
   margin-bottom: 4px;
 }
 
-.cell .head .sp { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cell .head .sp {
+  white-space: normal;
+  word-break: break-all;
+  min-width: 0;
+}
+
+.cell .head .sp .region {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
 .cell .head .idx { color: var(--line); font-weight: 700; flex-shrink: 0; }
 .cell .head .spacer { flex: 1; }
 
@@ -325,7 +335,7 @@ html, body {
 
 .sp-block {
   display: grid;
-  grid-template-columns: 82px 1fr;
+  grid-template-columns: 118px 1fr;
   gap: 8px;
   align-items: start;
   padding: 6px 0;
@@ -339,9 +349,15 @@ html, body {
   font-weight: 700;
   color: var(--ink);
   padding-top: 4px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  word-break: break-all;
+  line-height: 1.35;
+}
+
+.sp-name .region {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink-3);
 }
 
 .sp-items { display: flex; flex-wrap: wrap; gap: 6px; }

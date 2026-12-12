@@ -226,8 +226,8 @@ def combos_of():
 
 SPECIES_STYLE = {
     "小丽花": ("#f7ecdb", "#cbae84"),
-    "风铃草": ("#e2f0f0", "#8cb2b2"),
-    "冰凌花": ("#e2eef8", "#8cabcf"),
+    "风铃草": ("#d3efec", "#4fa39e"),
+    "冰凌花": ("#cedcf8", "#5f7fc8"),
     "百子莲": ("#e6e6f8", "#9696c8"),
     "紫罗兰": ("#eae2f5", "#a08abe"),
     "大花马齿苋": ("#dff0e7", "#80b29c"),
@@ -238,6 +238,14 @@ SPECIES_STYLE = {
     "朱顶红": ("#fbe3dc", "#d09482"),
     "雏菊": ("#fbf0d2", "#c8ac68"),
     "月季": ("#fbe4e8", "#ce949e"),
+}
+
+# 三种花所属区域（禾夏 / 塔法 是常驻商店，星屿是星海探索旅行带回来的 7 种）
+REGION = {
+    "雏菊": "禾夏", "月季": "禾夏", "百合花": "禾夏",
+    "向日葵": "塔法", "帝王花": "塔法", "朱顶红": "塔法",
+    "小丽花": "星屿", "风铃草": "星屿", "紫罗兰": "星屿", "大花马齿苋": "星屿",
+    "冰凌花": "星屿", "百子莲": "星屿", "美人蕉": "星屿",
 }
 
 GRID = [
@@ -291,7 +299,7 @@ def main():
             cells.append({"r": r, "col": c, "sp": sp, "idx": idx,
                           "a": a, "b": b, "res": cc})
 
-    species = [{"name": sp, "fill": SPECIES_STYLE[sp][0], "line": SPECIES_STYLE[sp][1],
+    species = [{"name": sp, "region": REGION[sp], "fill": SPECIES_STYLE[sp][0], "line": SPECIES_STYLE[sp][1],
                 "count": len(combos[sp])} for sp in combos]
 
     data = {"version": 1, "rows": 8, "cols": 6,

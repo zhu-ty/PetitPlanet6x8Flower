@@ -6,78 +6,91 @@ window.FLOWER_DATA = {
  "species": [
   {
    "name": "小丽花",
+   "region": "星屿",
    "fill": "#f7ecdb",
    "line": "#cbae84",
    "count": 4
   },
   {
    "name": "风铃草",
-   "fill": "#e2f0f0",
-   "line": "#8cb2b2",
+   "region": "星屿",
+   "fill": "#d3efec",
+   "line": "#4fa39e",
    "count": 4
   },
   {
    "name": "冰凌花",
-   "fill": "#e2eef8",
-   "line": "#8cabcf",
+   "region": "星屿",
+   "fill": "#cedcf8",
+   "line": "#5f7fc8",
    "count": 4
   },
   {
    "name": "百子莲",
+   "region": "星屿",
    "fill": "#e6e6f8",
    "line": "#9696c8",
    "count": 4
   },
   {
    "name": "紫罗兰",
+   "region": "星屿",
    "fill": "#eae2f5",
    "line": "#a08abe",
    "count": 5
   },
   {
    "name": "大花马齿苋",
+   "region": "星屿",
    "fill": "#dff0e7",
    "line": "#80b29c",
    "count": 5
   },
   {
    "name": "美人蕉",
+   "region": "星屿",
    "fill": "#fde7d8",
    "line": "#d49c7a",
    "count": 4
   },
   {
    "name": "百合花",
+   "region": "禾夏",
    "fill": "#e6f2de",
    "line": "#90ba84",
    "count": 3
   },
   {
    "name": "帝王花",
+   "region": "塔法",
    "fill": "#f0e4f2",
    "line": "#b08aba",
    "count": 3
   },
   {
    "name": "向日葵",
+   "region": "塔法",
    "fill": "#fae8c8",
    "line": "#cca66a",
    "count": 3
   },
   {
    "name": "朱顶红",
+   "region": "塔法",
    "fill": "#fbe3dc",
    "line": "#d09482",
    "count": 3
   },
   {
    "name": "雏菊",
+   "region": "禾夏",
    "fill": "#fbf0d2",
    "line": "#c8ac68",
    "count": 3
   },
   {
    "name": "月季",
+   "region": "禾夏",
    "fill": "#fbe4e8",
    "line": "#ce949e",
    "count": 3
