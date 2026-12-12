@@ -1,0 +1,7 @@
+# 统一换行处理：仓库内存 LF，检出时按平台自动转换
+* text=auto
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary

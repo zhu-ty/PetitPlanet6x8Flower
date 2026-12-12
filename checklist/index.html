@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星布谷地 · 48 组合种花清单</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>星布谷地 · 种花清单</h1>
+    <p class="sub">13 种花 · 48 个杂交组合 · 8 行 × 6 列 · 每格 4 株（两个父本各 2 株）</p>
+  </div>
+  <div class="actions">
+    <button id="btn-export" class="btn">导出存档</button>
+    <button id="btn-import" class="btn">导入存档</button>
+    <input id="file-import" type="file" accept=".json,application/json" hidden>
+    <button id="btn-reset" class="btn ghost">清空</button>
+  </div>
+</header>
+
+<section class="statusbar">
+  <div class="progress">
+    <div class="bar"><i id="bar-fill"></i></div>
+    <div class="nums">
+      已种 <b id="stat-done">0</b> / <span id="stat-total">192</span> 株
+      <span class="dot">·</span> 种满 <b id="stat-cells">0</b> / 48 格
+      <span class="dot">·</span> 还差 <b id="stat-left">192</b> 株
+    </div>
+  </div>
+  <div class="save-state" id="save-state">进度自动保存在本机浏览器</div>
+</section>
+
+<main class="grid-wrap">
+  <div id="grid" class="grid" aria-label="48 个杂交组合的种植清单"></div>
+</main>
+
+<section class="stats" id="stats">
+  <div class="stats-head">
+    <h2>还差的花</h2>
+    <span class="hint">按品种分组 · 每格的两个父本各需 2 株</span>
+  </div>
+  <div id="shortfall" class="shortfall"></div>
+</section>
+
+<footer class="foot">
+  <p>勾选 = 已经把这株种下去了；一个组合要把父本 A 两株、父本 B 两株都种上，收花后再去种下一格。</p>
+  <p>进度只存在这台电脑的浏览器里（localStorage）。换电脑、清缓存、换浏览器之前，记得先「导出存档」。</p>
+</footer>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

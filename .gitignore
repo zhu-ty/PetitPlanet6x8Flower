@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# 系统 / 编辑器
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# 导出的进度存档、临时压缩包
+星布谷地种花清单_*.json
+*.zip
+*.tmp
+*.log
+
+# 本地测试 / 截图产物
+dump*.html
+_test*.html
+_shot*.html
+single.png
