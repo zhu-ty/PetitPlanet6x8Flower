@@ -284,8 +284,11 @@ def main():
 
     # 2. 统一 2 倍尺寸导出
     os.makedirs(ICON_DIR, exist_ok=True)
+    combos = combos_of()
+    # 杂交花 = 出现在任一组合“结果”里的花色；其余是基础色（商店 / 星屿直接获取，采摘不退化）
+    hybrid = {c for rows in combos.values() for _, _, c in rows}
     order = []
-    for sp, rows in combos_of().items():
+    for sp, rows in combos.items():
         for a, b, c in rows:
             for n in (a, b, c):
                 if n not in order:
@@ -296,9 +299,8 @@ def main():
         big = ic.resize((ic.width * 2, ic.height * 2), Image.LANCZOS)
         fn = f"{i}.png"
         big.save(os.path.join(ICON_DIR, fn), optimize=True)
-        flowers[n] = {"icon": f"icons/{fn}", "sp": None}
+        flowers[n] = {"icon": f"icons/{fn}", "sp": None, "hybrid": n in hybrid}
 
-    combos = combos_of()
     for sp, rows in combos.items():
         for a, b, c in rows:
             for n in (a, b, c):
@@ -318,7 +320,7 @@ def main():
         used.add(c["b"])
     finals = {c["res"] for c in cells if c["res"] not in used}
 
-    # 5×5 成品花田（校验：不多不少，正好覆盖 25 个最终产物）
+    # 5×5 成品花田（校验：不多不少，正好覆盖全部最终产物）
     by_key = {(c["sp"], c["idx"]): c for c in cells}
     final_cells = []
     for r, row in enumerate(FINAL_GRID):

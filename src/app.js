@@ -49,10 +49,20 @@
   }
 
   /* ---------- 渲染网格 ---------- */
+  const isHybrid = n => !!(FLOWERS[n] && FLOWERS[n].hybrid);
+
   function colHTML(name, isResult) {
+    const hybrid = !isResult && isHybrid(name);
+    const tip = isResult
+      ? '产物花：正常采摘，退化后重配即可'
+      : (hybrid ? '杂交花原料：采摘会退化，别摘，留着继续配种'
+                : '基础色原料：可以每天摘 1 朵，不影响杂交');
     return (
       '<div class="col">' +
-      '<div class="chip"><img src="' + icon(name) + '" alt="" draggable="false"></div>' +
+      '<div class="chip' + (hybrid ? ' hybrid' : '') + '" title="' + tip + '">' +
+      '<img src="' + icon(name) + '" alt="" draggable="false">' +
+      (hybrid ? '<span class="keep">勿</span>' : '') +
+      '</div>' +
       '<div class="cbs' + (isResult ? ' placeholder' : '') + '"></div>' +
       '<div class="fname' + (isResult ? ' result' : '') + '">' + name + '</div>' +
       '</div>'
