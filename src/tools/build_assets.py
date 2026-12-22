@@ -216,7 +216,7 @@ def combos_of():
         "百子莲": [("白百子莲", "蓝百子莲", "蓝白百子莲"), ("白百子莲", "紫百子莲", "奶桃百子莲"),
                    ("蓝白百子莲", "白百子莲", "摇蓝百子莲"), ("奶桃百子莲", "紫百子莲", "黑绒百子莲")],
         "美人蕉": [("黄美人蕉", "黄美人蕉", "炽金美人蕉"), ("红美人蕉", "橙美人蕉", "奶桃美人蕉"),
-                   ("炽金美人蕉", "炽金美人蕉", "玉金美人蕉"), ("奶桃美人蕉", "炽金美人蕉", "香槟美人蕉")],
+                   ("炽金美人蕉", "炽金美人蕉", "玉金美人蕉"), ("奶桃美人蕉", "玉金美人蕉", "香槟美人蕉")],
     }
     # 按排布图里的阅读顺序（第 1 列开始）排列，统计区也跟着这个顺序
     order = ["小丽花", "风铃草", "冰凌花", "百子莲", "紫罗兰", "大花马齿苋",
@@ -248,16 +248,16 @@ REGION = {
     "冰凌花": "星屿", "百子莲": "星屿", "美人蕉": "星屿",
 }
 
-# 5×5 成品花田：只放“不再当父本”的最终产物（24 个，空 1 格）。
-# 排布规则：第 1~3 行是星屿（14 个），第 4 行禾夏（5 个），第 5 行塔法（5 个）。
-# 第 2 行第 2 列留空：绯粉风铃草改成星漫的父本后，不再是最终产物。
+# 成品花速查：只列“不再当父本”的最终产物（当前 23 个）。
+# 顺序 = 页面上按品种分组的展示顺序（先星屿，再禾夏，再塔法）。
 # 每项是 (品种, 该品种里的第几号组合)，最终产物由 combos_of() 反查，写死名字容易打错。
-FINAL_GRID = [
-    [("小丽花", 2), ("风铃草", 3), ("冰凌花", 0), ("百子莲", 2), ("紫罗兰", 3)],
-    [("小丽花", 3), None, ("冰凌花", 3), ("百子莲", 3), ("紫罗兰", 4)],
-    [("美人蕉", 2), ("美人蕉", 3), ("大花马齿苋", 1), ("大花马齿苋", 3), ("大花马齿苋", 4)],
-    [("百合花", 0), ("百合花", 2), ("雏菊", 2), ("月季", 1), ("月季", 2)],
-    [("帝王花", 0), ("帝王花", 2), ("向日葵", 2), ("朱顶红", 0), ("朱顶红", 2)],
+FINAL_ORDER = [
+    ("小丽花", 2), ("风铃草", 3), ("冰凌花", 0), ("百子莲", 2), ("紫罗兰", 3),
+    ("小丽花", 3), ("冰凌花", 3), ("百子莲", 3), ("紫罗兰", 4),
+    ("美人蕉", 3),
+    ("大花马齿苋", 1), ("大花马齿苋", 3), ("大花马齿苋", 4),
+    ("百合花", 0), ("百合花", 2), ("雏菊", 2), ("月季", 1), ("月季", 2),
+    ("帝王花", 0), ("帝王花", 2), ("向日葵", 2), ("朱顶红", 0), ("朱顶红", 2),
 ]
 
 GRID = [
@@ -287,6 +287,24 @@ def main():
     combos = combos_of()
     # 杂交花 = 出现在任一组合“结果”里的花色；其余是基础色（商店 / 星屿直接获取，采摘不退化）
     hybrid = {c for rows in combos.values() for _, _, c in rows}
+    # 稀有度：基础色 = 0(白)；子代 = max(亲本) + 1 → 1(蓝) / 2(紫) / 3(金)
+    all_names = {n for rows in combos.values() for t in rows for n in t}
+    quality = {n: 0 for n in all_names if n not in hybrid}
+    changed = True
+    while changed:
+        changed = False
+        for rows in combos.values():
+            for a, b, c in rows:
+                if c in quality:
+                    continue
+                if a in quality and b in quality:
+                    quality[c] = max(quality[a], quality[b]) + 1
+                    changed = True
+    missing = all_names - set(quality)
+    if missing:
+        raise RuntimeError("稀有度推导失败：%s" % missing)
+    if max(quality.values()) > 3:
+        raise RuntimeError("稀有度超过金色：%s" % {n: q for n, q in quality.items() if q > 3})
     order = []
     for sp, rows in combos.items():
         for a, b, c in rows:
@@ -299,7 +317,8 @@ def main():
         big = ic.resize((ic.width * 2, ic.height * 2), Image.LANCZOS)
         fn = f"{i}.png"
         big.save(os.path.join(ICON_DIR, fn), optimize=True)
-        flowers[n] = {"icon": f"icons/{fn}", "sp": None, "hybrid": n in hybrid}
+        flowers[n] = {"icon": f"icons/{fn}", "sp": None, "hybrid": n in hybrid,
+                      "quality": quality[n]}
 
     for sp, rows in combos.items():
         for a, b, c in rows:
@@ -320,29 +339,24 @@ def main():
         used.add(c["b"])
     finals = {c["res"] for c in cells if c["res"] not in used}
 
-    # 5×5 成品花田（校验：不多不少，正好覆盖全部最终产物）
+    # 成品花速查（校验：不多不少，正好覆盖全部最终产物）
     by_key = {(c["sp"], c["idx"]): c for c in cells}
     final_cells = []
-    for r, row in enumerate(FINAL_GRID):
-        for col, item in enumerate(row):
-            if item is None:      # 留空一格（绯粉改当母本后不再占成品位）
-                continue
-            sp, idx = item
-            src = by_key[(sp, idx)]
-            name = src["res"]
-            if name not in finals:
-                raise RuntimeError("成品花田里放了还要继续杂交的花：%s（%s）" % (name, sp))
-            final_cells.append({"r": r, "col": col, "sp": sp, "idx": idx, "name": name,
-                                "fromR": src["r"], "fromCol": src["col"]})
+    for sp, idx in FINAL_ORDER:
+        src = by_key[(sp, idx)]
+        name = src["res"]
+        if name not in finals:
+            raise RuntimeError("成品花速查里放了还要继续杂交的花：%s（%s）" % (name, sp))
+        final_cells.append({"sp": sp, "idx": idx, "name": name,
+                            "fromR": src["r"], "fromCol": src["col"]})
     placed = {f["name"] for f in final_cells}
     if placed != finals:
-        raise RuntimeError("成品花田漏了：%s；多了：%s" % (finals - placed, placed - finals))
+        raise RuntimeError("成品花速查漏了：%s；多了：%s" % (finals - placed, placed - finals))
 
     species = [{"name": sp, "region": REGION[sp], "fill": SPECIES_STYLE[sp][0], "line": SPECIES_STYLE[sp][1],
                 "count": len(combos[sp])} for sp in combos]
 
     data = {"version": 1, "rows": 8, "cols": 6,
-            "finalRows": 5, "finalCols": 5,
             "species": species, "flowers": flowers, "cells": cells, "finals": final_cells}
     js = "/* 由 tools/build_assets.py 自动生成，请勿手改 */\nwindow.FLOWER_DATA = " + \
          json.dumps(data, ensure_ascii=False, indent=1) + ";\n"

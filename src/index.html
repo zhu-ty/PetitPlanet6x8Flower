@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>星布谷地 · 种花清单（48 组合 + 24 成品）</title>
+<title>星布谷地 · 种花清单（48 组合 + 23 成品）</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,7 +11,7 @@
 <header class="topbar">
   <div class="brand">
     <h1>星布谷地 · 种花清单</h1>
-    <p class="sub">13 种花 · 48 个杂交组合 · 8 行 × 6 列 · 每格 4 株（两个父本各 2 株）· 禾夏 3 / 塔法 3 / 星屿 7 · 24 种成品花</p>
+    <p class="sub">13 种花 · 48 个杂交组合 · 8 行 × 6 列 · 每格 4 株（两个父本各 2 株）· 禾夏 3 / 塔法 3 / 星屿 7 · 23 种成品花</p>
   </div>
   <div class="actions">
     <button id="btn-export" class="btn">导出存档</button>
@@ -36,7 +36,8 @@
 <div class="legend">
   <span class="lg"><i class="keep-sample">勿</i> 杂交花原料：别摘，留着继续配种（摘多了会退化）</span>
   <span class="lg">没有「勿」的原料是基础色，可以每天摘 1 朵，不影响杂交</span>
-  <span class="lg">下方成品花田照常采摘，退化后铲掉重配即可</span>
+  <span class="lg">成品花速查里的花：长出来就种到成品区，正常采摘即可</span>
+  <span class="lg lgr"><i class="rar r0"></i>白 不褪色 <i class="rar r1"></i>蓝 7 次 <i class="rar r2"></i>紫 6 次 <i class="rar r3"></i>金 5 次</span>
 </div>
 
 <main class="grid-wrap">
@@ -46,25 +47,22 @@
 <section class="stats" id="stats">
   <div class="stats-head">
     <h2>还差的花</h2>
-    <span class="hint">按品种分组 · 每格的两个父本各需 2 株</span>
+    <span class="hint">按品种分组 · 每格的两个父本各需 2 株 · 空行 = 该品种原料已齐</span>
   </div>
   <div id="shortfall" class="shortfall"></div>
 </section>
 
-<section class="stats harvest" id="harvest">
+<section class="stats finals" id="finals">
   <div class="stats-head">
-    <h2>成品花田 · 24 种最终产物</h2>
-    <span class="hint">这些花只收不再当父本 · 每种留 4 朵（收满就打勾）· 5×5 里空 1 格</span>
-    <span class="hcount" id="harvest-count">已收 0 / 96 朵 · 收满 0 / 24 种</span>
+    <h2>成品花速查 · 23 种</h2>
+    <span class="hint">这些花不再当父本：长出来就种到成品区，正常采摘，褪色后铲掉重配即可</span>
   </div>
-  <div class="grid5-wrap">
-    <div id="grid5" class="grid5" aria-label="24 种最终产物的收获清单"></div>
-  </div>
+  <div id="final-list" class="final-list"></div>
 </section>
 
 <footer class="foot">
   <p>勾选 = 已经把这株种下去了；一个组合要把父本 A 两株、父本 B 两株都种上，收花后再去种下一格。</p>
-  <p>成品花田 = 只需要种一次、收够 4 朵就好的最终花色；上面 48 格里它们都是「=」右边那朵。鼠标悬停格子能看到它来自哪一格。</p>
+  <p>成品花速查 = 23 种「只出一次、不再当原料」的最终花色；上面 48 格里它们都是「=」右边那朵，悬停能看来自哪一格。</p>
   <p>进度只存在这台电脑的浏览器里（localStorage）。换电脑、清缓存、换浏览器之前，记得先「导出存档」。</p>
 </footer>
 

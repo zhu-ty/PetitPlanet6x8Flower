@@ -7,16 +7,17 @@
   const STORE_KEY = 'xbgd-flower-checklist-v1';
   const CIRCLED = ['①', '②', '③', '④', '⑤', '⑥'];
   const CELLS = D.cells;
-  const FINALS = D.finals || [];          // 25 个最终产物（不再当父本）
+  const FINALS = D.finals || [];          // 24 个最终产物（不再当父本）
   const FLOWERS = D.flowers;
   const SPECIES = new Map(D.species.map(s => [s.name, s]));
   const TOTAL_PLANTS = CELLS.length * 4;
-  const TOTAL_CELLS = CELLS.length;
-  const TOTAL_HARVEST = FINALS.length * 4;
+
+  // 稀有度：0 白（基础色，不退化）、1 蓝、2 紫、3 金
+  const QNAME = ['白', '蓝', '紫', '金'];
+  const QPICK = [0, 7, 6, 5];             // 采摘多少次会退化
 
   const gridEl = document.getElementById('grid');
-  const grid5El = document.getElementById('grid5');
-  const harvestCountEl = document.getElementById('harvest-count');
+  const finalsEl = document.getElementById('final-list');
   const shortfallEl = document.getElementById('shortfall');
   const barEl = document.getElementById('bar-fill');
   const doneEl = document.getElementById('stat-done');
@@ -27,7 +28,6 @@
   const toastEl = document.getElementById('toast');
 
   let state = {};        // 48 格的种植进度，key = r-col
-  let harvest = {};      // 25 种成品花的收集进度，key = 花名
   let storageOK = true;
   let saveTimer = null;
 
@@ -35,6 +35,16 @@
   const keyOf = (r, c) => r + '-' + c;
   const icon = n => (FLOWERS[n] ? FLOWERS[n].icon : '');
   const spOf = n => (FLOWERS[n] ? FLOWERS[n].sp : '');
+  const isHybrid = n => !!(FLOWERS[n] && FLOWERS[n].hybrid);
+  const qOf = n => {
+    const f = FLOWERS[n];
+    return f && typeof f.quality === 'number' ? f.quality : 0;
+  };
+  const qName = n => QNAME[qOf(n)] || '白';
+  const qDesc = n => qOf(n) === 0
+    ? '白色（基础色，不褪色）'
+    : qName(n) + '色（摘 ' + QPICK[qOf(n)] + ' 次退化）';
+  const qDot = n => '<i class="rar r' + qOf(n) + '" aria-hidden="true"></i>';
 
   function normalize(src) {
     const out = {};
@@ -49,18 +59,17 @@
   }
 
   /* ---------- 渲染网格 ---------- */
-  const isHybrid = n => !!(FLOWERS[n] && FLOWERS[n].hybrid);
-
   function colHTML(name, isResult) {
     const hybrid = !isResult && isHybrid(name);
-    const tip = isResult
-      ? '产物花：正常采摘，退化后重配即可'
-      : (hybrid ? '杂交花原料：采摘会退化，别摘，留着继续配种'
-                : '基础色原料：可以每天摘 1 朵，不影响杂交');
+    let tip;
+    if (isResult) tip = '产物 · ' + qDesc(name) + '：正常采摘，褪色后重配即可';
+    else if (hybrid) tip = '杂交花原料 · ' + qDesc(name) + '：别摘，留着继续配种';
+    else tip = '基础色原料 · ' + qDesc(name) + '：可以每天摘 1 朵';
     return (
       '<div class="col">' +
       '<div class="chip' + (hybrid ? ' hybrid' : '') + '" title="' + tip + '">' +
       '<img src="' + icon(name) + '" alt="" draggable="false">' +
+      '<i class="rar r' + qOf(name) + '" aria-hidden="true"></i>' +
       (hybrid ? '<span class="keep">勿</span>' : '') +
       '</div>' +
       '<div class="cbs' + (isResult ? ' placeholder' : '') + '"></div>' +
@@ -114,37 +123,32 @@
     });
   }
 
-  /* ---------- 成品花田（5×5，每种留 4 朵） ---------- */
-  function finalCellHTML(f) {
-    const sp = SPECIES.get(f.sp) || { fill: '#fffdf8', line: '#c8ac68', region: '' };
-    const rowTip = '第' + (f.fromR + 1) + '行第' + (f.fromCol + 1) + '列的组合产出';
-    return (
-      '<article class="cell fcell" data-fkey="' + f.name + '" title="' + rowTip + '"' +
-      ' style="grid-column:' + (f.col + 1) + ';grid-row:' + (f.r + 1) + ';--fill:' + sp.fill + ';--line:' + sp.line + '">' +
-      '<div class="head">' +
-      '<span class="sp">' + f.sp +
-      '<span class="region">（' + (sp.region || '') + '）</span></span>' +
-      '<span class="idx">' + (CIRCLED[f.idx] || '') + '</span>' +
-      '<span class="spacer"></span>' +
-      '<button class="quick" data-quick="1" title="这一种 4 朵一起勾上 / 取消">全选</button>' +
-      '<span class="prog">0/4</span>' +
-      '</div>' +
-      '<div class="fbody">' +
-      '<div class="chip"><img src="' + icon(f.name) + '" alt="" draggable="false"></div>' +
-      '<div class="cbs">' +
-      [0, 1, 2, 3].map(i =>
-        '<input type="checkbox" data-i="' + i + '" aria-label="第 ' + (i + 1) + ' 朵 ' + f.name + '"' +
-        ' title="第 ' + (i + 1) + ' 朵 ' + f.name + '">').join('') +
-      '</div>' +
-      '<div class="fname result">' + f.name + '</div>' +
-      '</div>' +
-      '</article>'
-    );
-  }
-
-  function buildFinals() {
-    if (!grid5El) return;
-    grid5El.innerHTML = FINALS.map(finalCellHTML).join('');
+  /* ---------- 成品花速查（静态清单，按品种分组） ---------- */
+  function paintFinals() {
+    if (!finalsEl) return;
+    const bySp = new Map(D.species.map(s => [s.name, []]));
+    FINALS.forEach(f => {
+      if (bySp.has(f.sp)) bySp.get(f.sp).push(f);
+    });
+    finalsEl.innerHTML = D.species.map(sp => {
+      const items = bySp.get(sp.name);
+      if (!items || !items.length) return '';
+      return (
+        '<div class="sp-block">' +
+        '<div class="sp-name">' + sp.name +
+        '<span class="region">（' + (sp.region || '') + '）</span></div>' +
+        '<div class="sp-items">' +
+        items.map(f =>
+          '<span class="item final-item" title="由 第' + (f.fromR + 1) + '行第' + (f.fromCol + 1) +
+          '列 的组合产出 · 稀有度：' + qDesc(f.name) + '">' +
+          '<img src="' + icon(f.name) + '" alt="">' +
+          '<span>' + f.name + '</span>' +
+          '<b class="q q' + qOf(f.name) + '">' + qName(f.name) + '</b>' +
+          '</span>'
+        ).join('') +
+        '</div></div>'
+      );
+    }).join('');
   }
 
   /* ---------- 状态 ---------- */
@@ -158,18 +162,7 @@
       });
       paintCell(el, arr);
     });
-    FINALS.forEach(f => {
-      if (!grid5El) return;
-      const el = grid5El.querySelector('[data-fkey="' + f.name + '"]');
-      if (!el) return;
-      const arr = harvest[f.name] || [false, false, false, false];
-      el.querySelectorAll('input[type=checkbox]').forEach(cb => {
-        cb.checked = !!arr[+cb.dataset.i];
-      });
-      paintCell(el, arr);
-    });
     paintTotals();
-    paintHarvestTotals();
   }
 
   function paintCell(el, arr) {
@@ -200,26 +193,7 @@
     paintShortfall();
   }
 
-  function countHarvest() {
-    let flowers = 0, kinds = 0;
-    FINALS.forEach(f => {
-      const arr = harvest[f.name];
-      if (!arr) return;
-      const n = arr.filter(Boolean).length;
-      flowers += n;
-      if (n === 4) kinds++;
-    });
-    return { flowers, kinds };
-  }
-
-  function paintHarvestTotals() {
-    if (!harvestCountEl) return;
-    const { flowers, kinds } = countHarvest();
-    harvestCountEl.textContent = '已收 ' + flowers + ' / ' + TOTAL_HARVEST + ' 朵 · 收满 ' +
-      kinds + ' / ' + FINALS.length + ' 种';
-  }
-
-  /* ---------- 还差的花 ---------- */
+  /* ---------- 还差的花（每个品种都保留一行，空行也有意义） ---------- */
   function paintShortfall() {
     const need = new Map();
     const add = (n, k, v) => {
@@ -239,35 +213,30 @@
     });
 
     let html = '';
-    let anyLeft = false;
-
     D.species.forEach(sp => {
       const items = [];
       need.forEach((v, name) => {
         if (spOf(name) !== sp.name) return;
         const left = v.need - v.done;
         if (left > 0) {
-          anyLeft = true;
           items.push(
-            '<span class="item" title="共需 ' + v.need + ' 株，已种 ' + v.done + ' 株">' +
-            '<img src="' + icon(name) + '" alt="">' +
+            '<span class="item" title="共需 ' + v.need + ' 株，已种 ' + v.done + ' 株 · 稀有度：' + qDesc(name) + '">' +
+            '<img src="' + icon(name) + '" alt="">' + qDot(name) +
             '<span>' + name + '</span><b>×' + left + '</b></span>'
           );
         }
       });
-      if (items.length) {
-        html +=
-          '<div class="sp-block">' +
-          '<div class="sp-name">' + sp.name +
-          '<span class="region">（' + (sp.region || '') + '）</span></div>' +
-          '<div class="sp-items">' + items.join('') + '</div>' +
-          '</div>';
-      }
+      html +=
+        '<div class="sp-block' + (items.length ? '' : ' is-empty') + '">' +
+        '<div class="sp-name">' + sp.name +
+        '<span class="region">（' + (sp.region || '') + '）</span></div>' +
+        '<div class="sp-items">' +
+        (items.length
+          ? items.join('')
+          : '<span class="sp-empty">空 · 原料已齐，新花可随便收</span>') +
+        '</div>' +
+        '</div>';
     });
-
-    if (!anyLeft) {
-      html = '<div class="empty">🎉 192 株全部种上了，48 个组合也都种满了。</div>';
-    }
     shortfallEl.innerHTML = html;
   }
 
@@ -280,7 +249,8 @@
   function persist(showTime) {
     if (!storageOK) return;
     try {
-      localStorage.setItem(STORE_KEY, JSON.stringify({ v: 1, checks: state, harvest: harvest, savedAt: Date.now() }));
+      // 成品区改成了静态清单，不再有 harvest；旧存档里的 harvest 字段会被忽略
+      localStorage.setItem(STORE_KEY, JSON.stringify({ v: 1, checks: state, savedAt: Date.now() }));
       if (showTime !== false) {
         const d = new Date();
         saveEl.textContent = '已保存 ' + d.toLocaleTimeString('zh-CN', { hour12: false });
@@ -304,8 +274,6 @@
       if (!raw) return;
       const obj = JSON.parse(raw);
       state = normalize(obj.checks || obj);
-      // 旧存档没有 harvest 字段，读成空即可，不影响 48 格的进度
-      harvest = normalize(obj.harvest || obj.finals || {});
       saveEl.textContent = '已读取上次进度';
       saveEl.classList.add('on');
     } catch (e) {
@@ -315,16 +283,15 @@
   }
 
   /* ---------- 交互 ---------- */
-  function toggleAll(el, store, k) {
-    const arr = store[k] || [false, false, false, false];
-    const all = arr.every(Boolean);
-    if (all) delete store[k];
-    else store[k] = [true, true, true, true];
-    const now = store[k] || [false, false, false, false];
+  function toggleAll(el) {
+    const k = el.dataset.key;
+    const arr = state[k] || [false, false, false, false];
+    if (arr.every(Boolean)) delete state[k];
+    else state[k] = [true, true, true, true];
+    const now = state[k] || [false, false, false, false];
     el.querySelectorAll('input[type=checkbox]').forEach(cb => { cb.checked = !!now[+cb.dataset.i]; });
     paintCell(el, now);
     paintTotals();
-    paintHarvestTotals();
     scheduleSave();
   }
 
@@ -344,28 +311,7 @@
   gridEl.addEventListener('click', e => {
     const btn = e.target.closest('button.quick');
     if (!btn) return;
-    const el = btn.closest('.cell');
-    toggleAll(el, state, el.dataset.key);
-  });
-
-  if (grid5El) grid5El.addEventListener('change', e => {
-    const cb = e.target.closest('input[type=checkbox]');
-    if (!cb) return;
-    const el = cb.closest('.cell');
-    const k = el.dataset.fkey;
-    const arr = harvest[k] || [false, false, false, false];
-    arr[+cb.dataset.i] = cb.checked;
-    if (arr.some(Boolean)) harvest[k] = arr; else delete harvest[k];
-    paintCell(el, arr);
-    paintHarvestTotals();
-    scheduleSave();
-  });
-
-  if (grid5El) grid5El.addEventListener('click', e => {
-    const btn = e.target.closest('button.quick');
-    if (!btn) return;
-    const el = btn.closest('.cell');
-    toggleAll(el, harvest, el.dataset.fkey);
+    toggleAll(btn.closest('.cell'));
   });
 
   /* ---------- 导入导出 ---------- */
@@ -385,8 +331,7 @@
       exportedAt: new Date().toISOString(),
       rows: D.rows,
       cols: D.cols,
-      checks: state,
-      harvest: harvest
+      checks: state
     };
     const blob = new Blob([JSON.stringify(payload, null, 1)], { type: 'application/json' });
     const a = document.createElement('a');
@@ -413,12 +358,9 @@
         const src = obj && obj.checks ? obj.checks : obj;
         if (!src || typeof src !== 'object') throw new Error('不是这个清单的存档');
         const next = normalize(src);
-        const nextH = normalize((obj && (obj.harvest || obj.finals)) || {});
-        if (!confirm('导入会覆盖当前进度（种植 ' + countDone().plants + ' 株 → ' +
-          Object.keys(next).length + ' 格有勾选；成品 ' + countHarvest().flowers + ' 朵 → ' +
-          Object.keys(nextH).length + ' 种有收获）。确定吗？')) return;
+        if (!confirm('导入会覆盖当前的种植进度（' + countDone().plants + ' 株 → ' +
+          Object.keys(next).length + ' 个格子有勾选）。确定吗？')) return;
         state = next;
-        harvest = nextH;
         applyState();
         persist(true);
         toast('存档已导入');
@@ -436,10 +378,9 @@
   });
 
   document.getElementById('btn-reset').addEventListener('click', () => {
-    if (!Object.keys(state).length && !Object.keys(harvest).length) return toast('现在本来就是空的');
-    if (!confirm('清空所有勾选（种植进度 + 成品收获）？这一步不能撤销，建议先「导出存档」。')) return;
+    if (!Object.keys(state).length) return toast('现在本来就是空的');
+    if (!confirm('清空所有勾选？这一步不能撤销，建议先「导出存档」。')) return;
     state = {};
-    harvest = {};
     applyState();
     persist(true);
     toast('已清空');
@@ -450,7 +391,6 @@
     try {
       const obj = JSON.parse(e.newValue);
       state = normalize(obj.checks || obj);
-      harvest = normalize(obj.harvest || obj.finals || {});
       applyState();
       toast('已同步另一个标签页的改动');
     } catch (err) { /* 忽略 */ }
@@ -459,12 +399,12 @@
   /* ---------- 启动 ---------- */
   buildGrid();
   buildBoxes();
-  buildFinals();
+  paintFinals();
   load();
   applyState();
 
   // 没有存档时给个引导
-  if (!Object.keys(state).length && !Object.keys(harvest).length) {
+  if (!Object.keys(state).length) {
     saveEl.textContent = '勾选后会自动保存在本机';
   }
 })();

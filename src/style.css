@@ -161,6 +161,34 @@ html, body {
 
 .chip.hybrid { border-color: #d9a578; }
 
+/* 稀有度圆点：白 / 蓝 / 紫 / 金 */
+.rar {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px rgba(90, 70, 50, .28);
+}
+
+.rar.r0 { background: #fff; }
+.rar.r1 { background: #6f9bd1; }
+.rar.r2 { background: #9a7bc8; }
+.rar.r3 { background: #d9a441; }
+
+.chip .rar {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  box-shadow: 0 0 0 1.5px #faf4e8, 0 0 0 2.5px rgba(90, 70, 50, .18);
+  pointer-events: none;
+}
+
+.item .rar { width: 8px; height: 8px; }
+.lgr .rar { width: 10px; height: 10px; }
+
 /* ---------- 网格 ---------- */
 .grid-wrap {
   padding: 4px clamp(14px, 3vw, 32px) 8px;
@@ -431,68 +459,35 @@ html, body {
 
 .item b { color: var(--ink); font-variant-numeric: tabular-nums; }
 
-.empty {
-  font-size: 13px;
-  color: var(--ok);
-  padding: 6px 0;
-}
+/* ---------- 成品花速查 ---------- */
+.finals { margin-top: 12px; }
 
-/* ---------- 成品花田（25 种最终产物） ---------- */
-.harvest {
-  margin-top: 12px;
-}
+.finals .stats-head h2 { color: #4a6b3f; }
 
-.harvest .stats-head h2 { color: #4a6b3f; }
+.final-item { cursor: default; }
 
-.hcount {
-  margin-left: auto;
-  font-size: 12px;
-  color: var(--ink-2);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.grid5-wrap { overflow-x: auto; }
-
-.grid5 {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
-  min-width: 1000px;
-  padding-bottom: 4px;
-}
-
-.fcell { padding: 7px 9px 9px; }
-
-.fcell .fbody {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.fcell .chip {
-  width: 44px;
-  height: 44px;
-}
-
-.fcell .cbs {
-  margin-top: 6px;
-  gap: 6px;
-}
-
-.fcell .fname {
-  margin-top: 5px;
-  font-size: 11px;
-  line-height: 1.25;
-  min-height: 0;
-  color: var(--ink);
+.final-item .q {
+  margin-left: 1px;
+  padding: 2px 5px;
+  border-radius: 5px;
+  font-size: 10px;
   font-weight: 700;
+  color: #fff;
+  background: #8b8b8b;
 }
 
-.fcell.done {
-  border-color: var(--ok);
-  background: #f2f8f1;
-  box-shadow: inset 0 0 0 1px rgba(79, 138, 91, .18);
+.q.q0 { background: #efe6d6; color: #7b6552; box-shadow: inset 0 0 0 1px #e0d2be; }
+.q.q1 { background: #6f9bd1; }
+.q.q2 { background: #9a7bc8; }
+.q.q3 { background: #d9a441; }
+
+/* 空行 = 该品种的原料已经凑齐 */
+.sp-block.is-empty .sp-name { color: var(--ink-2); }
+
+.sp-empty {
+  font-size: 12px;
+  color: var(--ok);
+  padding-top: 4px;
 }
 
 /* ---------- 页脚 ---------- */
@@ -540,7 +535,5 @@ html, body {
   .topbar, .statusbar, .foot, .toast { display: none; }
   .grid-wrap { overflow: visible; }
   .grid { min-width: 0; }
-  .grid5-wrap { overflow: visible; }
-  .grid5 { min-width: 0; }
   .cell { break-inside: avoid; }
 }

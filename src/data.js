@@ -3,8 +3,6 @@ window.FLOWER_DATA = {
  "version": 1,
  "rows": 8,
  "cols": 6,
- "finalRows": 5,
- "finalCols": 5,
  "species": [
   {
    "name": "小丽花",
@@ -102,437 +100,524 @@ window.FLOWER_DATA = {
   "黄小丽花": {
    "icon": "icons/1.png",
    "sp": "小丽花",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "橙小丽花": {
    "icon": "icons/2.png",
    "sp": "小丽花",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "淡粉小丽花": {
    "icon": "icons/3.png",
    "sp": "小丽花",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "青小丽花": {
    "icon": "icons/4.png",
    "sp": "小丽花",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "奶黄小丽花": {
    "icon": "icons/5.png",
    "sp": "小丽花",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "嫣紫小丽花": {
    "icon": "icons/6.png",
    "sp": "小丽花",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 2
   },
   "奶桃小丽花": {
    "icon": "icons/7.png",
    "sp": "小丽花",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 2
   },
   "青风铃草": {
    "icon": "icons/8.png",
    "sp": "风铃草",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "黄风铃草": {
    "icon": "icons/9.png",
    "sp": "风铃草",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "淡蓝风铃草": {
    "icon": "icons/10.png",
    "sp": "风铃草",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "白风铃草": {
    "icon": "icons/11.png",
    "sp": "风铃草",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "浅粉风铃草": {
    "icon": "icons/12.png",
    "sp": "风铃草",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "绯粉风铃草": {
    "icon": "icons/13.png",
    "sp": "风铃草",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 2
   },
   "星漫风铃草": {
    "icon": "icons/14.png",
    "sp": "风铃草",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 3
   },
   "白冰凌花": {
    "icon": "icons/15.png",
    "sp": "冰凌花",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "红冰凌花": {
    "icon": "icons/16.png",
    "sp": "冰凌花",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "奶桃冰凌花": {
    "icon": "icons/17.png",
    "sp": "冰凌花",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "橙冰凌花": {
    "icon": "icons/18.png",
    "sp": "冰凌花",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "奶黄冰凌花": {
    "icon": "icons/19.png",
    "sp": "冰凌花",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "浅蓝冰凌花": {
    "icon": "icons/20.png",
    "sp": "冰凌花",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 2
   },
   "寒霜冰凌花": {
    "icon": "icons/21.png",
    "sp": "冰凌花",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 3
   },
   "白百子莲": {
    "icon": "icons/22.png",
    "sp": "百子莲",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "蓝百子莲": {
    "icon": "icons/23.png",
    "sp": "百子莲",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "蓝白百子莲": {
    "icon": "icons/24.png",
    "sp": "百子莲",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "紫百子莲": {
    "icon": "icons/25.png",
    "sp": "百子莲",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "奶桃百子莲": {
    "icon": "icons/26.png",
    "sp": "百子莲",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "摇蓝百子莲": {
    "icon": "icons/27.png",
    "sp": "百子莲",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 2
   },
   "黑绒百子莲": {
    "icon": "icons/28.png",
    "sp": "百子莲",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 2
   },
   "紫罗兰": {
    "icon": "icons/29.png",
    "sp": "紫罗兰",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "粉紫罗兰": {
    "icon": "icons/30.png",
    "sp": "紫罗兰",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "嫣红紫罗兰": {
    "icon": "icons/31.png",
    "sp": "紫罗兰",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "青紫罗兰": {
    "icon": "icons/32.png",
    "sp": "紫罗兰",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "鹅黄紫罗兰": {
    "icon": "icons/33.png",
    "sp": "紫罗兰",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "嫣夜紫罗兰": {
    "icon": "icons/34.png",
    "sp": "紫罗兰",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 2
   },
   "雾绒紫罗兰": {
    "icon": "icons/35.png",
    "sp": "紫罗兰",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 3
   },
   "星什紫罗兰": {
    "icon": "icons/36.png",
    "sp": "紫罗兰",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 3
   },
   "白大花马齿苋": {
    "icon": "icons/37.png",
    "sp": "大花马齿苋",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "紫大花马齿苋": {
    "icon": "icons/38.png",
    "sp": "大花马齿苋",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "嫣红大花马齿苋": {
    "icon": "icons/39.png",
    "sp": "大花马齿苋",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "黄大花马齿苋": {
    "icon": "icons/40.png",
    "sp": "大花马齿苋",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "炽橙大花马齿苋": {
    "icon": "icons/41.png",
    "sp": "大花马齿苋",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "奶桃大花马齿苋": {
    "icon": "icons/42.png",
    "sp": "大花马齿苋",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 2
   },
   "绮霞大花马齿苋": {
    "icon": "icons/43.png",
    "sp": "大花马齿苋",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 3
   },
   "霞粉大花马齿苋": {
    "icon": "icons/44.png",
    "sp": "大花马齿苋",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 3
   },
   "黄美人蕉": {
    "icon": "icons/45.png",
    "sp": "美人蕉",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "炽金美人蕉": {
    "icon": "icons/46.png",
    "sp": "美人蕉",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "红美人蕉": {
    "icon": "icons/47.png",
    "sp": "美人蕉",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "橙美人蕉": {
    "icon": "icons/48.png",
    "sp": "美人蕉",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "奶桃美人蕉": {
    "icon": "icons/49.png",
    "sp": "美人蕉",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "玉金美人蕉": {
    "icon": "icons/50.png",
    "sp": "美人蕉",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 2
   },
   "香槟美人蕉": {
    "icon": "icons/51.png",
    "sp": "美人蕉",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 3
   },
   "白百合": {
    "icon": "icons/52.png",
    "sp": "百合花",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "黄百合": {
    "icon": "icons/53.png",
    "sp": "百合花",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "灿黄百合": {
    "icon": "icons/54.png",
    "sp": "百合花",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "青百合": {
    "icon": "icons/55.png",
    "sp": "百合花",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "紫霞百合": {
    "icon": "icons/56.png",
    "sp": "百合花",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "黑绒百合": {
    "icon": "icons/57.png",
    "sp": "百合花",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 2
   },
   "白帝王花": {
    "icon": "icons/58.png",
    "sp": "帝王花",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "紫帝王花": {
    "icon": "icons/59.png",
    "sp": "帝王花",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "奶桃帝王花": {
    "icon": "icons/60.png",
    "sp": "帝王花",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "红帝王花": {
    "icon": "icons/61.png",
    "sp": "帝王花",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "瑰茶帝王花": {
    "icon": "icons/62.png",
    "sp": "帝王花",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "炽霞帝王花": {
    "icon": "icons/63.png",
    "sp": "帝王花",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 2
   },
   "黄向日葵": {
    "icon": "icons/64.png",
    "sp": "向日葵",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "红向日葵": {
    "icon": "icons/65.png",
    "sp": "向日葵",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "炽橙向日葵": {
    "icon": "icons/66.png",
    "sp": "向日葵",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "绿向日葵": {
    "icon": "icons/67.png",
    "sp": "向日葵",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "奶黄向日葵": {
    "icon": "icons/68.png",
    "sp": "向日葵",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "淡粉向日葵": {
    "icon": "icons/69.png",
    "sp": "向日葵",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 2
   },
   "白朱顶红": {
    "icon": "icons/70.png",
    "sp": "朱顶红",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "红朱顶红": {
    "icon": "icons/71.png",
    "sp": "朱顶红",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "奶桃朱顶红": {
    "icon": "icons/72.png",
    "sp": "朱顶红",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "橘朱顶红": {
    "icon": "icons/73.png",
    "sp": "朱顶红",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "雀黄朱顶红": {
    "icon": "icons/74.png",
    "sp": "朱顶红",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "青夏朱顶红": {
    "icon": "icons/75.png",
    "sp": "朱顶红",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 2
   },
   "白雏菊": {
    "icon": "icons/76.png",
    "sp": "雏菊",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "黄雏菊": {
    "icon": "icons/77.png",
    "sp": "雏菊",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "淡粉雏菊": {
    "icon": "icons/78.png",
    "sp": "雏菊",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "青雏菊": {
    "icon": "icons/79.png",
    "sp": "雏菊",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "青夏雏菊": {
    "icon": "icons/80.png",
    "sp": "雏菊",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "堇紫雏菊": {
    "icon": "icons/81.png",
    "sp": "雏菊",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 2
   },
   "蓝月季": {
    "icon": "icons/82.png",
    "sp": "月季",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "粉月季": {
    "icon": "icons/83.png",
    "sp": "月季",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "紫霞月季": {
    "icon": "icons/84.png",
    "sp": "月季",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "青月季": {
    "icon": "icons/85.png",
    "sp": "月季",
-   "hybrid": false
+   "hybrid": false,
+   "quality": 0
   },
   "奶黄月季": {
    "icon": "icons/86.png",
    "sp": "月季",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 1
   },
   "黑绒月季": {
    "icon": "icons/87.png",
    "sp": "月季",
-   "hybrid": true
+   "hybrid": true,
+   "quality": 2
   }
  },
  "cells": [
@@ -641,7 +726,7 @@ window.FLOWER_DATA = {
    "sp": "美人蕉",
    "idx": 3,
    "a": "奶桃美人蕉",
-   "b": "炽金美人蕉",
+   "b": "玉金美人蕉",
    "res": "香槟美人蕉"
   },
   {
@@ -971,8 +1056,6 @@ window.FLOWER_DATA = {
  ],
  "finals": [
   {
-   "r": 0,
-   "col": 0,
    "sp": "小丽花",
    "idx": 2,
    "name": "嫣紫小丽花",
@@ -980,8 +1063,6 @@ window.FLOWER_DATA = {
    "fromCol": 0
   },
   {
-   "r": 0,
-   "col": 1,
    "sp": "风铃草",
    "idx": 3,
    "name": "星漫风铃草",
@@ -989,8 +1070,6 @@ window.FLOWER_DATA = {
    "fromCol": 1
   },
   {
-   "r": 0,
-   "col": 2,
    "sp": "冰凌花",
    "idx": 0,
    "name": "奶桃冰凌花",
@@ -998,8 +1077,6 @@ window.FLOWER_DATA = {
    "fromCol": 0
   },
   {
-   "r": 0,
-   "col": 3,
    "sp": "百子莲",
    "idx": 2,
    "name": "摇蓝百子莲",
@@ -1007,8 +1084,6 @@ window.FLOWER_DATA = {
    "fromCol": 0
   },
   {
-   "r": 0,
-   "col": 4,
    "sp": "紫罗兰",
    "idx": 3,
    "name": "雾绒紫罗兰",
@@ -1016,8 +1091,6 @@ window.FLOWER_DATA = {
    "fromCol": 2
   },
   {
-   "r": 1,
-   "col": 0,
    "sp": "小丽花",
    "idx": 3,
    "name": "奶桃小丽花",
@@ -1025,8 +1098,6 @@ window.FLOWER_DATA = {
    "fromCol": 1
   },
   {
-   "r": 1,
-   "col": 2,
    "sp": "冰凌花",
    "idx": 3,
    "name": "寒霜冰凌花",
@@ -1034,8 +1105,6 @@ window.FLOWER_DATA = {
    "fromCol": 1
   },
   {
-   "r": 1,
-   "col": 3,
    "sp": "百子莲",
    "idx": 3,
    "name": "黑绒百子莲",
@@ -1043,8 +1112,6 @@ window.FLOWER_DATA = {
    "fromCol": 1
   },
   {
-   "r": 1,
-   "col": 4,
    "sp": "紫罗兰",
    "idx": 4,
    "name": "星什紫罗兰",
@@ -1052,17 +1119,6 @@ window.FLOWER_DATA = {
    "fromCol": 2
   },
   {
-   "r": 2,
-   "col": 0,
-   "sp": "美人蕉",
-   "idx": 2,
-   "name": "玉金美人蕉",
-   "fromR": 1,
-   "fromCol": 4
-  },
-  {
-   "r": 2,
-   "col": 1,
    "sp": "美人蕉",
    "idx": 3,
    "name": "香槟美人蕉",
@@ -1070,8 +1126,6 @@ window.FLOWER_DATA = {
    "fromCol": 5
   },
   {
-   "r": 2,
-   "col": 2,
    "sp": "大花马齿苋",
    "idx": 1,
    "name": "炽橙大花马齿苋",
@@ -1079,8 +1133,6 @@ window.FLOWER_DATA = {
    "fromCol": 3
   },
   {
-   "r": 2,
-   "col": 3,
    "sp": "大花马齿苋",
    "idx": 3,
    "name": "绮霞大花马齿苋",
@@ -1088,8 +1140,6 @@ window.FLOWER_DATA = {
    "fromCol": 3
   },
   {
-   "r": 2,
-   "col": 4,
    "sp": "大花马齿苋",
    "idx": 4,
    "name": "霞粉大花马齿苋",
@@ -1097,8 +1147,6 @@ window.FLOWER_DATA = {
    "fromCol": 3
   },
   {
-   "r": 3,
-   "col": 0,
    "sp": "百合花",
    "idx": 0,
    "name": "灿黄百合",
@@ -1106,8 +1154,6 @@ window.FLOWER_DATA = {
    "fromCol": 4
   },
   {
-   "r": 3,
-   "col": 1,
    "sp": "百合花",
    "idx": 2,
    "name": "黑绒百合",
@@ -1115,8 +1161,6 @@ window.FLOWER_DATA = {
    "fromCol": 4
   },
   {
-   "r": 3,
-   "col": 2,
    "sp": "雏菊",
    "idx": 2,
    "name": "堇紫雏菊",
@@ -1124,8 +1168,6 @@ window.FLOWER_DATA = {
    "fromCol": 2
   },
   {
-   "r": 3,
-   "col": 3,
    "sp": "月季",
    "idx": 1,
    "name": "奶黄月季",
@@ -1133,8 +1175,6 @@ window.FLOWER_DATA = {
    "fromCol": 3
   },
   {
-   "r": 3,
-   "col": 4,
    "sp": "月季",
    "idx": 2,
    "name": "黑绒月季",
@@ -1142,8 +1182,6 @@ window.FLOWER_DATA = {
    "fromCol": 3
   },
   {
-   "r": 4,
-   "col": 0,
    "sp": "帝王花",
    "idx": 0,
    "name": "奶桃帝王花",
@@ -1151,8 +1189,6 @@ window.FLOWER_DATA = {
    "fromCol": 5
   },
   {
-   "r": 4,
-   "col": 1,
    "sp": "帝王花",
    "idx": 2,
    "name": "炽霞帝王花",
@@ -1160,8 +1196,6 @@ window.FLOWER_DATA = {
    "fromCol": 5
   },
   {
-   "r": 4,
-   "col": 2,
    "sp": "向日葵",
    "idx": 2,
    "name": "淡粉向日葵",
@@ -1169,8 +1203,6 @@ window.FLOWER_DATA = {
    "fromCol": 4
   },
   {
-   "r": 4,
-   "col": 3,
    "sp": "朱顶红",
    "idx": 0,
    "name": "奶桃朱顶红",
@@ -1178,8 +1210,6 @@ window.FLOWER_DATA = {
    "fromCol": 5
   },
   {
-   "r": 4,
-   "col": 4,
    "sp": "朱顶红",
    "idx": 2,
    "name": "青夏朱顶红",
