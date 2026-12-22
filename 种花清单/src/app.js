@@ -7,7 +7,8 @@
   const STORE_KEY = 'xbgd-flower-checklist-v1';
   const CIRCLED = ['①', '②', '③', '④', '⑤', '⑥'];
   const CELLS = D.cells;
-  const FINALS = D.finals || [];          // 24 个最终产物（不再当父本）
+  const FINALS = D.finals || [];          // 23 个最终产物（不再当父本）
+  const FINAL_NAMES = new Set(FINALS.map(f => f.name));
   const FLOWERS = D.flowers;
   const SPECIES = new Map(D.species.map(s => [s.name, s]));
   const TOTAL_PLANTS = CELLS.length * 4;
@@ -61,16 +62,24 @@
   /* ---------- 渲染网格 ---------- */
   function colHTML(name, isResult) {
     const hybrid = !isResult && isHybrid(name);
+    const final = isResult && FINAL_NAMES.has(name);
     let tip;
-    if (isResult) tip = '产物 · ' + qDesc(name) + '：正常采摘，褪色后重配即可';
-    else if (hybrid) tip = '杂交花原料 · ' + qDesc(name) + '：别摘，留着继续配种';
-    else tip = '基础色原料 · ' + qDesc(name) + '：可以每天摘 1 朵';
+    if (isResult) {
+      tip = final
+        ? '成品 · ' + qDesc(name) + '：种到下方成品区，正常采摘'
+        : '中间产物 · ' + qDesc(name) + '：之后还要当父本，别摘光';
+    } else if (hybrid) {
+      tip = '杂交花原料 · ' + qDesc(name) + '：别摘，留着继续配种';
+    } else {
+      tip = '基础色原料 · ' + qDesc(name) + '：可以每天摘 1 朵';
+    }
     return (
       '<div class="col">' +
       '<div class="chip' + (hybrid ? ' hybrid' : '') + '" title="' + tip + '">' +
       '<img src="' + icon(name) + '" alt="" draggable="false">' +
       '<i class="rar r' + qOf(name) + '" aria-hidden="true"></i>' +
       (hybrid ? '<span class="keep">勿</span>' : '') +
+      (final ? '<span class="final-tag">成</span>' : '') +
       '</div>' +
       '<div class="cbs' + (isResult ? ' placeholder' : '') + '"></div>' +
       '<div class="fname' + (isResult ? ' result' : '') + '">' + name + '</div>' +

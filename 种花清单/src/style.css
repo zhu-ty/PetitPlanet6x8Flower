@@ -161,6 +161,31 @@ html, body {
 
 .chip.hybrid { border-color: #d9a578; }
 
+/* 成品角标（绿）与图例 */
+.final-sample,
+.chip .final-tag {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ok);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  font-style: normal;
+  flex-shrink: 0;
+}
+
+.chip .final-tag {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  box-shadow: 0 0 0 1.5px #faf4e8;
+  pointer-events: none;
+}
+
 /* 稀有度圆点：白 / 蓝 / 紫 / 金 */
 .rar {
   display: inline-block;

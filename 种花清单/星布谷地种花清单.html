@@ -174,6 +174,31 @@ html, body {
 
 .chip.hybrid { border-color: #d9a578; }
 
+/* 成品角标（绿）与图例 */
+.final-sample,
+.chip .final-tag {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ok);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  font-style: normal;
+  flex-shrink: 0;
+}
+
+.chip .final-tag {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  box-shadow: 0 0 0 1.5px #faf4e8;
+  pointer-events: none;
+}
+
 /* 稀有度圆点：白 / 蓝 / 紫 / 金 */
 .rar {
   display: inline-block;
@@ -582,7 +607,7 @@ html, body {
 <div class="legend">
   <span class="lg"><i class="keep-sample">勿</i> 杂交花原料：别摘，留着继续配种（摘多了会退化）</span>
   <span class="lg">没有「勿」的原料是基础色，可以每天摘 1 朵，不影响杂交</span>
-  <span class="lg">成品花速查里的花：长出来就种到成品区，正常采摘即可</span>
+  <span class="lg"><i class="final-sample">成</i> 成品花（等号右边）：种到下方成品区，正常采摘</span>
   <span class="lg lgr"><i class="rar r0"></i>白 不褪色 <i class="rar r1"></i>蓝 7 次 <i class="rar r2"></i>紫 6 次 <i class="rar r3"></i>金 5 次</span>
 </div>
 
@@ -1847,7 +1872,8 @@ window.FLOWER_DATA = {
   const STORE_KEY = 'xbgd-flower-checklist-v1';
   const CIRCLED = ['①', '②', '③', '④', '⑤', '⑥'];
   const CELLS = D.cells;
-  const FINALS = D.finals || [];          // 24 个最终产物（不再当父本）
+  const FINALS = D.finals || [];          // 23 个最终产物（不再当父本）
+  const FINAL_NAMES = new Set(FINALS.map(f => f.name));
   const FLOWERS = D.flowers;
   const SPECIES = new Map(D.species.map(s => [s.name, s]));
   const TOTAL_PLANTS = CELLS.length * 4;
@@ -1901,16 +1927,24 @@ window.FLOWER_DATA = {
   /* ---------- 渲染网格 ---------- */
   function colHTML(name, isResult) {
     const hybrid = !isResult && isHybrid(name);
+    const final = isResult && FINAL_NAMES.has(name);
     let tip;
-    if (isResult) tip = '产物 · ' + qDesc(name) + '：正常采摘，褪色后重配即可';
-    else if (hybrid) tip = '杂交花原料 · ' + qDesc(name) + '：别摘，留着继续配种';
-    else tip = '基础色原料 · ' + qDesc(name) + '：可以每天摘 1 朵';
+    if (isResult) {
+      tip = final
+        ? '成品 · ' + qDesc(name) + '：种到下方成品区，正常采摘'
+        : '中间产物 · ' + qDesc(name) + '：之后还要当父本，别摘光';
+    } else if (hybrid) {
+      tip = '杂交花原料 · ' + qDesc(name) + '：别摘，留着继续配种';
+    } else {
+      tip = '基础色原料 · ' + qDesc(name) + '：可以每天摘 1 朵';
+    }
     return (
       '<div class="col">' +
       '<div class="chip' + (hybrid ? ' hybrid' : '') + '" title="' + tip + '">' +
       '<img src="' + icon(name) + '" alt="" draggable="false">' +
       '<i class="rar r' + qOf(name) + '" aria-hidden="true"></i>' +
       (hybrid ? '<span class="keep">勿</span>' : '') +
+      (final ? '<span class="final-tag">成</span>' : '') +
       '</div>' +
       '<div class="cbs' + (isResult ? ' placeholder' : '') + '"></div>' +
       '<div class="fname' + (isResult ? ' result' : '') + '">' + name + '</div>' +
