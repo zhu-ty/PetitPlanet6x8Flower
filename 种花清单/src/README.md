@@ -5,7 +5,7 @@
 
 ## 打开方式
 
-**日常使用请打开仓库根目录的 `星布谷地种花清单.html`（单文件版）**，双击即可，推荐 Chrome / Edge。
+**日常使用请打开上一级的 `星布谷地种花清单.html`（单文件版）**，双击即可，推荐 Chrome / Edge。
 
 这个 `src/` 目录是源码，改功能时才用：`src/index.html` 也能直接打开，效果和单文件版一样，
 只是图标走 `icons/` 相对路径。
@@ -45,7 +45,7 @@ src/
 ├── icons/          87 个花色图标（自动生成）
 └── tools/
     ├── build_assets.py   从攻略原图抠图标、生成 data.js（含成品/稀有度校验）
-    └── build_single.py   把 src/ 打包成根目录的 星布谷地种花清单.html
+    └── build_single.py   把 src/ 打包成 种花清单/星布谷地种花清单.html
 ```
 
 `data.js` 里的每一格长这样：
@@ -68,13 +68,13 @@ src/
 
 ## 重新生成素材（可选）
 
-只有改了图标、公式或稀有度规则才需要。原图在仓库根目录的
+只有改了图标、公式或稀有度规则才需要。原图在本板块的
 `原图/攻略原图1.png`、`原图/攻略原图2.png`：
 
 ```
 cd tools
 python build_assets.py     # 重新抠图标 + 重写 data.js
-python build_single.py     # 重新打包 根目录/星布谷地种花清单.html
+python build_single.py     # 重新打包 种花清单/星布谷地种花清单.html
 ```
 
 依赖 Pillow 和 numpy。`build_assets.py` 会自动校验：

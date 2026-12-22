@@ -2,7 +2,7 @@
 """把 src/ 打成一个自包含的单文件 HTML（图标转 base64 内联）。
 
 用法：python build_single.py
-输出：仓库根目录/星布谷地种花清单.html（唯一需要分发的文件）
+输出：种花清单/星布谷地种花清单.html（唯一需要分发的文件）
 """
 import base64
 import os
@@ -10,7 +10,7 @@ import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.dirname(HERE)                 # src/
-ROOT = os.path.dirname(SRC)                 # 星布谷地花朵/
+ROOT = os.path.dirname(SRC)                 # 种花清单/
 
 OUT_NAME = "星布谷地种花清单.html"
 

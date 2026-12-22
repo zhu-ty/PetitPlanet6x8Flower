@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """从两张攻略原图里导出 87 个花色图标 + 生成网页用的 data.js。
 
-用法：在 checklist/tools 下运行  python build_assets.py
+用法：在 src/tools 下运行  python build_assets.py
 依赖：pillow、numpy
-原图放在仓库根目录的  原图/攻略原图1.png、原图/攻略原图2.png
+原图放在本板块的  原图/攻略原图1.png、原图/攻略原图2.png
 """
 import json
 import os
@@ -13,8 +13,8 @@ import numpy as np
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.dirname(HERE)                       # checklist/
-ROOT = os.path.dirname(OUT)                       # 仓库根目录
+OUT = os.path.dirname(HERE)                       # src/
+ROOT = os.path.dirname(OUT)                       # 种花清单/
 ICON_DIR = os.path.join(OUT, "icons")
 SRC_DIR = os.path.join(ROOT, "原图")
 
