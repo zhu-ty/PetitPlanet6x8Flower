@@ -11,6 +11,7 @@ desktop.ini
 
 # 导出的进度存档、临时压缩包
 星布谷地种花清单_*.json
+星海旅行_一次性宝箱_*.json
 *.zip
 *.tmp
 *.log

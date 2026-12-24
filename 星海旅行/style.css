@@ -1,0 +1,569 @@
+:root {
+  --bg: #f5efe4;
+  --panel: #fffdf8;
+  --ink: #3f3328;
+  --ink-2: #766555;
+  --ink-3: #a28e78;
+  --line: #e4d7c2;
+  --sea: #4f7fa8;
+  --sea-soft: #e7f0f7;
+  --gold: #c9942f;
+  --green: #5b8a63;
+  --shadow: 0 1px 2px rgba(80, 55, 30, .05), 0 8px 22px rgba(80, 55, 30, .07);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ---------- 顶栏 ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px clamp(14px, 3vw, 34px) 12px;
+  background: rgba(245, 239, 228, .93);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(7px);
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: clamp(19px, 2.1vw, 24px);
+  letter-spacing: .5px;
+}
+
+.brand .sub {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+.btn {
+  appearance: none;
+  border: 1px solid #d9c9b2;
+  background: #fffdf8;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: .15s;
+  white-space: nowrap;
+}
+
+.btn:hover { background: #fff; border-color: #c7b295; transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn.ghost { color: var(--ink-2); background: transparent; border-color: #e0d2be; }
+.btn.ghost:hover { color: #a33a2c; border-color: #dcb0a6; }
+
+/* ---------- 状态条 ---------- */
+.statusbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px clamp(14px, 3vw, 34px) 8px;
+}
+
+.progress { flex: 1; min-width: 0; }
+
+.bar {
+  height: 9px;
+  border-radius: 99px;
+  background: #e9dfcf;
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #d9a441, #4f7fa8);
+  transition: width .25s;
+}
+
+.nums {
+  margin-top: 5px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.nums b { color: var(--ink); }
+.dot { color: var(--ink-3); }
+
+.save-state {
+  font-size: 12px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.save-state.on { color: var(--green); }
+
+/* ---------- Tabs ---------- */
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 0 clamp(14px, 3vw, 34px);
+  border-bottom: 1px solid var(--line);
+}
+
+.tab {
+  appearance: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 14px;
+  padding: 10px 14px 11px;
+  cursor: pointer;
+}
+
+.tab:hover { color: var(--ink); }
+.tab.on { color: var(--ink); border-bottom-color: var(--sea); font-weight: 700; }
+
+main { padding: 14px clamp(14px, 3vw, 34px) 8px; }
+
+/* ---------- 筛选工具栏 ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 10px;
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.chip-btn {
+  appearance: none;
+  border: 1px solid #ddcfb9;
+  background: #fffdf8;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12.5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.chip-btn:hover { border-color: #c7b295; color: var(--ink); }
+.chip-btn.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+.select, .input {
+  appearance: none;
+  border: 1px solid #ddcfb9;
+  background: #fffdf8;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  padding: 7px 10px;
+  border-radius: 8px;
+}
+
+.input { min-width: 210px; }
+.input::placeholder { color: var(--ink-3); }
+.select:focus, .input:focus { outline: 2px solid #cfe0ee; border-color: var(--sea); }
+
+.checkline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-2);
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkline input { width: 15px; height: 15px; }
+
+.filter-count { margin-left: auto; font-size: 12px; color: var(--ink-3); }
+
+.hintline {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  line-height: 1.6;
+}
+
+.hintline strong { color: var(--ink-2); }
+
+/* ---------- 岛屿卡片 ---------- */
+.island-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px;
+}
+
+.island-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 11px 12px 12px;
+  box-shadow: var(--shadow);
+  transition: border-color .15s, opacity .15s;
+  position: relative;
+}
+
+.island-card.done {
+  border-color: #b9d3bd;
+  background: #f5faf4;
+}
+
+.ic-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  min-width: 0;
+}
+
+.ic-no {
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--sea);
+  border-radius: 6px;
+  padding: 2px 5px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.ic-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+
+.region-pill {
+  font-size: 10px;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: 999px;
+  border: 1px solid;
+  flex-shrink: 0;
+}
+
+.r-hx { color: #8a6410; background: #fbf0d2; border-color: #ecd9a7; }
+.r-tf { color: #8c4a33; background: #fbe7dc; border-color: #efc6b5; }
+.r-mx { color: #3f6c95; background: #e7f0f7; border-color: #c9deee; }
+
+.type-badge {
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #efe6d6;
+  color: #7b6552;
+  flex-shrink: 0;
+}
+
+.type-badge[data-type="海鱼"],
+.type-badge[data-type="河鱼"],
+.type-badge[data-type="河海鱼"] { background: #e3eef8; color: #3f6c95; }
+.type-badge[data-type="赶海"] { background: #f7e8e0; color: #a35f42; }
+.type-badge[data-type="昆虫"] { background: #e9f1df; color: #5d7d3e; }
+.type-badge[data-type="矿石"] { background: #e8e6f2; color: #615a8c; }
+.type-badge[data-type="作物"] { background: #f8edd2; color: #96702a; }
+.type-badge[data-type="特产"] { background: #f2e6f2; color: #8a5a88; }
+.type-badge[data-type="玩法"] { background: #eae4f6; color: #6b5b9a; }
+
+.deep-badge {
+  font-size: 10px;
+  color: #9a6a2f;
+  background: #fbf1dc;
+  border: 1px solid #efd9ad;
+  border-radius: 999px;
+  padding: 1px 6px;
+  flex-shrink: 0;
+}
+
+/* 一次性宝箱 */
+.open-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fbf7ec;
+  border: 1px dashed #e4d3b6;
+  border-radius: 9px;
+  padding: 8px 9px;
+  margin-bottom: 9px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.open-row:hover { background: #f8f2e2; }
+.open-row input { width: 18px; height: 18px; accent-color: var(--green); flex-shrink: 0; margin: 0; }
+
+.open-text { font-size: 12.5px; color: var(--ink-2); min-width: 0; }
+.open-text b { color: var(--ink); font-size: 13px; }
+
+.open-state {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--ink-3);
+  flex-shrink: 0;
+}
+
+.island-card.done .open-state { color: var(--green); font-weight: 700; }
+.island-card.done .open-row { background: #eef7ed; border-color: #c9dfc9; }
+
+/* 资料行 */
+.facts {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.fact { display: flex; gap: 8px; align-items: baseline; }
+.fact dt { color: var(--ink-3); flex: 0 0 62px; }
+.fact dd { margin: 0; color: var(--ink-2); min-width: 0; word-break: break-word; }
+
+.seed-badge {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  background: #efe6d6;
+  color: #7b6552;
+  vertical-align: 1px;
+}
+
+.island-note {
+  margin: 7px 0 0;
+  font-size: 11px;
+  color: #9a6a2f;
+  line-height: 1.5;
+}
+
+.no-result {
+  text-align: center;
+  color: var(--ink-3);
+  font-size: 13px;
+  padding: 26px 0;
+}
+
+/* ---------- 地图 ---------- */
+.stats-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 4px 0 10px;
+}
+
+.stats-head h2 { margin: 0; font-size: 16px; }
+.stats-head .hint { font-size: 12px; color: var(--ink-3); line-height: 1.6; }
+.sub-head { margin-top: 20px; }
+
+.map-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+
+.map-tab {
+  appearance: none;
+  border: 1px solid #ddcfb9;
+  background: #fffdf8;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.map-tab.on { background: var(--sea); border-color: var(--sea); color: #fff; }
+
+.map-figure {
+  margin: 0 auto;
+  max-width: 1040px;
+  background: #0e1c30;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #263a54;
+  box-shadow: var(--shadow);
+}
+
+.map-figure img { display: block; width: 100%; height: auto; }
+
+.map-figure figcaption {
+  padding: 8px 12px 10px;
+  font-size: 12px;
+  color: #c8d8ea;
+  background: #13243a;
+}
+
+.region-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.region-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.region-card h3 { margin: 0 0 4px; font-size: 14px; color: var(--ink); }
+.region-card b { color: var(--ink); }
+
+.note {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  line-height: 1.6;
+  margin: 10px 0 0;
+}
+
+/* ---------- 路线 ---------- */
+.route-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+
+.route-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow);
+}
+
+.route-card h3 { margin: 0 0 6px; font-size: 14.5px; }
+.route-card ul { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--ink-2); line-height: 1.75; }
+
+/* ---------- 专属生物表 ---------- */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.exclusive-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  min-width: 620px;
+}
+
+.exclusive-table th,
+.exclusive-table td {
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 1px solid #efe5d5;
+  vertical-align: top;
+}
+
+.exclusive-table thead th {
+  background: #f7efe1;
+  color: var(--ink-2);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.exclusive-table tbody tr:last-child td { border-bottom: 0; }
+.exclusive-table .ex-note { color: var(--ink-3); font-size: 11px; display: block; }
+.exclusive-table .region-tag { font-size: 11px; color: var(--ink-3); }
+
+/* ---------- FAQ ---------- */
+.faq-list { display: grid; gap: 8px; }
+
+.faq-item {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 0 14px;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 10px 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::before { content: "Q "; color: var(--sea); }
+.faq-item[open] summary { border-bottom: 1px solid #efe5d5; }
+.faq-item p {
+  margin: 0;
+  padding: 9px 0 12px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+/* ---------- 页脚 / toast ---------- */
+.foot {
+  padding: 10px clamp(14px, 3vw, 34px) 30px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+
+.foot p { margin: 2px 0; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  background: rgba(45, 38, 30, .94);
+  color: #fff;
+  font-size: 13px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  z-index: 60;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .18);
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 760px) {
+  .topbar { flex-wrap: wrap; }
+  .actions { width: 100%; }
+  .btn { flex: 1; text-align: center; }
+  .statusbar { flex-wrap: wrap; gap: 6px; }
+  .save-state { width: 100%; }
+  .tabs { overflow-x: auto; }
+  .tab { white-space: nowrap; }
+  .input { min-width: 0; flex: 1 1 160px; }
+  .filter-count { width: 100%; margin-left: 0; }
+  .island-grid { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .topbar, .statusbar, .tabs, .toolbar, .foot, .toast { display: none; }
+  .island-grid { grid-template-columns: repeat(3, 1fr); }
+  .island-card { break-inside: avoid; box-shadow: none; }
+}

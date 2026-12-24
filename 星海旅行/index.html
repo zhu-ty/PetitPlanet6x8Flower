@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星布谷地 · 星海旅行手册</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>星布谷地 · 星海旅行手册</h1>
+    <p class="sub">3 个星区 · 36 座星屿 · 一次性宝箱 / 创想卡追踪</p>
+  </div>
+  <div class="actions">
+    <button id="btn-export" class="btn">导出存档</button>
+    <button id="btn-import" class="btn">导入存档</button>
+    <input id="file-import" type="file" accept=".json,application/json" hidden>
+    <button id="btn-reset" class="btn ghost">清空</button>
+  </div>
+</header>
+
+<section class="statusbar">
+  <div class="progress">
+    <div class="bar"><i id="bar-fill"></i></div>
+    <div class="nums">
+      已开 <b id="stat-open">0</b> / 36 个一次性宝箱
+      <span class="dot">·</span> 创想卡 <b id="stat-card">0</b> / 32
+      <span class="dot">·</span> 还差 <b id="stat-left">36</b> 个
+    </div>
+  </div>
+  <div class="save-state" id="save-state">每次勾选自动保存在本机</div>
+</section>
+
+<nav class="tabs" id="tabs">
+  <button class="tab on" data-tab="islands">岛屿总览</button>
+  <button class="tab" data-tab="maps">星海地图</button>
+  <button class="tab" data-tab="routes">路线与专属生物</button>
+  <button class="tab" data-tab="faq">常见问题</button>
+</nav>
+
+<main>
+  <section class="tab-panel" id="panel-islands">
+    <div class="toolbar">
+      <div class="chips" id="region-filter"></div>
+      <select id="type-filter" class="select" aria-label="按岛屿类型筛选"></select>
+      <input id="search" class="input" type="search" placeholder="搜岛名 / 创想卡 / 花种" aria-label="搜索">
+      <label class="checkline"><input id="only-unopened" type="checkbox"> 只看未开</label>
+      <span class="filter-count" id="filter-count"></span>
+    </div>
+
+    <p class="hintline">
+      勾选 = 这个岛的<strong>一次性丰饶宝箱</strong>已经开过（每个岛只能开一次）。
+      带「深层」的 9–12 号需要先探索 8 座不同星屿。
+    </p>
+
+    <div id="island-grid" class="island-grid"></div>
+    <p id="no-result" class="no-result" hidden>没有符合筛选条件的星屿。</p>
+  </section>
+
+  <section class="tab-panel" id="panel-maps" hidden>
+    <div class="stats-head">
+      <h2>星海地图</h2>
+      <span class="hint">每区 12 座星屿；9–12 号要先探索 8 座不同星屿；每区 14 颗旅行漂流星（12 号有 3 颗）</span>
+    </div>
+    <div class="map-tabs" id="map-tabs"></div>
+    <figure class="map-figure">
+      <img id="map-img" alt="星海地图">
+      <figcaption id="map-cap"></figcaption>
+    </figure>
+    <div class="region-cards" id="region-info"></div>
+    <p class="note">地图来自玩家攻略图；4 号岛在地图上标为「心海」，表格与 BWIKI 都写作「双滩屿」。</p>
+  </section>
+
+  <section class="tab-panel" id="panel-routes" hidden>
+    <div class="stats-head">
+      <h2>图鉴路线建议</h2>
+      <span class="hint">按「丰富 / 丰饶」时能刷出的生物数量来选岛；来自小铭同学 qaQ233 的攻略图</span>
+    </div>
+    <div class="route-grid" id="route-list"></div>
+
+    <div class="stats-head sub-head">
+      <h2>区域专属生物</h2>
+      <span class="hint">来源：玩家整理；「七彩水晶旗」BWIKI 还记录在小罐 / 陶罐，详见备注</span>
+    </div>
+    <div class="table-wrap">
+      <table class="exclusive-table" id="exclusive-table"></table>
+    </div>
+    <p class="note">图片原稿把「蓝鳍金枪鱼」写成「蓝旗金枪鱼」，这里按 BWIKI / 游戏名更正。</p>
+  </section>
+
+  <section class="tab-panel" id="panel-faq" hidden>
+    <div class="stats-head">
+      <h2>星海旅行常见 QA</h2>
+      <span class="hint">来自小铭同学 qaQ233 v1.1 的攻略图；版本更新后以游戏内为准</span>
+    </div>
+    <div class="faq-list" id="faq-list"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>资料整理自玩家攻略图 + BWIKI + 木木 / GameWith 等公开资料；配方、宝箱内容以游戏内为准。</p>
+  <p>进度只存在本机浏览器（localStorage）。换电脑 / 清缓存前记得「导出存档」。</p>
+</footer>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
