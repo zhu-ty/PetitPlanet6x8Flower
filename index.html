@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星布谷地资料库</title>
+<style>
+  :root {
+    --bg: #f5efe4;
+    --panel: #fffdf8;
+    --ink: #3f3328;
+    --ink-2: #766555;
+    --ink-3: #a28e78;
+    --line: #e4d7c2;
+    --shadow: 0 1px 2px rgba(80, 55, 30, .05), 0 10px 26px rgba(80, 55, 30, .08);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { height: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(217, 164, 65, .12), transparent 60%),
+      radial-gradient(800px 500px at 0% 110%, rgba(79, 127, 168, .10), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: clamp(26px, 6vw, 64px) clamp(18px, 4vw, 34px) 40px;
+  }
+
+  header { margin-bottom: clamp(22px, 4vw, 34px); }
+
+  .eyebrow {
+    margin: 0 0 10px;
+    font-size: 11.5px;
+    letter-spacing: 2.4px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(30px, 5vw, 44px);
+    letter-spacing: 1px;
+    line-height: 1.2;
+  }
+
+  .lead {
+    margin: 12px 0 0;
+    max-width: 640px;
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: var(--ink-2);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 172px;
+    padding: 18px 20px 16px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    color: inherit;
+    text-decoration: none;
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 5px;
+    background: var(--accent, #d9a441);
+    opacity: .85;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: #cdbb9f;
+    box-shadow: 0 14px 30px rgba(80, 55, 30, .13);
+  }
+
+  .card:focus-visible {
+    outline: 3px solid #cfe0ee;
+    outline-offset: 2px;
+  }
+
+  .card.flower { --accent: #d9a441; }
+  .card.creature { --accent: #4f7fa8; }
+  .card.neighbor { --accent: #d9899a; }
+  .card.sea { --accent: #5b7fa8; }
+
+  .topline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .num {
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--accent, #d9a441);
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tag {
+    font-size: 11px;
+    color: var(--ink-3);
+    letter-spacing: .5px;
+  }
+
+  h2 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    letter-spacing: .4px;
+  }
+
+  .card p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--ink-2);
+  }
+
+  .go {
+    margin-top: auto;
+    padding-top: 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent, #d9a441);
+  }
+
+  footer {
+    margin-top: 26px;
+    font-size: 11.5px;
+    line-height: 1.8;
+    color: var(--ink-3);
+  }
+
+  footer b { color: var(--ink-2); }
+
+  @media (max-width: 680px) {
+    .grid { grid-template-columns: 1fr; }
+    .card { min-height: 150px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Petit Planet · 本地资料库</p>
+    <h1>星布谷地资料库</h1>
+    <p class="lead">
+      四个离线小工具，点卡片直接打开。全部使用相对路径，整个文件夹可以随意移动；
+      桌面/收藏夹只需要放这一个页面的快捷方式。
+    </p>
+  </header>
+
+  <main class="grid">
+    <a class="card flower" href="种花清单/星布谷地种花清单.html">
+      <div class="topline"><span class="num">01</span><span class="tag">花 · 杂交</span></div>
+      <h2>种花清单</h2>
+      <p>13 种花、48 个杂交组合的 8×6 打勾页；23 种成品花速查；稀有度与「勿摘 / 成品」提示。</p>
+      <span class="go">打开种花清单 →</span>
+    </a>
+
+    <a class="card creature" href="生物图鉴/星布谷地生物图鉴.html">
+      <div class="topline"><span class="num">02</span><span class="tag">生物 · 图鉴</span></div>
+      <h2>生物图鉴</h2>
+      <p>317 种生物（水生 / 陆生 / 昆虫），按游戏图鉴分组；支持筛选、搜索与收集进度。</p>
+      <span class="go">打开生物图鉴 →</span>
+    </a>
+
+    <a class="card neighbor" href="友邻礼物/星布谷地友邻礼物一览.html">
+      <div class="topline"><span class="num">03</span><span class="tag">友邻 · 好感</span></div>
+      <h2>友邻礼物</h2>
+      <p>12 位友邻的生日、喜爱礼物、好感偏好和讨厌的东西，送礼前速查。</p>
+      <span class="go">打开友邻礼物 →</span>
+    </a>
+
+    <a class="card sea" href="星海旅行/星海旅行手册.html">
+      <div class="topline"><span class="num">04</span><span class="tag">星海 · 星屿</span></div>
+      <h2>星海旅行手册</h2>
+      <p>36 座星屿的特产与一次性宝箱 / 创想卡追踪；含地图、图鉴路线、专属生物与 FAQ。</p>
+      <span class="go">打开星海旅行 →</span>
+    </a>
+  </main>
+
+  <footer>
+    <p>全部离线可用，不联网、不上传。种花和星海旅行的进度保存在本机浏览器（localStorage），
+       换电脑 / 清缓存前记得在对应页面「导出存档」。</p>
+    <p><b>提示：</b>如果某个页面打不开，确认子文件夹和这个 index.html 在同一个目录里。</p>
+  </footer>
+
+</div>
+</body>
+</html>
