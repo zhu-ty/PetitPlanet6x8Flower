@@ -5,7 +5,7 @@
 | 目录 | 内容 | 入口 |
 |---|---|---|
 | `种花清单/` | 13 种花、48 个杂交组合的种花打勾页；23 种成品速查；稀有度与采摘提示 | `种花清单/星布谷地种花清单.html` |
-| `生物图鉴/` | 268 种生物（水生 120 / 陆生 80 / 海岸 68）：游戏图鉴分组顺序、收集进度、条件筛选、图标、CSV / JSON / Markdown | `生物图鉴/星布谷地生物图鉴.html` |
+| `生物图鉴/` | 317 种生物（水生 139 / 陆生 96 / 海岸 82，含 50 种春季未开放）：游戏图鉴分组顺序、收集进度、条件筛选、图标、CSV / JSON / Markdown | `生物图鉴/星布谷地生物图鉴.html` |
 | `友邻礼物/` | 12 位友邻的生日、喜爱、好感偏好、讨厌 | `友邻礼物/星布谷地友邻礼物一览.html` |
 | `星海旅行/` | 36 座星屿、一次性宝箱 / 创想卡追踪、地图、图鉴路线、FAQ | `星海旅行/星海旅行手册.html` |
 
@@ -30,7 +30,7 @@
 ├── 生物图鉴/                        # 水生 / 陆生 / 海岸全部生物
 │   ├── 星布谷地生物图鉴.html        # 单文件入口（CSS/JS/图标内联）
 │   ├── index.html / data.js / app.js / style.css
-│   ├── icons/                       # 268 个 WebP 图标（生成物）
+│   ├── icons/                       # 317 个 WebP 图标（生成物）
 │   ├── creatures.json / creatures.csv / 生物图鉴.md
 │   ├── crawl_creatures.py           # 抓取 + 图标 + 数据 / Markdown 生成
 │   ├── tools/build_single.py        # 打包单文件
@@ -69,7 +69,7 @@ cd 种花清单/src/tools
 python build_assets.py
 python build_single.py
 
-# 生物：从 BWIKI 重新抓取全部 268 种生物 + 图标 + 语义反查，再打包单文件（需要 Pillow）
+# 生物：从 BWIKI 重新抓取全部 317 种生物（含 49 个春季隐藏页）+ 图标 + 语义反查，再打包单文件（需要 Pillow）
 cd 生物图鉴
 python crawl_creatures.py
 python tools/build_single.py
@@ -84,7 +84,8 @@ python build_single.py
 ## 来源与版权
 
 - 生物数据：[星布谷地 BWIKI](https://wiki.biligame.com/xbgd/)「生物筛选 / 生物」页（文本 CC BY-SA 4.0）；
-  图鉴分组顺序 / 标签取自 BWIKI `MediaWiki:XbgdCodex.js` 的 `GROUP_ORDER` / `CREATURE_TAGS`。
+  图鉴分组顺序 / 标签取自 BWIKI `MediaWiki:XbgdCodex.js` 的 `GROUP_ORDER` / `CREATURE_TAGS`；
+  春季 49 种来自 BWIKI 暂时隐藏的页面原始 wikitext 与 `File:` 图标。
 - 友邻礼物：B 站专栏「星布谷地友邻礼物一览」（作者 安瑾年ovo，cv54249942）。
 - 星海旅行：BWIKI「星海旅行 / 星屿一览」+ 木木星海地图 + 玩家攻略图（小铭同学 qaQ233 等）。
 - 花的配方：综合 BWIKI 与玩家攻略图整理，2026-12 已逐条核对。

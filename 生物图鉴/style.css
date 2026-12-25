@@ -405,6 +405,19 @@ main { padding: 14px clamp(14px, 3vw, 34px) 8px; }
   text-shadow: 0 1px 0 #fff;
   line-height: 1;
 }
+.tile-flag {
+  position: absolute;
+  right: 4px;
+  bottom: 3px;
+  font-size: 9px;
+  line-height: 1.4;
+  padding: 0 4px;
+  border-radius: 4px;
+  color: #9a4c70;
+  background: rgba(249, 231, 240, .92);
+  z-index: 1;
+  pointer-events: none;
+}
 .plate.r4 .tile-stars { color: #8f6aa0; }
 .plate.r5 .tile-stars { color: #b57f12; }
 
@@ -554,6 +567,17 @@ main { padding: 14px clamp(14px, 3vw, 34px) 8px; }
   background: #e4f0fa;
   white-space: nowrap;
 }
+.spring-tag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  color: #9a4c70;
+  background: #f9e7f0;
+  white-space: nowrap;
+}
+.group-tag.spring { color: #9a4c70; background: #f9e7f0; }
+.tag.spring { background: #f9e7f0; color: #9a4c70; }
 .card-mark {
   appearance: none;
   border: 1px solid #d6c7b0;

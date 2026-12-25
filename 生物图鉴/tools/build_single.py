@@ -3,7 +3,7 @@
 把 生物图鉴/ 打包成单文件网页 星布谷地生物图鉴.html
 ====================================================
 - 读取 index.html / style.css / app.js / data.js
-- 把 data.js 里 268 条生物的 icons/<名>.webp 转成 base64 data URI 内联
+- 把 data.js 里 317 条生物的 icons/<名>.webp 转成 base64 data URI 内联
 - 输出 ../星布谷地生物图鉴.html（无外链脚本 / 样式 / 图标，双击即用）
 
 用法：

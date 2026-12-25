@@ -7,6 +7,9 @@
   - 列表页：https://wiki.biligame.com/xbgd/生物筛选
     服务端直出全部 268 条生物（水生 120 / 陆生 80 / 海岸 68），
     含类别、类型、稀有度、出没地、时间、天气、季节、产地、图鉴分组、展台分区等。
+  - 隐藏春季页：49 个被 __NOINDEX__ + <!-- {{生物 ...}} --> 暂时隐藏的页面
+    （春水鱼游 19 / 滩岸铺春 14 / 虫鸣春晓 16；第 17 个鹤顶粉蝶在列表页），
+    直接按 names 抓 wikitext，连图标（File:<名称>.png）一起补进来，合计 317 种。
   - 详情页：每条生物的 Wiki 页面（{{生物}} 模板），
     含描述、获得途径、售价（1/2/3 星）、尺寸、学名、科普、首次捕获、星屿产地等。
   - 图鉴分组顺序与标签：MediaWiki:XbgdCodex.js 里的 GROUP_ORDER / CREATURE_TAGS
@@ -14,7 +17,7 @@
   - 用途 / 解锁小栖地 / 相关友邻：通过 BWIKI 的 Semantic MediaWiki ask API 反查。
 
 输出（与本脚本同目录）：
-  icons/<名称>.webp   268 个图标（192px，RGBA WebP，用于单文件内联 & 文件夹版）
+  icons/<名称>.webp   317 个图标（192px，RGBA WebP，用于单文件内联 & 文件夹版）
   data.js             开发版数据：window.CREATURE_DATA = {...}
   creatures.json      全量结构化数据
   creatures.csv       Excel 可直接打开（UTF-8 with BOM）
@@ -67,6 +70,25 @@ ICON_DIR = OUT_DIR / "icons"
 
 CATEGORY_ORDER = ["水生生物", "陆生生物", "海岸生物"]
 CATEGORY_SHORT = {"水生生物": "鱼", "陆生生物": "虫", "海岸生物": "赶海"}
+
+# 春季系列（当前冬季版本未开放；计入总图鉴，页面标「春季未开放」）
+SPRING_GROUPS = ["春水鱼游", "滩岸铺春", "虫鸣春晓"]
+# BWIKI 上被 __NOINDEX__ + <!-- {{生物 ...}} --> 暂时隐藏的 49 个春季页面
+# （2026-12-14 编辑 158180 隐藏；鹤顶粉蝶是唯一保留在线的虫鸣春晓成员）
+HIDDEN_SPRING_PAGES = [
+    # 春水鱼游 19
+    "亚东鲑", "哲罗鲑", "宅泥鱼", "斑腰单孔鲀", "暗雷龙", "松毬鱼", "烛光鱼",
+    "玫瑰鿕", "皇帝星斑", "红纹刺鳅", "红绿灯鱼", "红薄荷神仙鱼", "蓝刀鱼",
+    "金球鲀", "金翅雀鲷", "革鲹", "香鱼", "黄身海猪鱼", "黄金蝶鱼",
+    # 滩岸铺春 14
+    "豆形拳蟹", "医生虾", "十三齿琴虾蛄", "博比特虫", "女神鸟尾蛤", "杂色龙虾",
+    "海葵岩虾", "皮皮虾", "竹蛏", "绿海胆", "蓝巨海菊蛤", "蓝龙虾", "蜜蜂虾",
+    "骷髅熊猫海鞘",
+    # 虫鸣春晓 16（第 17 个是已在线的鹤顶粉蝶）
+    "兰花螳螂", "咖啡透翅天蛾", "夹竹桃天蛾", "绿罗花金龟", "虎纹剑尾凤蝶",
+    "蜜蜂", "光明女神闪蝶", "嘉翠蛱蝶", "宽缘窗萤", "彩艳吉丁虫", "月亮蛾",
+    "玉带蜻", "电蛱蝶", "荨麻蛱蝶", "长尾大蚕蛾", "麋鹿鬼艳锹",
+]
 
 RARITY_NAME = {1: "白色", 3: "蓝色", 4: "紫色", 5: "金色", 6: "奇迹"}
 RARITY_STARS = {1: 1, 4: 2, 5: 3}  # 与 Wiki 图鉴页一致：白1星 / 紫2星 / 金3星
@@ -171,9 +193,73 @@ def crawl_list() -> list[dict]:
             rec[key] = attrs.get(f"param{idx}", "").strip()
         rec["rarity"] = int(rec["rarity"]) if rec["rarity"].isdigit() else None
         rec["season"] = rec["season"].replace(",", "、").replace("/", "、")
+        rec["wikiHidden"] = False
         rows.append(rec)
     rows.sort(key=lambda r: (CATEGORY_ORDER.index(r["category"]), r["no"] or 0, r["name"]))
     return rows
+
+
+def row_from_template(name: str, info: dict) -> dict:
+    """把被隐藏页面（不在列表页）的 {{生物}} 模板转成列表行结构。"""
+    f = info.get("fields", {})
+    venue_full = clean_wiki(f.get("万象展台", ""))
+    venue, zone = "", ""
+    if " - " in venue_full:
+        venue, zone = [x.strip() for x in venue_full.split(" - ", 1)]
+    rarity_raw = str(f.get("稀有度", "")).strip()
+    no_raw = str(f.get("编号", "")).strip()
+    return {
+        "name": name,
+        "no": int(no_raw) if no_raw.isdigit() else None,
+        "iconUrl": None,
+        "category": f.get("类别", "").strip(),
+        "type": f.get("类型", "").strip(),
+        "subtype": f.get("细分", "").strip(),
+        "rarity": int(rarity_raw) if rarity_raw.isdigit() else None,
+        "habitat": f.get("出没地", "").strip(),
+        "time": f.get("出没时间", "").strip(),
+        "weather": f.get("活跃天气", "").strip(),
+        "season": f.get("活跃季节", "").strip().replace(",", "、").replace("/", "、"),
+        "region": f.get("地区", "").strip(),
+        "group": f.get("分组", "").strip(),
+        "venue": venue,
+        "venueZone": zone,
+        "collected": "",
+        "favoriteRaw": "",
+        "cookFlag": "不可烹饪" if f.get("烹饪限制", "").strip() else "",
+        "wikiHidden": True,
+    }
+
+
+def fetch_file_icon_urls(names: list[str], batch: int = 25) -> dict[str, str]:
+    """隐藏页不在列表页输出图标，从 File:<名称>.png 取原图 URL。"""
+    def query(chunk: list[str], prefix: str) -> dict[str, str]:
+        found = {}
+        titles = "|".join(f"File:{prefix}{n}.png" for n in chunk)
+        d = api({"action": "query", "prop": "imageinfo", "iiprop": "url", "titles": titles})
+        for p in d.get("query", {}).get("pages", {}).values():
+            if "imageinfo" not in p:
+                continue
+            base = p.get("title", "").split(":", 1)[-1]
+            if base.endswith(".png"):
+                base = base[:-4]
+            if base.startswith(prefix):
+                base = base[len(prefix):]
+            found[base] = p["imageinfo"][0]["url"]
+        return found
+
+    out: dict[str, str] = {}
+    for start in range(0, len(names), batch):
+        chunk = names[start:start + batch]
+        out.update(query(chunk, ""))
+        time.sleep(0.2)
+    missing = [n for n in names if n not in out]
+    if missing:
+        for start in range(0, len(missing), batch):
+            chunk = missing[start:start + batch]
+            out.update(query(chunk, "生物 "))
+            time.sleep(0.2)
+    return out
 
 
 # ---------------------------------------------------------------- 详情页
@@ -440,6 +526,7 @@ def build_data(list_rows: list[dict], templates: dict[str, dict], group_order: d
                 friends_list.append(x)
 
         tiers = POINT_TIERS.get(rarity, POINT_TIERS[1])
+        is_spring = group in SPRING_GROUPS
         rec = {
             "name": name,
             "category": cat,
@@ -470,6 +557,9 @@ def build_data(list_rows: list[dict], templates: dict[str, dict], group_order: d
             "scientificName": clean_fld("学名"),
             "version": clean_fld("实装版本"),
             "limited": ("沐雪" in r["region"] or "沐雪" in group),
+            "availability": "spring" if is_spring else "open",
+            "availabilityLabel": "春季未开放" if is_spring else "已开放",
+            "wikiHidden": bool(r.get("wikiHidden", False)),
             "cookingLimit": clean_fld("烹饪限制"),
             "islands": islands,
             "islandsRaw": islands_raw,
@@ -512,12 +602,11 @@ def build_data(list_rows: list[dict], templates: dict[str, dict], group_order: d
     present_groups = {g["name"] for g in groups}
     reserved = []
     for gname, key in sorted(group_order.items(), key=lambda kv: tuple(kv[1])):
-        if gname in present_groups or gname in ("春水鱼游", "滩岸铺春"):
-            if gname not in present_groups:
-                reserved.append({"name": gname, "sortKey": key, "tags": group_tags.get(gname, [])})
-    # 只保留当前生物分类体系下的预留套组（排除菜肴等分组）
-    reserved = [g for g in reserved if "虫" in g["name"] or "鱼" in g["name"] or "潮" in g["name"] or "滩" in g["name"]]
+        if gname not in present_groups and gname in ("春水鱼游", "滩岸铺春"):
+            reserved.append({"name": gname, "sortKey": key, "tags": group_tags.get(gname, [])})
 
+    spring_count = sum(1 for c in creatures if c["availability"] == "spring")
+    spring_hidden_count = sum(1 for c in creatures if c["availability"] == "spring" and c["wikiHidden"])
     by_cat = Counter(c["category"] for c in creatures)
     by_rar = Counter(c["rarityName"] for c in creatures)
     by_type = Counter(c["type"] for c in creatures)
@@ -545,9 +634,13 @@ def build_data(list_rows: list[dict], templates: dict[str, dict], group_order: d
         "rarityStars": RARITY_STARS,
         "pointTiers": POINT_TIERS,
         "pointTotal": POINT_TOTAL,
+        "springGroups": SPRING_GROUPS,
+        "springCount": spring_count,
+        "springHiddenCount": spring_hidden_count,
         "reservedGroups": reserved,
         "notes": [
             "数据来自星布谷地 BWIKI（玩家共建），游戏《星布谷地》公测 1.0「沐雪季」。",
+            "春季系列（春水鱼游 / 滩岸铺春 / 虫鸣春晓）共 50 种已计入总图鉴：49 种来自 BWIKI 暂时隐藏的页面（2026-12-14 隐藏），鹤顶粉蝶为在线页；均已标「春季未开放」。",
             "图鉴分组顺序与标签取自 BWIKI 图鉴页内置的 GROUP_ORDER / CREATURE_TAGS，与游戏内万象收藏分组对齐。",
             "同一分组内按 BWIKI 图鉴编号升序排列；BWIKI 少量编号存在重复，同号按名称稳定排序。",
             "收藏积分为模板按稀有度自动计算：白色 5/8/10（合计 23），紫色 10/16/20（合计 46），金色 30/48/60（合计 138）。",
@@ -591,7 +684,8 @@ def write_data_js(data: dict) -> None:
 CSV_COLUMNS = [
     ("order", "图鉴顺序"), ("category", "类别"), ("type", "类型"), ("subtype", "细分"),
     ("no", "编号"), ("name", "名称"), ("rarity", "稀有度等级"), ("rarityName", "稀有度"),
-    ("rarityStars", "星级"), ("group", "图鉴分组"), ("desc", "描述"),
+    ("rarityStars", "星级"), ("group", "图鉴分组"), ("availabilityLabel", "开放状态"),
+    ("wikiHidden", "Wiki隐藏页"), ("desc", "描述"),
     ("season", "活跃季节"), ("time", "出没时间"), ("weather", "活跃天气"),
     ("region", "产地"), ("habitat", "出没地"), ("obtain", "获得途径"),
     ("price", "售价"), ("priceStars", "星级售价"), ("size", "体型"), ("length", "尺寸"),
@@ -610,7 +704,9 @@ def flat_row(c: dict) -> dict:
         "category": c["category"], "type": c["type"], "subtype": c["subtype"],
         "no": c["no"], "name": c["name"], "rarity": c["rarity"],
         "rarityName": c["rarityName"], "rarityStars": c["rarityStars"],
-        "group": c["group"], "desc": c["desc"], "season": c["season"],
+        "group": c["group"], "availabilityLabel": c["availabilityLabel"],
+        "wikiHidden": "是" if c["wikiHidden"] else "",
+        "desc": c["desc"], "season": c["season"],
         "time": c["time"], "weather": c["weather"], "region": c["region"],
         "habitat": c["habitat"], "obtain": c["obtain"], "price": c["price"],
         "priceStars": c["priceStars"], "size": c["size"], "length": c["length"],
@@ -671,6 +767,8 @@ def write_markdown(data: dict) -> None:
     add("- **生成条件**：活跃季节、出没时间、活跃天气三者需同时满足；产地决定可去的星域 / 星屿；出没地是具体位置。")
     add("- **稀有度**：白色 1 星（收藏积分 23）< 紫色 2 星（46）< 金色 3 星（138）。当前没有蓝色生物。")
     add("- **沐雪季限定**：2026-12-11 ~ 2027-02-22「沐雪季 · 冬日得闲时」，星海旅行 H84 区。")
+    add("- **春季未开放（🌸）**：春水鱼游 19 / 滩岸铺春 14 / 虫鸣春晓 17，共 50 种，计入总图鉴；"
+        "其中 49 种来自 BWIKI 暂时隐藏的页面（2026-12-14 隐藏），鹤顶粉蝶为在线页；当前冬季版本尚未开放。")
     add("- **编号**：BWIKI 编号不是全局唯一（少量重复），只作检索 / 组内排序参考；网页以名称为唯一键。")
     add("")
     add("## 统计")
@@ -680,6 +778,8 @@ def write_markdown(data: dict) -> None:
     add("- 细分：" + " · ".join(f"{k} {v}" for k, v in meta["stats"]["bySubtype"].items()))
     add("- 稀有度：" + " · ".join(f"{k} {v}" for k, v in meta["stats"]["byRarity"].items()))
     add(f"- 限定：常驻 {sum(1 for c in creatures if not c['limited'])} · 沐雪季限定 {sum(1 for c in creatures if c['limited'])}")
+    add(f"- 开放状态：已开放 {sum(1 for c in creatures if c['availability'] == 'open')} · "
+        f"春季未开放 {meta.get('springCount', 0)}（其中隐藏页 {meta.get('springHiddenCount', 0)}）")
     add("")
 
     # 游戏图鉴顺序
@@ -704,6 +804,8 @@ def write_markdown(data: dict) -> None:
                 extra = []
                 if c["limited"]:
                     extra.append("⛄沐雪季")
+                if c["availability"] == "spring":
+                    extra.append("🌸春季未开放")
                 if c["islands"]:
                     extra.append("星屿：" + "、".join(c["islands"]))
                 add(f"- **{c['name']}** {stars}（{rarity_short(c['rarityName'])}） · "
@@ -711,7 +813,8 @@ def write_markdown(data: dict) -> None:
                     f"{c['region']} · {c['habitat']}" + (" · " + " · ".join(extra) if extra else ""))
             add("")
     if meta.get("reservedGroups"):
-        add("> 分组表中已预留但当前 268 种里没有成员的套组："
+        add("> 分组表中已预留但当前 "
+            + str(len(creatures)) + " 种里没有成员的套组："
             + "、".join(f"{g['name']}（{' / '.join(g['tags'])}）" for g in meta["reservedGroups"]))
         add("")
 
@@ -721,7 +824,7 @@ def write_markdown(data: dict) -> None:
     add("| # | 类别 | 类型·细分 | 编号 | 名称 | 稀有度 | 分组 | 季节 | 时间 | 天气 | 产地 | 出没地 | 售价 | 积分 | 尺寸 |")
     add("|---:|---|---|---:|---|---|---|---|---|---|---|---|---|---:|---:|---|")
     for c in creatures:
-        name = ("⛄ " if c["limited"] else "") + c["name"]
+        name = ("⛄ " if c["limited"] else "") + ("🌸 " if c["availability"] == "spring" else "") + c["name"]
         add("| {order} | {category} | {ts} | {no} | **{name}** | {rar} | {group} | {season} | {time} | {weather} | {region} | {habitat} | {price} | {pts} | {length} |".format(
             order=c["order"] + 1,
             category=md_escape(c["category"]),
@@ -758,6 +861,7 @@ def write_markdown(data: dict) -> None:
     add("## 来源与说明")
     add("")
     add("- 数据源：[星布谷地 BWIKI](https://wiki.biligame.com/xbgd/) 「生物筛选 / 生物」页（文本 CC BY-SA 4.0）。")
+    add("- 春季系列 49 个隐藏页：BWIKI 页面原始 wikitext（2026-12-14 被编辑暂时隐藏，2026-12-25 抓取）；图标来自 BWIKI `File:<名称>.png`。")
     add("- 图鉴分组顺序：BWIKI `MediaWiki:XbgdCodex.js` 的 `GROUP_ORDER` / `CREATURE_TAGS`。")
     add("- 收藏积分按模板规则依稀有度计算；用途 / 小栖地 / 相关友邻通过语义查询反查。")
     add("- 游戏：《星布谷地》© 米哈游 / HoYoverse。资料为玩家整理，版本更新后以游戏内为准。")
@@ -775,14 +879,36 @@ def main() -> None:
     log("抓列表页…")
     list_rows = crawl_list()
     log("  " + " / ".join(f"{cat} {sum(1 for r in list_rows if r['category'] == cat)}" for cat in CATEGORY_ORDER))
-    names = [r["name"] for r in list_rows]
-    if len(names) != len(set(names)):
-        dup = [n for n, k in Counter(names).items() if k > 1]
+    live_names = [r["name"] for r in list_rows]
+    if len(live_names) != len(set(live_names)):
+        dup = [n for n, k in Counter(live_names).items() if k > 1]
         raise RuntimeError(f"列表页出现重名: {dup}")
+    live_set = set(live_names)
+    hidden_names = [n for n in HIDDEN_SPRING_PAGES if n not in live_set]
+    names = live_names + hidden_names
 
     log("抓详情页模板…")
     templates = fetch_templates(names)
     log(f"  详情模板 {len(templates)}/{len(names)}")
+
+    # 把 BWIKI 暂时隐藏的春季页面（不在列表页）补进来
+    hidden_rows = []
+    icon_urls = {}
+    if hidden_names:
+        missing_hidden = [n for n in hidden_names if n not in templates]
+        if missing_hidden:
+            log(f"  ! 隐藏春季页缺失 {len(missing_hidden)}: {missing_hidden}")
+        hidden_ok = [n for n in hidden_names if n in templates]
+        hidden_rows = [row_from_template(n, templates[n]) for n in hidden_ok]
+        icon_urls = fetch_file_icon_urls(hidden_ok)
+        missing_icon = [n for n in hidden_ok if n not in icon_urls]
+        if missing_icon:
+            log(f"  ! 隐藏春季页缺少图标 {len(missing_icon)}: {missing_icon}")
+        for r in hidden_rows:
+            r["iconUrl"] = icon_urls.get(r["name"])
+        log(f"  + 隐藏春季页 {len(hidden_rows)} 条（春水鱼游 / 滩岸铺春 / 虫鸣春晓）")
+        list_rows.extend(hidden_rows)
+    row_by_name = {r["name"]: r for r in list_rows}
 
     log("抓图鉴分组元数据…")
     group_order, group_tags, gadget_updated = fetch_group_meta()
@@ -798,7 +924,7 @@ def main() -> None:
             c["icon"] = f"icons/{fname}" if (ICON_DIR / fname).exists() else ""
     else:
         for i, c in enumerate(data["creatures"], 1):
-            row = next(r for r in list_rows if r["name"] == c["name"])
+            row = row_by_name.get(c["name"], {})
             # 列表顺序与最终顺序不同，用名称对应源行
             c["icon"] = prepare_icon({"name": c["name"], "iconUrl": row.get("iconUrl")},
                                      refresh=args.refresh_icons, skip=False)

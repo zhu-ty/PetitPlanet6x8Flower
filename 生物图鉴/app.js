@@ -16,6 +16,7 @@
   const GROUPS_BY_CAT = {};
   CATS.forEach(cat => { GROUPS_BY_CAT[cat] = GROUPS.filter(g => g.category === cat); });
   const GROUP_TAGS = D.groupTags || {};
+  const SPRING_GROUPS = new Set(D.meta.springGroups || ['春水鱼游', '滩岸铺春', '虫鸣春晓']);
 
   const state = {
     tab: 'codex',
@@ -31,6 +32,7 @@
       cat: 'all',
       rarity: 'all',
       status: 'all',
+      avail: 'all',
       type: 'all',
       subtype: 'all',
       group: 'all',
@@ -139,10 +141,21 @@
     return c.limited ? '<span class="limited-tag" title="沐雪季限定（2026-12-11 ~ 2027-02-22）">⛄ 沐雪季</span>' : '';
   }
 
+  function isSpring(c) {
+    return c.availability === 'spring' || SPRING_GROUPS.has(c.group);
+  }
+
+  function springTag(c) {
+    return isSpring(c)
+      ? '<span class="spring-tag" title="春季系列生物（春水鱼游 / 滩岸铺春 / 虫鸣春晓），当前冬季版本暂未开放捕捉">🌸 春季未开放</span>'
+      : '';
+  }
+
   function searchBlob(c) {
     return [
       c.name, c.scientificName, c.desc, c.science, c.firstCatch,
       c.group, c.region, c.region && regionFull(c.region), c.islandsRaw,
+      c.availabilityLabel, c.wikiHidden ? '隐藏页' : '',
       c.type, c.subtype, c.category, c.obtain, c.habitat, c.season, c.time, c.weather,
       c.uses && c.uses.craft ? c.uses.craft.join(' ') : '',
       c.uses && c.uses.cook ? c.uses.cook.join(' ') : '',
@@ -269,6 +282,7 @@
       '<img src="' + esc(c.icon) + '" alt="" loading="lazy" decoding="async" draggable="false">' +
       '<span class="tile-no">#' + c.no + '</span>' +
       '<span class="tile-stars">' + stars(c) + '</span>' +
+      (isSpring(c) ? '<span class="tile-flag" title="春季未开放（活跃季节：' + esc(c.season) + '）">春季</span>' : '') +
       '<button class="tile-check js-tile-check' + (found ? ' on' : '') + '" type="button" aria-label="' + (found ? '取消已收集' : '标记为已收集') + '" aria-pressed="' + (found ? 'true' : 'false') + '">✓</button>' +
       '</div>' +
       '<div class="tile-name" title="' + esc(c.name) + '">' + esc(c.name) + '</div>' +
@@ -291,9 +305,10 @@
       const done = allInGroup.filter(c => state.found.has(c.name)).length;
       const total = allInGroup.length;
       const folded = !!state.codex.collapsed[g.name];
-      const tags = currentGroupTags(g).map(t =>
-        '<span class="group-tag' + (/沐雪|雪/.test(t) ? ' snow' : '') + '">' + esc(t) + '</span>'
-      ).join('');
+      const tags = currentGroupTags(g).map(t => {
+        const cls = /沐雪|雪/.test(t) ? ' snow' : (/春/.test(t) ? ' spring' : '');
+        return '<span class="group-tag' + cls + '">' + esc(t) + '</span>';
+      }).join('');
       const pct = total ? Math.round(done * 100 / total) : 0;
       sections.push(
         '<section class="group-sec' + (folded ? ' fold' : '') + '" data-group="' + esc(g.name) + '">' +
@@ -379,6 +394,12 @@
       '全地区', '禾夏', '塔法', '禾夏H83区星屿特产', '塔法T31区星屿特产', '沐雪季·禾夏H84区星屿特产'
     ]), '全部产地', regionFull);
     fillSelect('#w-size', orderBy(uniqueVals('size'), ['小', '中', '大', '巨型']), '全部体型');
+    const availEl = $('#w-avail');
+    if (availEl) {
+      availEl.innerHTML = '<option value="all">全部开放状态</option>' +
+        '<option value="open">已开放</option>' +
+        '<option value="spring">🌸 春季未开放</option>';
+    }
 
     $$('button', els.wikiStatus).forEach(b => {
       b.addEventListener('click', () => {
@@ -410,7 +431,7 @@
       '#w-type': 'type', '#w-subtype': 'subtype', '#w-group': 'group',
       '#w-habitat': 'habitat', '#w-season': 'season', '#w-time': 'time',
       '#w-weather': 'weather', '#w-region': 'region', '#w-size': 'size',
-      '#w-sort': 'sort'
+      '#w-avail': 'avail', '#w-sort': 'sort'
     };
     Object.keys(selectMap).forEach(sel => {
       const el = $(sel);
@@ -432,16 +453,16 @@
 
   function resetWikiFilters() {
     state.wiki = {
-      q: '', cat: 'all', rarity: 'all', status: 'all',
+      q: '', cat: 'all', rarity: 'all', status: 'all', avail: 'all',
       type: 'all', subtype: 'all', group: 'all', habitat: 'all',
       season: 'all', time: 'all', weather: 'all', region: 'all',
       size: 'all', sort: 'order'
     };
     els.wikiQ.value = '';
     ['#w-type', '#w-subtype', '#w-group', '#w-habitat', '#w-season', '#w-time',
-      '#w-weather', '#w-region', '#w-size', '#w-sort'].forEach(sel => {
+      '#w-weather', '#w-region', '#w-size', '#w-avail', '#w-sort'].forEach(sel => {
         const el = $(sel);
-        if (el) el.value = state.wiki[sel === '#w-sort' ? 'sort' : sel.slice(3)];
+        if (el) el.value = sel === '#w-sort' ? state.wiki.sort : (sel === '#w-avail' ? state.wiki.avail : state.wiki[sel.slice(3)]);
       });
     syncWikiChips();
     renderWikiGrid();
@@ -453,6 +474,8 @@
     if (w.rarity !== 'all' && String(c.rarity) !== w.rarity) return false;
     if (w.status === 'todo' && state.found.has(c.name)) return false;
     if (w.status === 'done' && !state.found.has(c.name)) return false;
+    if (w.avail === 'open' && isSpring(c)) return false;
+    if (w.avail === 'spring' && !isSpring(c)) return false;
     if (w.type !== 'all' && c.type !== w.type) return false;
     if (w.subtype !== 'all' && c.subtype !== w.subtype) return false;
     if (w.group !== 'all' && c.group !== w.group) return false;
@@ -503,7 +526,7 @@
       '<div class="' + iconCls + '"><img src="' + esc(c.icon) + '" alt="" loading="lazy" decoding="async" draggable="false"></div>' +
       '<div class="card-head">' +
       '<div class="card-title-row"><h3 class="card-title">' + esc(c.name) + '</h3>' +
-      rarityPill(c) + limitedTag(c) + '</div>' +
+      rarityPill(c) + limitedTag(c) + springTag(c) + '</div>' +
       '<div class="card-sub">#' + c.no + ' · ' + esc(kindPath(c)) + ' · ' + esc(c.group) + '</div>' +
       '<div class="tags" style="margin-top:5px">' + conditionTags(c) + '</div>' +
       '</div>' +
@@ -613,7 +636,7 @@
         '<div class="' + plateCls + ' modal-icon"><img src="' + esc(c.icon) + '" alt=""></div>' +
         '<div class="modal-headinfo">' +
         '<div class="modal-title-row"><h2 class="modal-title">' + esc(c.name) + '</h2>' +
-        rarityPill(c) + limitedTag(c) + '<span class="modal-no">#' + c.no + '</span></div>' +
+        rarityPill(c) + limitedTag(c) + springTag(c) + '<span class="modal-no">#' + c.no + '</span></div>' +
         '<div class="modal-sub">' + esc(kindPath(c)) + ' · 图鉴分组：' + esc(c.group) +
         (groupTags ? ' <span class="group-tags">' + groupTags + '</span>' : '') + '</div>' +
         (descText ? '<p class="modal-desc">' + descText + '</p>' : '') +
@@ -640,7 +663,7 @@
         (c.firstCatch ? '<div class="modal-sec"><h3>首次捕获</h3><p>' + esc(c.firstCatch) + '</p></div>' : '') +
         '</div>' +
         '<div class="modal-foot">' +
-        '<span>数据来自星布谷地 BWIKI · 页面更新 ' + esc((c.pageUpdated || '').slice(0, 10) || '—') + '</span>' +
+        '<span>数据来自星布谷地 BWIKI' + (c.wikiHidden ? '（该条目来自暂时隐藏的春季页面）' : '') + ' · 页面更新 ' + esc((c.pageUpdated || '').slice(0, 10) || '—') + '</span>' +
         (c.url ? '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">打开 BWIKI 资料页 ↗</a>' : '') +
         '</div>';
     }
@@ -666,57 +689,67 @@
     const m = D.meta;
     const stats = m.stats || {};
     const limitedCount = ALL.filter(c => c.limited).length;
+    const springCount = ALL.filter(c => isSpring(c)).length;
+    const openCount = ALL.length - springCount;
+    const springHiddenCount = ALL.filter(c => c.wikiHidden).length;
+    const subtypeCount = key => stats.bySubtype ? (stats.bySubtype[key] || 0) : 0;
     const groupRows = GROUPS.map(g => {
       const n = ALL.filter(c => c.group === g.name).length;
-      const tags = currentGroupTags(g).map(t => '<span class="tag' + (/雪/.test(t) ? ' snow' : '') + '">' + esc(t) + '</span>').join(' ');
+      const tags = currentGroupTags(g).map(t => '<span class="tag' + (/雪/.test(t) ? ' snow' : (/春/.test(t) ? ' spring' : '')) + '">' + esc(t) + '</span>').join(' ');
       return '<div class="gl-row"><b>' + esc(g.category) + ' · ' + esc(g.name) + '</b>' + tags + '<em>' + n + ' 种</em></div>';
     }).join('');
     const reserved = (m.reservedGroups || []).map(g =>
       esc(g.name) + '（' + esc((g.tags || []).join(' / ')) + '）').join('、');
     const typeStats = Object.keys(stats.byType || {}).map(k => esc(k) + ' ' + stats.byType[k]).join(' · ');
     const rarityStats = Object.keys(stats.byRarity || {}).map(k => esc(k) + ' ' + stats.byRarity[k]).join(' · ');
+    const springGroupSummary = ['春水鱼游', '滩岸铺春', '虫鸣春晓'].map(g => {
+      const n = ALL.filter(c => c.group === g).length;
+      return esc(g) + ' ' + n;
+    }).join(' / ');
 
     els.aboutWrap.innerHTML =
       '<div class="about-card"><h2>这是什么</h2>' +
-      '<p>《星布谷地》公测 1.0「沐雪季」的<strong>全生物图鉴</strong>：把水生生物（河鱼 / 海鱼）、陆生生物（昆虫 / 鼠妇 / 蜗牛 / 守宫等）、海岸生物（赶海）共 ' + ALL.length + ' 种整理在一页，支持按来源地、生成条件、稀有度、类型、分组筛选，并可记录收集进度。</p>' +
+      '<p>《星布谷地》公测 1.0「沐雪季」的<strong>全生物图鉴</strong>：把水生生物（河鱼 / 海鱼）、陆生生物（昆虫 / 鼠妇 / 蜗牛 / 守宫等）、海岸生物（赶海）共 ' + ALL.length + ' 种整理在一页，包含常规常驻、沐雪季限定与春季系列（' + springCount + ' 种，标 🌸 春季未开放）；支持按来源地、生成条件、稀有度、类型、分组筛选，并可记录收集进度。</p>' +
       '<div class="stat-grid">' +
       '<div class="stat-box"><b>' + ALL.length + '</b><span>生物总数</span></div>' +
       '<div class="stat-box"><b>' + (stats.byCategory ? stats.byCategory['水生生物'] : 0) + '</b><span>水生（鱼）</span></div>' +
       '<div class="stat-box"><b>' + (stats.byCategory ? stats.byCategory['陆生生物'] : 0) + '</b><span>陆生（虫等）</span></div>' +
       '<div class="stat-box"><b>' + (stats.byCategory ? stats.byCategory['海岸生物'] : 0) + '</b><span>海岸（赶海）</span></div>' +
       '<div class="stat-box"><b>' + limitedCount + '</b><span>沐雪季限定</span></div>' +
+      '<div class="stat-box"><b>' + springCount + '</b><span>🌸 春季未开放</span></div>' +
       '<div class="stat-box"><b>' + GROUPS.length + '</b><span>图鉴分组</span></div>' +
       '</div>' +
-      '<p class="modal-note">稀有度：' + rarityStats + '　｜　类型：' + typeStats + '</p>' +
+      '<p class="modal-note">已开放 ' + openCount + ' 种 · 春季未开放 ' + springCount + ' 种（' + springGroupSummary + '）　｜　稀有度：' + rarityStats + '　｜　类型：' + typeStats + '</p>' +
       '</div>' +
 
       '<div class="about-card"><h2>游戏图鉴：分组与顺序</h2>' +
-      '<p>「游戏图鉴」页签按<strong>万象收藏的套组顺序</strong>排列：先按套组顺序，再按组内图鉴编号升序（同号按名称稳定排序）。分组顺序与标签取自 BWIKI 图鉴页内置的 <code>GROUP_ORDER</code> / <code>CREATURE_TAGS</code>，和游戏内图鉴分组一致；比如水域类依次是「鱼荡四季 → 鱼荡四季·特产 → 海阔任鱼跃 → 冬鱼潜渊 → 星屿之澹/之沧（禾夏、塔法）→ 沐雪季套组」。</p>' +
-      '<p>你可以在「游戏图鉴」里按分类切换，一组一组往下勾；组头右侧显示该组已收集进度，顶部显示总进度。组内顺序对齐游戏内图鉴，方便按图鉴顺序找还差哪些。</p>' +
+      '<p>「游戏图鉴」页签按<strong>万象收藏的套组顺序</strong>排列：先按套组顺序，再按组内图鉴编号升序（同号按名称稳定排序）。分组顺序与标签取自 BWIKI 图鉴页内置的 <code>GROUP_ORDER</code> / <code>CREATURE_TAGS</code>，和游戏内图鉴分组一致；比如水域类依次是「鱼荡四季 → 鱼荡四季·特产 → 海阔任鱼跃 → 冬鱼潜渊 → 春水鱼游 → 星屿之澹/之沧（禾夏、塔法）→ 沐雪季套组」。</p>' +
+      '<p>你可以在「游戏图鉴」里按分类切换，一组一组往下勾；组头右侧显示该组已收集进度，顶部显示总进度。组内顺序对齐游戏内图鉴，方便按图鉴顺序找还差哪些。春季三组（春水鱼游 / 滩岸铺春 / 虫鸣春晓）同样计入总图鉴（当前共 ' + ALL.length + ' 种），组内生物以 🌸 标记「春季未开放」，可在「全生物速查」的开放状态下单独筛选。</p>' +
       '<div class="group-list-about">' + groupRows + '</div>' +
-      (reserved ? '<p class="modal-note" style="margin-top:8px">BWIKI 分组表中已预留、但当前 ' + ALL.length + ' 种里还没有成员的套组：' + reserved + '（可能是后续季节内容）。</p>' : '') +
-      '<p class="modal-note">注意：BWIKI 的图鉴编号在沐雪季 / 星屿等新增条目里存在少量重复（同一分类下共 102 个不同编号对应 120 条水生生物），页面按编号升序、同号按名称排；如果游戏内实际顺序与这里不同，以游戏内为准。</p>' +
+      (reserved ? '<p class="modal-note" style="margin-top:8px">BWIKI 分组表中已预留、但当前 ' + ALL.length + ' 种里还没有成员的套组：' + reserved + '。</p>' : '') +
+      '<p class="modal-note">注意：BWIKI 的图鉴编号在沐雪季 / 星屿等新增条目里存在少量重复，页面按编号升序、同号按名称排；如果游戏内实际顺序与这里不同，以游戏内为准。</p>' +
       '</div>' +
 
       '<div class="about-card"><h2>属性怎么读</h2>' +
       '<ul>' +
-      '<li><strong>分类</strong>：水生生物（河鱼 62 / 海鱼 58）、陆生生物（昆虫 71 + 陆生节肢 / 软体 / 爬行 9）、海岸生物（甲壳 / 软体 / 棘皮 / 刺胞 / 被囊）。</li>' +
+      '<li><strong>分类</strong>：水生生物（河鱼 ' + subtypeCount('河鱼') + ' / 海鱼 ' + subtypeCount('海鱼') + '）、陆生生物（昆虫 ' + (stats.byType ? (stats.byType['昆虫'] || 0) : 0) + ' + 其他陆生）、海岸生物（甲壳 / 软体 / 棘皮 / 刺胞 / 被囊 / 环节动物等）。</li>' +
       '<li><strong>生成条件</strong>：活跃季节、出没时间、活跃天气三者需同时满足；产地决定星域 / 星屿（星海旅行 H83 / T31 / 沐雪季 H84）；出没地是具体位置（河流 / 山地湖泊 / 近海 / 潮汐带 / 空中 / 草地 / 树枝…）。</li>' +
       '<li><strong>获得途径</strong>：钓鱼（河域 / 海域）、赶海、捕虫；部分生物还有小栖地布景解锁条件或吸引小栖地。</li>' +
       '<li><strong>稀有度</strong>：白色 1 星（收藏积分合计 23）、紫色 2 星（46）、金色 3 星（138）；目前没有蓝色生物。收藏积分档位：白 5/8/10，紫 10/16/20，金 30/48/60。</li>' +
       '<li><strong>沐雪季限定</strong>：2026-12-11 ~ 2027-02-22「沐雪季 · 冬日得闲时」，星海旅行 H84 区。页面上带「⛄ 沐雪季」标记。</li>' +
+      '<li><strong>🌸 春季未开放</strong>：活跃季节为春季 / 夏季的春季系列（春水鱼游 19 / 滩岸铺春 14 / 虫鸣春晓 17，共 50 种），计入总图鉴但当前冬季版本不能捕捉；其中 ' + springHiddenCount + ' 条来自 BWIKI 暂时隐藏页，鹤顶粉蝶为在线页。</li>' +
       '<li><strong>用途 / 相关</strong>：详情弹窗列出该生物作为制作材料或食材可做的物品 / 菜肴，以及相关物品、相关友邻、星屿分布、万象科普与首次捕获文本。</li>' +
       '</ul>' +
       '</div>' +
 
       '<div class="about-card"><h2>收集进度</h2>' +
-      '<p>在「游戏图鉴」勾选右上角圆点，或在「全生物速查」/ 详情弹窗点「标记已收集」，即可记录已发现的生物；所有生物默认完整显示（名字、图标、条件与资料）。</p>' +
+      '<p>在「游戏图鉴」勾选右上角圆点，或在「全生物速查」/ 详情弹窗点「标记已收集」，即可记录已发现的生物；所有生物默认完整显示（名字、图标、条件与资料）。春季系列也计入总进度（分母 ' + ALL.length + '）。</p>' +
       '<p>收集进度保存在本机浏览器 localStorage（key <code>' + STORE_KEY + '</code>），每次勾选自动保存；换电脑 / 清缓存前用右上角「导出存档」下载 JSON，新设备用「导入存档」恢复。清空只清收集记录。</p>' +
       '</div>' +
 
       '<div class="about-card"><h2>数据来源 &amp; 更新</h2>' +
       '<ul>' +
-      '<li>数据源：<a href="' + esc(m.source || 'https://wiki.biligame.com/xbgd/') + '" target="_blank" rel="noopener">星布谷地 BWIKI</a>「生物筛选 / 生物」页（玩家共建，文本 CC BY-SA 4.0）。</li>' +
+      '<li>数据源：<a href="' + esc(m.source || 'https://wiki.biligame.com/xbgd/') + '" target="_blank" rel="noopener">星布谷地 BWIKI</a>「生物筛选 / 生物」页（玩家共建，文本 CC BY-SA 4.0）；春季 ' + springHiddenCount + ' 个隐藏页取自 BWIKI 页面原始 wikitext（2026-12-14 编辑暂时隐藏）与 <code>File:&lt;名称&gt;.png</code> 图标。</li>' +
       '<li>抓取时间：' + esc(m.crawledAt || '—') + '；Wiki 生物筛选页更新：' + esc((m.wikiIndexUpdated || '—').slice(0, 10)) + '，生物图鉴页更新：' + esc((m.wikiBioPageUpdated || '—').slice(0, 10)) + '，分组定义更新：' + esc((m.wikiGadgetUpdated || '—').slice(0, 10)) + '。</li>' +
       '<li>用途 / 解锁小栖地 / 相关友邻通过 BWIKI 语义查询反查；收藏积分按 Wiki 模板规则依稀有度计算。游戏：《星布谷地》© 米哈游 / HoYoverse。</li>' +
       '<li>资料为玩家整理，版本更新后以游戏内为准；如需重新抓取，见同目录 README / HANDOFF。</li>' +
