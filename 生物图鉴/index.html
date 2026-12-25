@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星布谷地 · 生物图鉴</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>星布谷地 · 生物图鉴</h1>
+    <p class="sub">水生 / 陆生 / 海岸 全生物速查 · 万象收藏分组对齐 · 图标与收集进度</p>
+  </div>
+  <div class="actions">
+    <button id="btn-export" class="btn">导出存档</button>
+    <button id="btn-import" class="btn">导入存档</button>
+    <input id="file-import" type="file" accept=".json,application/json" hidden>
+    <button id="btn-reset" class="btn ghost">清空</button>
+  </div>
+</header>
+
+<section class="statusbar">
+  <div class="progress">
+    <div class="bar"><i id="bar-fill"></i></div>
+    <div class="nums">
+      已收集 <b id="stat-found">0</b> / <span id="stat-total">0</span>
+      <span class="dot">·</span> 水生 <b id="stat-water">0</b>/<span id="total-water">0</span>
+      <span class="dot">·</span> 陆生 <b id="stat-land">0</b>/<span id="total-land">0</span>
+      <span class="dot">·</span> 海岸 <b id="stat-coast">0</b>/<span id="total-coast">0</span>
+      <span class="dot">·</span> 还差 <b id="stat-left">0</b>
+    </div>
+  </div>
+  <div class="save-state" id="save-state">勾选会自动保存在本机浏览器</div>
+</section>
+
+<nav class="tabs" id="tabs">
+  <button class="tab on" data-tab="codex">游戏图鉴</button>
+  <button class="tab" data-tab="wiki">全生物速查</button>
+  <button class="tab" data-tab="about">说明 / 来源</button>
+</nav>
+
+<main>
+  <!-- 游戏图鉴：按游戏内万象收藏分组与顺序 -->
+  <section class="tab-panel" id="panel-codex">
+    <div class="toolbar">
+      <div class="codex-cats" id="codex-cats"></div>
+      <div class="codex-tools">
+        <input id="codex-q" class="input" type="search" placeholder="搜名字 / 编号 / 图鉴分组…" aria-label="搜索游戏图鉴">
+        <div class="seg" id="codex-status" role="group" aria-label="按收集状态筛选">
+          <button data-status="all" class="on">全部</button>
+          <button data-status="todo">未收集</button>
+          <button data-status="done">已收集</button>
+        </div>
+        <span class="filter-count" id="codex-count"></span>
+      </div>
+    </div>
+    <p class="hintline">
+      顺序对齐游戏内<strong>万象收藏</strong>：先按图鉴套组顺序，组内按图鉴编号。勾选右上角圆点 = 已收集；点击卡片看完整资料。
+    </p>
+    <div class="codex-body" id="codex-body"></div>
+    <p id="codex-empty" class="no-result" hidden>没有符合条件的生物。</p>
+  </section>
+
+  <!-- 全生物速查：筛选 / Wiki -->
+  <section class="tab-panel" id="panel-wiki" hidden>
+    <div class="toolbar">
+      <div class="filters-row">
+        <input id="wiki-q" class="input" type="search" placeholder="搜名字 / 学名 / 描述 / 科普 / 星屿 / 用途…" aria-label="搜索全生物">
+        <div class="chips" id="wiki-cats"></div>
+        <div class="chips" id="wiki-rarity"></div>
+        <div class="seg" id="wiki-status" role="group" aria-label="按收集状态筛选">
+          <button data-status="all" class="on">全部</button>
+          <button data-status="todo">未收集</button>
+          <button data-status="done">已收集</button>
+        </div>
+      </div>
+      <div class="filters-row" id="wiki-selects">
+        <select id="w-type" class="select" aria-label="类型"></select>
+        <select id="w-subtype" class="select" aria-label="细分"></select>
+        <select id="w-group" class="select" aria-label="图鉴分组"></select>
+        <select id="w-habitat" class="select" aria-label="出没地"></select>
+        <select id="w-season" class="select" aria-label="活跃季节"></select>
+        <select id="w-time" class="select" aria-label="出没时间"></select>
+        <select id="w-weather" class="select" aria-label="活跃天气"></select>
+        <select id="w-region" class="select" aria-label="产地"></select>
+        <select id="w-size" class="select" aria-label="体型"></select>
+        <select id="w-sort" class="select" aria-label="排序">
+          <option value="order">排序：图鉴顺序</option>
+          <option value="rarity">排序：稀有度从高到低</option>
+          <option value="price">排序：售价从高到低</option>
+          <option value="no">排序：编号升序</option>
+          <option value="name">排序：名称</option>
+        </select>
+        <button id="wiki-reset" class="chip-btn reset-btn">重置筛选</button>
+        <span class="filter-count" id="wiki-count"></span>
+      </div>
+    </div>
+    <div class="wiki-grid" id="wiki-grid"></div>
+    <p id="wiki-empty" class="no-result" hidden>没有符合筛选条件的生物，试试放宽条件。</p>
+  </section>
+
+  <!-- 说明 / 来源 -->
+  <section class="tab-panel" id="panel-about" hidden>
+    <div class="about-wrap" id="about-wrap"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>资料整理自星布谷地 BWIKI（玩家共建）；图鉴分组顺序与标签来自 BWIKI 图鉴页套组定义。游戏：《星布谷地》© 米哈游 / HoYoverse。</p>
+  <p>收集进度只存在本机浏览器（localStorage）。换电脑 / 清缓存前记得「导出存档」。</p>
+</footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="生物详情">
+  <div class="modal-dialog" id="modal-dialog"></div>
+</div>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

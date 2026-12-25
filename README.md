@@ -5,14 +5,14 @@
 | 目录 | 内容 | 入口 |
 |---|---|---|
 | `种花清单/` | 13 种花、48 个杂交组合的种花打勾页；23 种成品速查；稀有度与采摘提示 | `种花清单/星布谷地种花清单.html` |
-| `鱼类图鉴/` | 120 种鱼的数据、离线筛选页、CSV / JSON / Markdown | `鱼类图鉴/fish.html` |
+| `生物图鉴/` | 268 种生物（水生 120 / 陆生 80 / 海岸 68）：游戏图鉴分组顺序、收集进度、条件筛选、图标、CSV / JSON / Markdown | `生物图鉴/星布谷地生物图鉴.html` |
 | `友邻礼物/` | 12 位友邻的生日、喜爱、好感偏好、讨厌 | `友邻礼物/星布谷地友邻礼物一览.html` |
 | `星海旅行/` | 36 座星屿、一次性宝箱 / 创想卡追踪、地图、图鉴路线、FAQ | `星海旅行/星海旅行手册.html` |
 
 ## 快速打开
 
 - **种花**：`种花清单/星布谷地种花清单.html`（推荐 Chrome / Edge）
-- **鱼**：`鱼类图鉴/fish.html`
+- **生物**：`生物图鉴/星布谷地生物图鉴.html`（推荐 Chrome / Edge）
 - **友邻**：`友邻礼物/星布谷地友邻礼物一览.html`
 - **星海**：`星海旅行/星海旅行手册.html`
 
@@ -27,11 +27,14 @@
 │   ├── 原图/                        # 两张攻略原图（重抠图标时才用）
 │   ├── src/                        # 源码、图标、构建脚本
 │   └── README.md / HANDOFF.md
-├── 鱼类图鉴/                        # 鱼
-│   ├── fish.html / fish.csv / fish.json
-│   ├── 鱼类图鉴.md
-│   ├── crawl_fish.py
-│   └── README.md
+├── 生物图鉴/                        # 水生 / 陆生 / 海岸全部生物
+│   ├── 星布谷地生物图鉴.html        # 单文件入口（CSS/JS/图标内联）
+│   ├── index.html / data.js / app.js / style.css
+│   ├── icons/                       # 268 个 WebP 图标（生成物）
+│   ├── creatures.json / creatures.csv / 生物图鉴.md
+│   ├── crawl_creatures.py           # 抓取 + 图标 + 数据 / Markdown 生成
+│   ├── tools/build_single.py        # 打包单文件
+│   └── README.md / HANDOFF.md
 ├── 友邻礼物/                        # 好感度
 │   ├── 星布谷地友邻礼物一览.html / .md
 │   ├── images/01~12.png
@@ -52,6 +55,8 @@
 - 「导出存档」默认下载到浏览器下载目录；放到仓库根目录也不会进 git（`.gitignore` 已忽略
   `星布谷地种花清单_*.json`）。
 - 换电脑 / 清缓存 / 换浏览器前记得导出；换浏览器后用「导入存档」恢复。
+- **生物收集进度**存在 localStorage（key `xbgd-creature-found-v1`），同样支持导出 / 导入
+  （文件名 `星布谷地生物图鉴_YYYYMMDD-HHMM.json`，已在 `.gitignore` 里忽略）。
 - 鱼的 CSV / JSON 是静态数据，不涉及进度。
 - **星海宝箱进度**存在 localStorage（key `xbgd-starsea-opened-v1`），同样支持导出 / 导入；
   导出的 `星海旅行_一次性宝箱_*.json` 也已在 `.gitignore` 里忽略。
@@ -64,9 +69,10 @@ cd 种花清单/src/tools
 python build_assets.py
 python build_single.py
 
-# 鱼：从 BWIKI 重新抓取（只依赖 Python 标准库）
-cd 鱼类图鉴
-python crawl_fish.py
+# 生物：从 BWIKI 重新抓取全部 268 种生物 + 图标 + 语义反查，再打包单文件（需要 Pillow）
+cd 生物图鉴
+python crawl_creatures.py
+python tools/build_single.py
 
 # 星海：重新打包单文件（地图内联）
 cd 星海旅行/tools
@@ -77,7 +83,8 @@ python build_single.py
 
 ## 来源与版权
 
-- 鱼类数据：[星布谷地 BWIKI](https://wiki.biligame.com/xbgd/)（文本 CC BY-SA 4.0）。
+- 生物数据：[星布谷地 BWIKI](https://wiki.biligame.com/xbgd/)「生物筛选 / 生物」页（文本 CC BY-SA 4.0）；
+  图鉴分组顺序 / 标签取自 BWIKI `MediaWiki:XbgdCodex.js` 的 `GROUP_ORDER` / `CREATURE_TAGS`。
 - 友邻礼物：B 站专栏「星布谷地友邻礼物一览」（作者 安瑾年ovo，cv54249942）。
 - 星海旅行：BWIKI「星海旅行 / 星屿一览」+ 木木星海地图 + 玩家攻略图（小铭同学 qaQ233 等）。
 - 花的配方：综合 BWIKI 与玩家攻略图整理，2026-12 已逐条核对。

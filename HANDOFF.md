@@ -10,12 +10,12 @@
 - 仓库：**`zhu-ty/PetitPlanet6x8Flower`**，纯静态资料，没有后端、没有依赖服务。
 - 四个文件夹：
   1. **`种花清单/`**：13 种花 × 48 组合的打勾网页 + 23 种成品速查 + 稀有度/采摘提示；
-  2. **`鱼类图鉴/`**：120 种鱼的离线筛选页 + CSV/JSON/Markdown + 抓取脚本；
+  2. **`生物图鉴/`**：268 种生物（水生 120 / 陆生 80 / 海岸 68）的游戏图鉴分组顺序 / 收集进度 / 条件筛选页 + 图标 + CSV/JSON/Markdown + 抓取脚本；
   3. **`友邻礼物/`**：12 位友邻的生日、喜爱、好感、讨厌（一图流 + 文字版 + 12 张原图）；
   4. **`星海旅行/`**：36 座星屿的资料 + 一次性宝箱/创想卡打勾 + 地图 / 路线 / FAQ。
 - 全仓库相对路径、无密钥；根目录的 `星布谷地种花清单_*.json` 和 `星海旅行_一次性宝箱_*.json`
   是本地存档，已被 `.gitignore` 忽略。
-- 花需要 Python + Pillow + numpy；鱼和星海只依赖 Python 标准库；友邻礼物是静态文件。
+- 花需要 Python + Pillow + numpy；生物需要 Python + Pillow（图标转 WebP）；星海只依赖 Python 标准库；友邻礼物是静态文件。
 
 ---
 
@@ -23,7 +23,7 @@
 
 ```
 星布谷地花朵/
-├── README.md                       # 仓库总览（三个入口）
+├── README.md                       # 仓库总览（四个入口）
 ├── HANDOFF.md                      # 本文件
 ├── .gitignore / .gitattributes
 ├── 种花清单/                        # 花
@@ -32,12 +32,14 @@
 │   ├── README.md                   # 使用说明
 │   ├── HANDOFF.md                  # 花板块的详细技术文档（数据模型/布局/坑）
 │   └── src/                        # 源码：index.html / style.css / app.js / data.js / icons/ / tools/
-├── 鱼类图鉴/                        # 鱼
-│   ├── fish.html                   # 离线筛选页（自包含，双击即用）
-│   ├── fish.csv / fish.json        # 表格 / 全量数据
-│   ├── 鱼类图鉴.md                  # 主表 + 速查
-│   ├── crawl_fish.py               # 抓取脚本（可重跑）
-│   └── README.md                   # 字段说明 / 校验 / 坑
+├── 生物图鉴/                        # 水生 / 陆生 / 海岸全部生物
+│   ├── 星布谷地生物图鉴.html          # 单文件入口（约 2.7 MB，CSS/JS/268 图标内联）
+│   ├── index.html / style.css / app.js / data.js
+│   ├── icons/                        # 268 个 WebP 图标（生成物）
+│   ├── creatures.json / creatures.csv / 生物图鉴.md
+│   ├── crawl_creatures.py            # 抓取 + 图标 + 数据 / Markdown 生成
+│   ├── tools/build_single.py         # 打包单文件
+│   └── README.md / HANDOFF.md
 ├── 友邻礼物/                        # 好感度
 │   ├── 星布谷地友邻礼物一览.html     # 一图流（缩略图内联）
 │   ├── 星布谷地友邻礼物一览.md       # 文字版
@@ -79,21 +81,32 @@
 
 - 详细的数据模型、布局表、踩坑记录都在 **`种花清单/HANDOFF.md`**。
 
-### 2.2 鱼类图鉴（鱼）
+### 2.2 生物图鉴（水生 / 陆生 / 海岸）
 
-- **入口**：`鱼类图鉴/fish.html`（自包含，无外链）。
-- **数据**：120 条鱼（24 条沐雪季限定），来自 BWIKI「水生生物」；
-  `fish.csv` 可直接用 Excel 打开，`fish.json` 含描述/售价/尺寸/产地等字段。
-- **抓取**：`crawl_fish.py` 只用 Python 标准库，约 1 分钟；BWiki 的 WAF 需要
-  `Referer: https://wiki.biligame.com/xbgd/`，脚本已处理：
+- **入口**：`生物图鉴/星布谷地生物图鉴.html`（单文件约 2.7 MB，CSS/JS/268 个图标全部内联）；
+  文件夹版 `生物图鉴/index.html`。
+- **数据**：268 种生物（水生 120 / 陆生 80 / 海岸 68；稀有度白 74 / 紫 125 / 金 69；
+  沐雪季限定 48），来自 BWIKI「生物筛选 / 生物」。
+  `creatures.csv` 可直接用 Excel 打开，`creatures.json` 含全部字段（描述 / 售价 / 尺寸 / 收藏积分 /
+  科普 / 首次捕获 / 星屿分布 / 用途 / 解锁小栖地 / 相关友邻等）。
+- **游戏图鉴**：按游戏万象收藏的 25 个套组顺序 + 组内编号排列（顺序/标签来自 BWIKI
+  `MediaWiki:XbgdCodex.js` 的 `GROUP_ORDER` / `CREATURE_TAGS`），支持打勾收集、组/总进度、
+  搜索、状态筛选、折叠分组；**用户明确不要剪影模式**，所有生物默认完整显示。
+- **全生物速查**：搜索 + 类别 / 类型 / 细分 / 稀有度 / 季节 / 时间 / 天气 / 产地 / 出没地 /
+  体型 / 分组 / 状态筛选 + 排序；点卡片弹窗看完整资料。
+- **存档**：localStorage key `xbgd-creature-found-v1`，导出文件名
+  `星布谷地生物图鉴_YYYYMMDD-HHMM.json`（已加入 `.gitignore`），支持导入 / 清空。
+- **抓取 + 打包**：
 
   ```bash
-  cd 鱼类图鉴
-  python crawl_fish.py
+  cd 生物图鉴
+  python crawl_creatures.py          # 需 Pillow；抓列表 + 详情 + 语义反查 + 图标，约 1~2 分钟
+  python tools/build_single.py       # 打包 星布谷地生物图鉴.html
   ```
 
-- **坑**：编号不是全局唯一（用鱼名做主键）；Wiki 没有具体小时/潮位，不要臆造。
-- 字段、校验、分布（白 27 / 紫 58 / 金 35）见 `鱼类图鉴/README.md`。
+- **坑**：BWIKI 编号不是全局唯一（水生 120 条只有 102 个不同编号，页面用 `(编号, 名称)` 稳定排序，
+  名称是唯一键）；陆生没有体型字段；`{{颜色|...}}` 嵌套模板要用括号平衡解析；详情与技术要点见
+  **`生物图鉴/README.md` / `生物图鉴/HANDOFF.md`**。
 
 ### 2.3 友邻礼物（好感度）
 
@@ -134,7 +147,7 @@
 3. `*.png` 等在 `.gitattributes` 里按 binary 处理；友邻礼物的 29 MB 图片是仓库的一部分，不要误删。
 4. 中文文件夹名是有意保留的（用户日常直接点），不要改成英文缩写。
 5. 花板块的 `src/data.js`、`src/icons/` 是生成物，改数据请改 `build_assets.py` 再重跑。
-6. 鱼的 `fish.*` 也是生成物，改抓取逻辑请改 `crawl_fish.py` 再重跑。
+6. 生物的 `data.js` / `icons/` / `creatures.*` / `生物图鉴.md` 是生成物，改抓取逻辑请改 `crawl_creatures.py` 重跑；改页面请改 `index.html` / `style.css` / `app.js` 后跑 `tools/build_single.py`。
 7. 星海的 `data.js` 是手写数据源（没有生成脚本），改完直接跑 `tools/build_single.py` 打包。
    地图来自攻略图裁剪，别把它当成游戏原图。
 
@@ -152,9 +165,10 @@ $chrome="C:\Program Files\Google\Chrome\Application\chrome.exe"
 & $chrome --headless=new --disable-gpu --virtual-time-budget=5000 --dump-dom `
   "file:///<仓库>/种花清单/星布谷地种花清单.html" > flower.html
 
-# 鱼：应渲染 120 张卡片
-& $chrome --headless=new --disable-gpu --virtual-time-budget=5000 --dump-dom `
-  "file:///<仓库>/鱼类图鉴/fish.html" > fish.html
+# 生物：应渲染 120 个 .tile.js-tile（默认水生物）+ 268 个 .card.js-card + 25 行 .gl-row
+& $chrome --headless=new --disable-gpu --virtual-time-budget=6000 --dump-dom `
+  "file:///<仓库>/生物图鉴/index.html" > creatures.html
+# 注意：PowerShell 里 Chrome 输出中文可能被截断为 0 字节，可改用 cmd /c "... > dump.html"
 
 # 友邻：应渲染 12 位友邻的卡片
 & $chrome --headless=new --disable-gpu --virtual-time-budget=5000 --dump-dom `
@@ -169,7 +183,8 @@ $chrome="C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 - 花：48 格 / 192 复选框 / 23 成品 / 13 行统计（空行正常）；稀有度 39 白 26 蓝 15 紫 7 金；
   旧存档 115 株 / 24 格在新路径下正常恢复（file:// localStorage 跨目录共享）。
-- 鱼：120 张卡片正常渲染，无外链。
+- 生物：268 个卡片正常渲染（120 水生 tile / 268 速查卡片 / 25 套组说明）；单文件 2.7 MB、388 张图全部内联、0 外链；
+  收集打勾 / 搜索 / 筛选 / 弹窗 / 导入导出 / 清空自测通过。
 - 友邻：12 位友邻正常渲染，缩略图内联。
 - 星海：36 张卡片 / 32 张创想卡 / 13 条 FAQ；勾选、筛选、地图、单文件版（286 KB，0 外链）均正常。
 
@@ -179,6 +194,12 @@ $chrome="C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 2026-12 做了一次仓库整理：把原来散在根目录的花项目收进 **`种花清单/`**，
 鱼和友邻分别放到 **`鱼类图鉴/`**、**`友邻礼物/`**。
+
+2026-12 又把 **`鱼类图鉴/`** 扩展为 **`生物图鉴/`**（覆盖水生 / 陆生 / 海岸 268 种生物）：
+
+- 入口从 `鱼类图鉴/fish.html` 变为 `生物图鉴/星布谷地生物图鉴.html`；
+- 旧鱼类页面没有收集进度，所以改名不涉及进度迁移；种花 / 星海进度不受影响；
+- 注意各子目录文档里的旧称呼已同步更新。
 
 - 花的单文件路径从 `星布谷地种花清单.html` 变成了 `种花清单/星布谷地种花清单.html`。
 - **进度不受影响**：`file://` 的 localStorage 在同一浏览器里是共享的，换目录后仍能读到
@@ -192,7 +213,7 @@ $chrome="C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 - **file:// 限制**：localStorage 在 Edge/Chrome 的 `file://` 下可用；微信/QQ 内置浏览器可能不持久、下载会被拦。
 - **微信里分享**：单文件花网页能看，但想稳定保存进度建议“用其他浏览器打开”。
-- **鱼的抓取**：BWiki 有 WAF，必须带 `Referer`；列表页或详情页结构变了要调整选择器。
+- **生物抓取**：BWiki 有 WAF，必须带 `Referer`；列表页或详情页结构变了要调整选择器；`{{颜色|...}}` 嵌套模板要用括号平衡解析；图标需 Pillow 转 WebP。
 - **友邻图片较大**：`images/` 约 29 MB，clone 会慢一些；不要随手 `git add` 新的原图（先确认大小）。
 - **花的图标是 2 倍图**（40px 源 → 80px），高分屏才不糊；别批量缩成 1 倍。
 - **成品速查是静态清单**：不要加回 checkbox / harvest 收集进度（用户明确不需要）。
@@ -205,7 +226,7 @@ $chrome="C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 ## 7. 来源
 
-- 鱼类数据：[星布谷地 BWIKI](https://wiki.biligame.com/xbgd/)（CC BY-SA 4.0）。
+- 生物数据：[星布谷地 BWIKI](https://wiki.biligame.com/xbgd/)「生物筛选 / 生物」页（CC BY-SA 4.0）；图鉴分组顺序 / 标签取自 `MediaWiki:XbgdCodex.js`。
 - 友邻礼物：B 站专栏（安瑾年ovo，cv54249942）。
 - 星海旅行：BWIKI 「星海旅行 / 星屿一览」、木木星海地图、GameWith、米游社路书 + 玩家攻略图。
 - 花的配方：BWIKI + 玩家攻略图，2026-12 逐条核对（见 `种花清单/HANDOFF.md`）。
