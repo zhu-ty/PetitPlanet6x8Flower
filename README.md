@@ -1,6 +1,6 @@
 # 星布谷地资料库（Petit Planet）
 
-四个板块，全部是本地静态资料，双击 HTML 就能看：
+五个板块，全部是本地静态资料，双击 HTML 就能看：
 
 | 目录 | 内容 | 入口 |
 |---|---|---|
@@ -8,21 +8,23 @@
 | `生物图鉴/` | 317 种生物（水生 139 / 陆生 96 / 海岸 82，含 50 种春季未开放）：游戏图鉴分组顺序、收集进度、条件筛选、图标、CSV / JSON / Markdown | `生物图鉴/星布谷地生物图鉴.html` |
 | `友邻礼物/` | 12 位友邻的生日、喜爱、好感偏好、讨厌 | `友邻礼物/星布谷地友邻礼物一览.html` |
 | `星海旅行/` | 36 座星屿、一次性宝箱 / 创想卡追踪、地图、图鉴路线、FAQ | `星海旅行/星海旅行手册.html` |
+| `食谱/` | 160 道菜（普通 119 / 秘制 21 / 什锦 9 / 盛宴 8 / 失败 3）、食材品质 & 菜肴稀有度、升阶 / 盛宴 / 失败产物、做过追踪 | `食谱/星布谷地食谱图鉴.html` |
 
 ## 快速打开
 
-- **导航页**：根目录 `index.html`（四个板块的入口，桌面只放这一个快捷方式即可）
+- **导航页**：根目录 `index.html`（五个板块的入口，桌面只放这一个快捷方式即可）
 - **种花**：`种花清单/星布谷地种花清单.html`（推荐 Chrome / Edge）
 - **生物**：`生物图鉴/星布谷地生物图鉴.html`（推荐 Chrome / Edge）
 - **友邻**：`友邻礼物/星布谷地友邻礼物一览.html`
 - **星海**：`星海旅行/星海旅行手册.html`
+- **食谱**：`食谱/星布谷地食谱图鉴.html`
 
 ## 目录结构
 
 ```
 星布谷地花朵/
 ├── README.md / HANDOFF.md          # 本文件与总交接
-├── index.html                       # 导航页（四个板块入口）
+├── index.html                       # 导航页（五个板块入口）
 ├── .gitignore / .gitattributes
 ├── 种花清单/                        # 花杂交
 │   ├── 星布谷地种花清单.html
@@ -48,6 +50,16 @@
 │   ├── 攻略原图/                    # 5 张原始攻略图
 │   ├── tools/build_single.py
 │   └── README.md / HANDOFF.md
+├── 食谱/                            # 食谱 / 烹饪
+│   ├── 星布谷地食谱图鉴.html        # 单文件版（160 个图标内联）
+│   ├── index.html / data.js / app.js / style.css
+│   ├── icons/                       # 160 个 WebP 图标
+│   ├── 攻略原图/                    # 6 张原始攻略图
+│   ├── source/wiki_pages.json       # 160 个菜肴页 wikitext 快照
+│   ├── source/wiki_food.tsv         # Wiki 153 条原始表（风味回退）
+│   ├── tools/make_data.py           # pages JSON → data.js
+│   ├── tools/build_single.py        # 打包单文件
+│   └── README.md / HANDOFF.md
 └── 星布谷地种花清单_*.json          # 本地存档（被 .gitignore 忽略）
 ```
 
@@ -62,6 +74,8 @@
 - 鱼的 CSV / JSON 是静态数据，不涉及进度。
 - **星海宝箱进度**存在 localStorage（key `xbgd-starsea-opened-v1`），同样支持导出 / 导入；
   导出的 `星海旅行_一次性宝箱_*.json` 也已在 `.gitignore` 里忽略。
+- **食谱「做过」进度**存在 localStorage（key `xbgd-recipe-cooked-v1`），同样支持导出 / 导入；
+  导出的 `星布谷地食谱_进度_*.json` 也已在 `.gitignore` 里忽略。
 
 ## 重新生成
 
@@ -79,6 +93,11 @@ python tools/build_single.py
 # 星海：重新打包单文件（地图内联）
 cd 星海旅行/tools
 python build_single.py
+
+# 食谱：从 Wiki 快照重写 data.js，再打包单文件
+cd 食谱/tools
+python make_data.py
+python build_single.py
 ```
 
 友邻礼物是静态资料，没有构建步骤。
@@ -90,6 +109,7 @@ python build_single.py
   春季 49 种来自 BWIKI 暂时隐藏的页面原始 wikitext 与 `File:` 图标。
 - 友邻礼物：B 站专栏「星布谷地友邻礼物一览」（作者 安瑾年ovo，cv54249942）。
 - 星海旅行：BWIKI「星海旅行 / 星屿一览」+ 木木星海地图 + 玩家攻略图（小铭同学 qaQ233 等）。
+- 食谱：B 站「星布谷地食谱图鉴汇总」（黑龙--尼德霍格）+ BWIKI 菜肴 / 食物筛选 / 烹饪；品质要求按 Wiki 食材名整理。
 - 花的配方：综合 BWIKI 与玩家攻略图整理，2026-12 已逐条核对。
 - 游戏：《星布谷地》© 米哈游 / HoYoverse；图标、图片版权归游戏方与原作者。
 

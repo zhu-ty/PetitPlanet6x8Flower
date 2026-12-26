@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星布谷地 · 食谱图鉴</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>星布谷地 · 食谱图鉴</h1>
+    <p class="sub">160 道菜 · 普通 119 / 秘制 21 / 什锦 9 / 盛宴 8 / 失败产物 3 · 含食材品质与升阶</p>
+  </div>
+  <div class="actions">
+    <button id="btn-export" class="btn">导出存档</button>
+    <button id="btn-import" class="btn">导入存档</button>
+    <input id="file-import" type="file" accept=".json,application/json" hidden>
+    <button id="btn-reset" class="btn ghost">清空</button>
+  </div>
+</header>
+
+<section class="statusbar">
+  <div class="progress">
+    <div class="bar"><i id="bar-fill"></i></div>
+    <div class="nums">
+      已做过 <b id="stat-done">0</b> / <span id="stat-total">160</span> 道
+      <span class="dot">·</span> 还差 <b id="stat-left">160</b> 道
+      <span class="dot">·</span> 紫色食材 <b id="stat-purple">63</b> 道
+      <span class="dot">·</span> 金色食材 <b id="stat-gold">30</b> 道
+    </div>
+  </div>
+  <div class="save-state" id="save-state">勾选后自动保存在本机</div>
+</section>
+
+<main>
+  <section class="quality-note">
+    <div class="qn-title">品质怎么读</div>
+    <p>
+      卡片上的 <b class="q2">紫色食材</b> / <b class="q3">金色食材</b> 表示<strong>其中一种食材需要对应品质</strong>
+      （例如「紫色鱼」= 需要紫色品质的鱼；「金色小麦」= 需要金色品质的小麦）。
+      「/」表示两种食材任选其一；没有品质标记的菜，用普通品质也能做。
+    </p>
+    <p>
+      左边的圆点是<strong>菜肴自身稀有度</strong>：白 / 蓝 / 紫 / 金。
+      卡片底部的「升阶 / 盛宴 / 失败」是烹饪时可能发生的结果：升阶目标固定，盛宴按菜品分类固定，失败产物按厨具固定。
+    </p>
+    <p class="qn-small">
+      本页 160 道 = 普通 119（攻略图 44 简单 + 43 招牌 + 32 宴客）+ 秘制 21 + 什锦 9 + 盛宴 8 + 失败产物 3。
+      秘制里 17 道来自友邻，3 道来自生日事件，1 道来自星礼节活动。
+    </p>
+  </section>
+
+  <div class="toolbar">
+    <div class="chips" id="kind-filter"></div>
+    <select id="diff-filter" class="select" aria-label="按难度筛选">
+      <option value="all">全部难度</option>
+    </select>
+    <div class="chips" id="quality-filter"></div>
+    <select id="tool-filter" class="select" aria-label="按厨具筛选">
+      <option value="all">全部厨具</option>
+    </select>
+    <select id="effect-filter" class="select" aria-label="按食用效果筛选">
+      <option value="all">全部效果</option>
+    </select>
+    <select id="sort-by" class="select" aria-label="排序">
+      <option value="no">按图鉴编号</option>
+      <option value="stamina">按力气从高到低</option>
+      <option value="difficulty">按难度</option>
+    </select>
+    <input id="search" class="input" type="search" placeholder="搜菜名 / 食材 / 效果" aria-label="搜索">
+    <label class="checkline"><input id="only-undone" type="checkbox"> 只看没做过</label>
+    <span class="filter-count" id="filter-count"></span>
+  </div>
+
+  <div id="recipe-grid" class="recipe-grid"></div>
+  <p id="no-result" class="no-result" hidden>没有符合筛选条件的菜谱。</p>
+</main>
+
+<footer class="foot">
+  <p>数据来源：B 站攻略图「星布谷地食谱图鉴汇总」（黑龙--尼德霍格，44 简单 + 43 招牌 + 32 宴客）
+     + <a href="https://wiki.biligame.com/xbgd/%E8%8F%9C%E8%82%B4" target="_blank" rel="noopener">BWIKI 菜肴</a>
+     + <a href="https://wiki.biligame.com/xbgd/%E9%A3%9F%E7%89%A9%E7%AD%9B%E9%80%89" target="_blank" rel="noopener">食物筛选</a>。</p>
+  <p>稀有度 / 食材品质 / 升阶 / 盛宴 / 失败产物按各菜肴页的「稀有度 / 食材 / 概率升阶 / 分组 / 厨具」字段整理；
+     「紫色、金色底的食材需要对应品质」是 Wiki 原文，游戏更新后以游戏内为准。</p>
+  <p>进度只存在这台电脑的浏览器里（localStorage）。换电脑、清缓存前记得「导出存档」。</p>
+</footer>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

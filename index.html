@@ -65,7 +65,7 @@
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
   }
 
@@ -109,6 +109,7 @@
   .card.creature { --accent: #4f7fa8; }
   .card.neighbor { --accent: #d9899a; }
   .card.sea { --accent: #5b7fa8; }
+  .card.recipe { --accent: #c9773d; }
 
   .topline {
     display: flex;
@@ -163,6 +164,10 @@
 
   footer b { color: var(--ink-2); }
 
+  @media (max-width: 980px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
   @media (max-width: 680px) {
     .grid { grid-template-columns: 1fr; }
     .card { min-height: 150px; }
@@ -176,7 +181,7 @@
     <p class="eyebrow">Petit Planet · 本地资料库</p>
     <h1>星布谷地资料库</h1>
     <p class="lead">
-      四个离线小工具，点卡片直接打开。全部使用相对路径，整个文件夹可以随意移动；
+      五个离线小工具，点卡片直接打开。全部使用相对路径，整个文件夹可以随意移动；
       桌面/收藏夹只需要放这一个页面的快捷方式。
     </p>
   </header>
@@ -209,10 +214,17 @@
       <p>36 座星屿的特产与一次性宝箱 / 创想卡追踪；含地图、图鉴路线、专属生物与 FAQ。</p>
       <span class="go">打开星海旅行 →</span>
     </a>
+
+    <a class="card recipe" href="食谱/星布谷地食谱图鉴.html">
+      <div class="topline"><span class="num">05</span><span class="tag">食谱 · 烹饪</span></div>
+      <h2>食谱图鉴</h2>
+      <p>160 道菜（普通 / 秘制 / 什锦 / 盛宴 / 失败产物），标出食材品质与升阶 / 盛宴 / 失败；支持筛选与“做过”追踪。</p>
+      <span class="go">打开食谱图鉴 →</span>
+    </a>
   </main>
 
   <footer>
-    <p>全部离线可用，不联网、不上传。种花和星海旅行的进度保存在本机浏览器（localStorage），
+    <p>全部离线可用，不联网、不上传。种花、星海和食谱的进度保存在本机浏览器（localStorage），
        换电脑 / 清缓存前记得在对应页面「导出存档」。</p>
     <p><b>提示：</b>如果某个页面打不开，确认子文件夹和这个 index.html 在同一个目录里。</p>
   </footer>

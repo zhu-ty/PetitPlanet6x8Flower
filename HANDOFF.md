@@ -1,22 +1,23 @@
 # HANDOFF · 星布谷地资料库
 
 > 给下一个 session / agent 的交接文档。
-> 仓库里有四个互不依赖的静态板块，读完这一篇就能找到对应的文件和改法。
+> 仓库里有五个互不依赖的静态板块，读完这一篇就能找到对应的文件和改法。
 
 ---
 
 ## 0. TL;DR
 
 - 仓库：**`zhu-ty/PetitPlanet6x8Flower`**，纯静态资料，没有后端、没有依赖服务。
-- 根目录 **`index.html`** 是导航页，四个板块都从它点进去；桌面/收藏夹放这一个快捷方式即可。
-- 四个文件夹：
+- 根目录 **`index.html`** 是导航页，五个板块都从它点进去；桌面/收藏夹放这一个快捷方式即可。
+- 五个文件夹：
   1. **`种花清单/`**：13 种花 × 48 组合的打勾网页 + 23 种成品速查 + 稀有度/采摘提示；
   2. **`生物图鉴/`**：317 种生物（水生 139 / 陆生 96 / 海岸 82，含 50 种春季未开放）的游戏图鉴分组顺序 / 收集进度 / 条件筛选页 + 图标 + CSV/JSON/Markdown + 抓取脚本；
   3. **`友邻礼物/`**：12 位友邻的生日、喜爱、好感、讨厌（一图流 + 文字版 + 12 张原图）；
-  4. **`星海旅行/`**：36 座星屿的资料 + 一次性宝箱/创想卡打勾 + 地图 / 路线 / FAQ。
-- 全仓库相对路径、无密钥；根目录的 `星布谷地种花清单_*.json`、`星布谷地生物图鉴_*.json` 和 `星海旅行_一次性宝箱_*.json`
+  4. **`星海旅行/`**：36 座星屿的资料 + 一次性宝箱/创想卡打勾 + 地图 / 路线 / FAQ；
+  5. **`食谱/`**：160 道菜 + 食材品质 / 菜肴稀有度 + 升阶 / 盛宴 / 失败产物 + 做过追踪。
+- 全仓库相对路径、无密钥；根目录的 `星布谷地种花清单_*.json`、`星布谷地生物图鉴_*.json`、`星海旅行_一次性宝箱_*.json` 和 `星布谷地食谱_进度_*.json`
   是本地存档，已被 `.gitignore` 忽略。
-- 花需要 Python + Pillow + numpy；生物需要 Python + Pillow（图标转 WebP）；星海只依赖 Python 标准库；友邻礼物是静态文件。
+- 花需要 Python + Pillow + numpy；生物需要 Python + Pillow（图标转 WebP）；星海和食谱只依赖 Python 标准库；友邻礼物是静态文件。
 
 ---
 
@@ -24,9 +25,9 @@
 
 ```
 星布谷地花朵/
-├── README.md                       # 仓库总览（四个入口）
+├── README.md                       # 仓库总览（五个入口）
 ├── HANDOFF.md                      # 本文件
-├── index.html                      # 导航页：四个板块入口（桌面只放这一个）
+├── index.html                      # 导航页：五个板块入口（桌面只放这一个）
 ├── .gitignore / .gitattributes
 ├── 种花清单/                        # 花
 │   ├── 星布谷地种花清单.html         # 【产物】唯一要打开的网页，0.86 MB 自包含
@@ -55,12 +56,22 @@
 │   ├── 攻略原图/                    # 5 张原始攻略图
 │   ├── tools/build_single.py       # 打包单文件
 │   └── README.md / HANDOFF.md
+├── 食谱/                            # 食谱 / 烹饪
+│   ├── 星布谷地食谱图鉴.html        # 单文件版（约 934 KB，160 个图标内联）
+│   ├── index.html / style.css / app.js / data.js
+│   ├── icons/                       # 160 个 WebP 图标
+│   ├── 攻略原图/                    # 6 张原始攻略图
+│   ├── source/wiki_pages.json       # 160 个菜肴页 wikitext 快照
+│   ├── source/wiki_food.tsv         # Wiki 153 条原始表（风味回退）
+│   ├── tools/make_data.py           # pages JSON → data.js
+│   ├── tools/build_single.py        # 打包单文件
+│   └── README.md / HANDOFF.md
 └── 星布谷地种花清单_*.json          # 本地存档（git 忽略，不提交）
 ```
 
 ---
 
-## 2. 四个板块的要点
+## 2. 五个板块的要点
 
 ### 2.1 种花清单（花）
 
@@ -143,19 +154,44 @@
 - 已知差异（双滩/心海、蓝鳍、七彩水晶旗、沐雪 2 张挂画等）和完整数据说明见
   **`星海旅行/README.md` / `星海旅行/HANDOFF.md`**。
 
+### 2.5 食谱图鉴（烹饪）
+
+- **入口**：`食谱/星布谷地食谱图鉴.html`（单文件约 934 KB，160 个图标内联）；
+  文件夹版 `食谱/index.html`。
+- **数据**：`data.js` 由 `tools/make_data.py` 从 `source/wiki_pages.json`（160 个菜肴页）生成：
+  - 160 道 = 普通 119 + 秘制 21 + 什锦 9 + 盛宴 8 + 失败产物 3；
+  - 每道：稀有度、难度、类别、厨具、Lv、食材、品质要求、力气、效果、风味；
+  - 事件关系：43 条概率升阶、8 种盛宴按分类映射、3 种失败产物按厨具映射。
+- **品质规则**：Wiki 原文「紫色、金色底的食材需要对应品质」；`/` 表示任选其一；
+  页面另标菜肴自身稀有度（白/蓝/紫/金），与食材要求分开。
+- **交互**：类别 / 难度 / 品质 / 厨具 / 效果筛选、搜索、排序、只看没做过；
+  勾选「做过这道菜」存 localStorage（key `xbgd-recipe-cooked-v1`），支持导出 / 导入 JSON。
+- **构建**：
+
+  ```bash
+  cd 食谱/tools
+  python make_data.py      # source/wiki_pages.json → data.js
+  python build_single.py   # 打包 食谱/星布谷地食谱图鉴.html
+  ```
+
+- 160 道的分类、升阶 / 盛宴 / 失败规则见
+  **`食谱/README.md` / `食谱/HANDOFF.md`**。
+
 ---
 
 ## 3. 通用约定
 
-1. 四个板块都**不引入 CDN / 外链字体 / 外部脚本**，图片要么内联要么相对路径。
-2. 根目录的 `星布谷地种花清单_*.json`、`星海旅行_一次性宝箱_*.json` 是用户本地存档，
-   **不要提交**；`.gitignore` 已忽略。
+1. 五个板块都**不引入 CDN / 外链字体 / 外部脚本**，图片要么内联要么相对路径。
+2. 根目录的 `星布谷地种花清单_*.json`、`星布谷地生物图鉴_*.json`、`星海旅行_一次性宝箱_*.json`、
+   `星布谷地食谱_进度_*.json` 是用户本地存档，**不要提交**；`.gitignore` 已忽略。
 3. `*.png` 等在 `.gitattributes` 里按 binary 处理；友邻礼物的 29 MB 图片是仓库的一部分，不要误删。
 4. 中文文件夹名是有意保留的（用户日常直接点），不要改成英文缩写。
 5. 花板块的 `src/data.js`、`src/icons/` 是生成物，改数据请改 `build_assets.py` 再重跑。
 6. 生物的 `data.js` / `icons/` / `creatures.*` / `生物图鉴.md` 是生成物，改抓取逻辑请改 `crawl_creatures.py` 重跑；改页面请改 `index.html` / `style.css` / `app.js` 后跑 `tools/build_single.py`。
 7. 星海的 `data.js` 是手写数据源（没有生成脚本），改完直接跑 `tools/build_single.py` 打包。
    地图来自攻略图裁剪，别把它当成游戏原图。
+8. 食谱的 `data.js` 是生成物（`tools/make_data.py` + `source/wiki_food.tsv`）；
+   改菜谱请改 TSV / 脚本后重跑，再跑 `tools/build_single.py`。图标已下载，脚本不联网。
 
 ---
 
@@ -183,6 +219,10 @@ $chrome="C:\Program Files\Google\Chrome\Application\chrome.exe"
 # 星海：应渲染 36 张岛卡片 + 13 条 FAQ + 12 行专属生物
 & $chrome --headless=new --disable-gpu --virtual-time-budget=6000 --dump-dom `
   "file:///<仓库>/星海旅行/index.html" > sea.html
+
+# 食谱：应渲染 160 张卡片 + 160 个图标
+& $chrome --headless=new --disable-gpu --virtual-time-budget=7000 --dump-dom `
+  "file:///<仓库>/食谱/index.html" > recipes.html
 ```
 
 已验证（2026-12）：
@@ -193,6 +233,8 @@ $chrome="C:\Program Files\Google\Chrome\Application\chrome.exe"
   收集打勾 / 搜索 / 开放状态筛选（春季 50 / 已开放 267）/ 弹窗 / 导入导出 / 清空自测通过。
 - 友邻：12 位友邻正常渲染，缩略图内联。
 - 星海：36 张卡片 / 32 张创想卡 / 13 条 FAQ；勾选、筛选、地图、单文件版（286 KB，0 外链）均正常。
+- 食谱：160 张卡片 / 160 个图标 / 160 个稀有度圆点；类别 119/21/9/8/3、品质 67/63/30；
+  43 条升阶、8 种盛宴、3 种失败产物；勾选、导入导出、单文件版（934 KB，0 外链）均正常。
 
 ---
 
@@ -227,6 +269,11 @@ $chrome="C:\Program Files\Google\Chrome\Application\chrome.exe"
 - **星海数据是玩家整理**：地图、宝箱内容、创想卡分布来自攻略图 + BWIKI + 木木；
   双滩/心海、蓝鳍/蓝旗、七彩水晶旗岛屿、沐雪季 2 张挂画等差异都记录在 `星海旅行/README.md`，
   改动前先核对，不要当成官方数据。
+- **食谱有两套品质概念**：食材要求（紫/金）与菜肴自身稀有度（白/蓝/紫/金）分开显示；
+  Wiki 原文只说「紫色、金色底的食材需要对应品质」，没写是否可用更高品质替代。
+  失败产物 Wiki 标为白色，但图标是紫色——图标配色不代表稀有度。
+- **食谱的升阶 / 盛宴 / 失败**：升阶目标来自各菜页 `概率升阶`；盛宴按菜品分类映射；
+  失败产物按厨具映射。改数据前先核对 `source/wiki_pages.json`。
 
 ---
 
@@ -235,5 +282,6 @@ $chrome="C:\Program Files\Google\Chrome\Application\chrome.exe"
 - 生物数据：[星布谷地 BWIKI](https://wiki.biligame.com/xbgd/)「生物筛选 / 生物」页（CC BY-SA 4.0）；图鉴分组顺序 / 标签取自 `MediaWiki:XbgdCodex.js`。
 - 友邻礼物：B 站专栏（安瑾年ovo，cv54249942）。
 - 星海旅行：BWIKI 「星海旅行 / 星屿一览」、木木星海地图、GameWith、米游社路书 + 玩家攻略图。
+- 食谱：B 站「星布谷地食谱图鉴汇总」（黑龙--尼德霍格）+ BWIKI 菜肴 / 食物筛选 / 烹饪；品质按食材名整理。
 - 花的配方：BWIKI + 玩家攻略图，2026-12 逐条核对（见 `种花清单/HANDOFF.md`）。
 - 游戏：《星布谷地》© 米哈游 / HoYoverse。
