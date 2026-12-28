@@ -18,6 +18,9 @@ desktop.ini
 *.tmp
 *.log
 
+# 一键打包的输出（用 一键打包.bat 随时重新生成）
+打包版/
+
 # 本地测试 / 截图产物
 dump*.html
 _test*.html
