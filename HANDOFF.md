@@ -190,8 +190,8 @@
 6. 生物的 `data.js` / `icons/` / `creatures.*` / `生物图鉴.md` 是生成物，改抓取逻辑请改 `crawl_creatures.py` 重跑；改页面请改 `index.html` / `style.css` / `app.js` 后跑 `tools/build_single.py`。
 7. 星海的 `data.js` 是手写数据源（没有生成脚本），改完直接跑 `tools/build_single.py` 打包。
    地图来自攻略图裁剪，别把它当成游戏原图。
-8. 食谱的 `data.js` 是生成物（`tools/make_data.py` + `source/wiki_food.tsv`）；
-   改菜谱请改 TSV / 脚本后重跑，再跑 `tools/build_single.py`。图标已下载，脚本不联网。
+8. 食谱的 `data.js` 是生成物（`tools/make_data.py` 解析 `source/wiki_pages.json`，`source/wiki_food.tsv` 作为风味回退）；
+   改菜谱请改快照 / 脚本后重跑，再跑 `tools/build_single.py`。图标已下载，脚本不联网。
 
 ---
 
