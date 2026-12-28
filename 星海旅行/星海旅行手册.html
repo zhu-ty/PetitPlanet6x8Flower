@@ -218,6 +218,8 @@ main { padding: 14px clamp(14px, 3vw, 34px) 8px; }
 }
 
 .hintline strong { color: var(--ink-2); }
+.hintline b.fl-rich { color: #4c7245; }
+.hintline b.fl-bounty { color: #8a6013; }
 
 /* ---------- 岛屿卡片 ---------- */
 .island-grid {
@@ -365,6 +367,26 @@ main { padding: 14px clamp(14px, 3vw, 34px) 8px; }
   color: #7b6552;
   vertical-align: 1px;
 }
+
+/* 星海花的丰富 / 丰饶花色 */
+.fl-tier {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+.fl-tier em {
+  font-style: normal;
+  font-size: 9px;
+  opacity: .72;
+  margin-right: 3px;
+}
+.fl-tier.rich { background: #e6f1e2; color: #4c7245; }
+.fl-tier.bounty { background: #fbf0d2; color: #8a6013; }
 
 .island-note {
   margin: 7px 0 0;
@@ -629,7 +651,9 @@ main { padding: 14px clamp(14px, 3vw, 34px) 8px; }
 
     <p class="hintline">
       勾选 = 这个岛的<strong>一次性丰饶宝箱</strong>已经开过（每个岛只能开一次）。
-      带「深层」的 9–12 号需要先探索 8 座不同星屿。
+      带「深层」的 9–12 号需要先探索 8 座不同星屿。<br>
+      星海花一栏：普通状态的花色 + <b class="fl-rich">丰富</b> / <b class="fl-bounty">丰饶</b> 时才会换的颜色；
+      玩法岛（花园 / 陶罐 / 雪栈）没有等级之分。
     </p>
 
     <div id="island-grid" class="island-grid"></div>
@@ -719,45 +743,46 @@ window.STARSEA_DATA = {
     }
   },
   // card = 该岛一次性丰饶宝箱里的创想卡；null = 宝箱没有创想卡（只给花种）
-  // flower = 星海花；tree = 树/作物；bio/rich = 普通与丰富丰饶时的生物数量；seeds/seedType = 花种
+  // flower = 星海花（普通状态）；flowerRich / flowerAbund = 丰富 / 丰饶 时才会长的花色；玩法岛为空
+  // tree = 树/作物；bio/rich = 普通与丰富丰饶时的生物数量；seeds/seedType = 花种
   islands: [
-    { id: "hx-1", region: "hx", no: 1, name: "湖心屿", type: "河鱼", deep: false, card: "拾穗阳伞", flower: "青小丽花", tree: "苹果树", bio: "5 河鱼", rich: "7 河鱼", seeds: "青风铃草", seedType: "single" },
+    { id: "hx-1", region: "hx", no: 1, name: "湖心屿", type: "河鱼", deep: false, card: "拾穗阳伞", flower: "", flowerAbund: "青小丽花", tree: "苹果树", bio: "5 河鱼", rich: "7 河鱼", seeds: "青风铃草", seedType: "single" },
     { id: "hx-2", region: "hx", no: 2, name: "秋风屿", type: "特产", deep: false, card: "拾穗麦草地板", flower: "无", tree: "银杏树、栀子花丛", bio: "5 虫", rich: "5 虫", seeds: "三色小丽花", seedType: "tri" },
-    { id: "hx-3", region: "hx", no: 3, name: "灰矿屿", type: "矿石", deep: false, card: "拾穗方桌", flower: "风铃草 ×3", tree: "苹果树", bio: "2 虫", rich: "0 虫", seeds: "青紫罗兰", seedType: "single" },
-    { id: "hx-4", region: "hx", no: 4, name: "双滩屿", type: "赶海", deep: false, card: "拾穗黄昏秋千", flower: "小丽花 ×3", tree: "李子树", bio: "5 海鲜", rich: "7 海鲜", seeds: "橙小丽花", seedType: "single", note: "地图上标为「心海」，表格与 BWIKI 都写作双滩屿" },
+    { id: "hx-3", region: "hx", no: 3, name: "灰矿屿", type: "矿石", deep: false, card: "拾穗方桌", flower: "白风铃草 ×3", flowerRich: "青风铃草", flowerAbund: "黄风铃草", tree: "苹果树", bio: "2 虫", rich: "0 虫", seeds: "青紫罗兰", seedType: "single" },
+    { id: "hx-4", region: "hx", no: 4, name: "双滩屿", type: "赶海", deep: false, card: "拾穗黄昏秋千", flower: "黄小丽花 ×3", flowerRich: "橙小丽花", flowerAbund: "青小丽花", tree: "李子树", bio: "5 海鲜", rich: "7 海鲜", seeds: "橙小丽花", seedType: "single", note: "地图上标为「心海」，表格与 BWIKI 都写作双滩屿" },
     { id: "hx-5", region: "hx", no: 5, name: "竹夜屿", type: "特产", deep: false, card: "拾穗心形挂饰", flower: "无", tree: "竹子、杜鹃花丛", bio: "2 虫 + 3 河鱼", rich: "2 虫 + 3 河鱼", seeds: "青小丽花", seedType: "single" },
-    { id: "hx-6", region: "hx", no: 6, name: "蒜园屿", type: "作物", deep: false, card: "拾穗麦草桶", flower: "风铃草 ×3", tree: "苹果树、大蒜", bio: "5 河鱼", rich: "5 河鱼", seeds: "三色风铃草", seedType: "tri" },
-    { id: "hx-7", region: "hx", no: 7, name: "篝夜屿", type: "海鱼", deep: false, card: "拾穗麦草垛", flower: "紫罗兰 ×3", tree: "苹果树", bio: "5 海鱼", rich: "7 海鱼", seeds: "黄小丽花", seedType: "single" },
-    { id: "hx-8", region: "hx", no: 8, name: "海滨屿", type: "昆虫", deep: false, card: "拾穗黄昏墙纸", flower: "小丽花 ×3", tree: "苹果树", bio: "5 虫", rich: "7 虫", seeds: "黄风铃草", seedType: "single" },
-    { id: "hx-9", region: "hx", no: 9, name: "水车屿", type: "河海鱼", deep: true, card: "拾穗长椅", flower: "风铃草 ×6", tree: "苹果树", bio: "2 河鱼 + 3 海鱼", rich: "2 河鱼 + 5 海鱼", seeds: "粉紫罗兰", seedType: "single" },
-    { id: "hx-10", region: "hx", no: 10, name: "礁石屿", type: "赶海", deep: true, card: "拾穗路灯", flower: "紫罗兰 ×3", tree: "苹果树", bio: "5 海鲜", rich: "7 海鲜", seeds: "白风铃草", seedType: "single" },
-    { id: "hx-11", region: "hx", no: 11, name: "小屋屿", type: "昆虫", deep: true, card: "拾穗椅", flower: "紫罗兰 ×3", tree: "李子树", bio: "5 虫", rich: "7 虫", seeds: "紫罗兰", seedType: "single" },
+    { id: "hx-6", region: "hx", no: 6, name: "蒜园屿", type: "作物", deep: false, card: "拾穗麦草桶", flower: "白风铃草 ×3", flowerRich: "青风铃草", flowerAbund: "黄风铃草", tree: "苹果树、大蒜", bio: "5 河鱼", rich: "5 河鱼", seeds: "三色风铃草", seedType: "tri" },
+    { id: "hx-7", region: "hx", no: 7, name: "篝夜屿", type: "海鱼", deep: false, card: "拾穗麦草垛", flower: "紫罗兰 ×3", flowerRich: "粉紫罗兰", flowerAbund: "青紫罗兰", tree: "苹果树", bio: "5 海鱼", rich: "7 海鱼", seeds: "黄小丽花", seedType: "single" },
+    { id: "hx-8", region: "hx", no: 8, name: "海滨屿", type: "昆虫", deep: false, card: "拾穗黄昏墙纸", flower: "黄小丽花 ×3", flowerRich: "橙小丽花", flowerAbund: "青小丽花", tree: "苹果树", bio: "5 虫", rich: "7 虫", seeds: "黄风铃草", seedType: "single" },
+    { id: "hx-9", region: "hx", no: 9, name: "水车屿", type: "河海鱼", deep: true, card: "拾穗长椅", flower: "白风铃草 ×6", flowerRich: "青风铃草", flowerAbund: "黄风铃草", tree: "苹果树", bio: "2 河鱼 + 3 海鱼", rich: "2 河鱼 + 5 海鱼", seeds: "粉紫罗兰", seedType: "single" },
+    { id: "hx-10", region: "hx", no: 10, name: "礁石屿", type: "赶海", deep: true, card: "拾穗路灯", flower: "紫罗兰 ×3", flowerRich: "粉紫罗兰", flowerAbund: "青紫罗兰", tree: "苹果树", bio: "5 海鲜", rich: "7 海鲜", seeds: "白风铃草", seedType: "single" },
+    { id: "hx-11", region: "hx", no: 11, name: "小屋屿", type: "昆虫", deep: true, card: "拾穗椅", flower: "紫罗兰 ×3", flowerRich: "粉紫罗兰", flowerAbund: "青紫罗兰", tree: "李子树", bio: "5 虫", rich: "7 虫", seeds: "紫罗兰", seedType: "single" },
     { id: "hx-12", region: "hx", no: 12, name: "花园之屿", type: "玩法", deep: true, card: "拾穗麦草围栏", flower: "无", tree: "苹果树、李子树", bio: "7 虫", rich: "无丰富丰饶", seeds: "三色紫罗兰", seedType: "tri" },
 
-    { id: "tf-1", region: "tf", no: 1, name: "夜岸屿", type: "特产", deep: false, card: "向日葵躺椅", flower: "马齿苋 ×3", tree: "龙血树", bio: "3 虫 + 2 河鱼", rich: "3 虫 + 2 河鱼", seeds: "三色马齿苋", seedType: "tri" },
-    { id: "tf-2", region: "tf", no: 2, name: "矿谷屿", type: "矿石", deep: false, card: "向日葵水井", flower: "马齿苋 ×3", tree: "芒果树", bio: "2 虫", rich: "0 虫", seeds: "紫百子莲", seedType: "single" },
-    { id: "tf-3", region: "tf", no: 3, name: "掌刺屿", type: "特产", deep: false, card: "向日葵遮阳伞", flower: "美人蕉 ×3", tree: "仙人掌、芒果树", bio: "3 虫 + 2 河鱼", rich: "3 虫 + 2 河鱼", seeds: "红美人蕉", seedType: "single" },
+    { id: "tf-1", region: "tf", no: 1, name: "夜岸屿", type: "特产", deep: false, card: "向日葵躺椅", flower: "白大花马齿苋 ×3", flowerRich: "紫大花马齿苋", flowerAbund: "黄大花马齿苋", tree: "龙血树", bio: "3 虫 + 2 河鱼", rich: "3 虫 + 2 河鱼", seeds: "三色马齿苋", seedType: "tri" },
+    { id: "tf-2", region: "tf", no: 2, name: "矿谷屿", type: "矿石", deep: false, card: "向日葵水井", flower: "白大花马齿苋 ×3", flowerRich: "紫大花马齿苋", flowerAbund: "黄大花马齿苋", tree: "芒果树", bio: "2 虫", rich: "0 虫", seeds: "紫百子莲", seedType: "single" },
+    { id: "tf-3", region: "tf", no: 3, name: "掌刺屿", type: "特产", deep: false, card: "向日葵遮阳伞", flower: "橙美人蕉 ×3", flowerRich: "黄美人蕉", flowerAbund: "红美人蕉", tree: "仙人掌、芒果树", bio: "3 虫 + 2 河鱼", rich: "3 虫 + 2 河鱼", seeds: "红美人蕉", seedType: "single" },
     { id: "tf-4", region: "tf", no: 4, name: "栅栏屿", type: "昆虫", deep: false, card: "向日葵茶几", flower: "无", tree: "芒果树、牛油果树、鹤望兰丛", bio: "5 虫 + 螳螂", rich: "7 虫 + 螳螂", seeds: "蓝百子莲", seedType: "single" },
-    { id: "tf-5", region: "tf", no: 5, name: "高瀑屿", type: "河鱼", deep: false, card: "向日葵砖火炉", flower: "美人蕉 ×3", tree: "芒果树", bio: "5 河鱼", rich: "7 河鱼", seeds: "橙美人蕉", seedType: "single" },
-    { id: "tf-6", region: "tf", no: 6, name: "小罐屿", type: "河海鱼", deep: false, card: "向日葵路灯", flower: "马齿苋 ×3", tree: "牛油果树", bio: "2 河鱼 + 3 海鱼", rich: "2 河鱼 + 5 海鱼", seeds: "黄马齿苋", seedType: "single" },
-    { id: "tf-7", region: "tf", no: 7, name: "港岸屿", type: "海鱼", deep: false, card: "向日葵拱门", flower: "百子莲 ×3", tree: "牛油果树", bio: "5 海鱼", rich: "7 海鱼", seeds: "白百子莲", seedType: "single" },
+    { id: "tf-5", region: "tf", no: 5, name: "高瀑屿", type: "河鱼", deep: false, card: "向日葵砖火炉", flower: "橙美人蕉 ×3", flowerRich: "黄美人蕉", flowerAbund: "红美人蕉", tree: "芒果树", bio: "5 河鱼", rich: "7 河鱼", seeds: "橙美人蕉", seedType: "single" },
+    { id: "tf-6", region: "tf", no: 6, name: "小罐屿", type: "河海鱼", deep: false, card: "向日葵路灯", flower: "白大花马齿苋 ×3", flowerRich: "紫大花马齿苋", flowerAbund: "黄大花马齿苋", tree: "牛油果树", bio: "2 河鱼 + 3 海鱼", rich: "2 河鱼 + 5 海鱼", seeds: "黄马齿苋", seedType: "single" },
+    { id: "tf-7", region: "tf", no: 7, name: "港岸屿", type: "海鱼", deep: false, card: "向日葵拱门", flower: "蓝百子莲 ×3", flowerRich: "紫百子莲", flowerAbund: "白百子莲", tree: "牛油果树", bio: "5 海鱼", rich: "7 海鱼", seeds: "白百子莲", seedType: "single" },
     { id: "tf-8", region: "tf", no: 8, name: "果园屿", type: "作物", deep: false, card: "向日葵花砖水池", flower: "无", tree: "火龙果、沙漠玫瑰、牛油果树", bio: "2 虫 + 3 河鱼", rich: "2 虫 + 3 河鱼", seeds: "三色美人蕉", seedType: "tri" },
-    { id: "tf-9", region: "tf", no: 9, name: "蓝洞屿", type: "赶海", deep: true, card: "向日葵流水池", flower: "百子莲 ×3", tree: "牛油果树", bio: "5 海鲜", rich: "7 海鲜", seeds: "紫马齿苋", seedType: "single" },
-    { id: "tf-10", region: "tf", no: 10, name: "夜虫屿", type: "昆虫", deep: true, card: "向日葵编织吊椅", flower: "百子莲 ×3", tree: "芒果树、牛油果树", bio: "5 虫", rich: "7 虫", seeds: "黄美人蕉", seedType: "single" },
-    { id: "tf-11", region: "tf", no: 11, name: "夜市屿", type: "赶海", deep: true, card: "向日葵双耳陶罐", flower: "美人蕉 ×3", tree: "芒果树、牛油果树", bio: "5 海鲜", rich: "7 海鲜", seeds: "白马齿苋", seedType: "single" },
+    { id: "tf-9", region: "tf", no: 9, name: "蓝洞屿", type: "赶海", deep: true, card: "向日葵流水池", flower: "蓝百子莲 ×3", flowerRich: "紫百子莲", flowerAbund: "白百子莲", tree: "牛油果树", bio: "5 海鲜", rich: "7 海鲜", seeds: "紫马齿苋", seedType: "single" },
+    { id: "tf-10", region: "tf", no: 10, name: "夜虫屿", type: "昆虫", deep: true, card: "向日葵编织吊椅", flower: "蓝百子莲 ×3", flowerRich: "紫百子莲", flowerAbund: "白百子莲", tree: "芒果树、牛油果树", bio: "5 虫", rich: "7 虫", seeds: "黄美人蕉", seedType: "single" },
+    { id: "tf-11", region: "tf", no: 11, name: "夜市屿", type: "赶海", deep: true, card: "向日葵双耳陶罐", flower: "橙美人蕉 ×3", flowerRich: "黄美人蕉", flowerAbund: "红美人蕉", tree: "芒果树、牛油果树", bio: "5 海鲜", rich: "7 海鲜", seeds: "白马齿苋", seedType: "single" },
     { id: "tf-12", region: "tf", no: 12, name: "陶罐之屿", type: "玩法", deep: true, card: "向日葵彩绘陶罐", flower: "白百子莲 ×2、蓝百子莲、橙美人蕉 ×2、紫大花马齿苋", tree: "牛油果树", bio: "7 河鱼", rich: "无丰富丰饶", seeds: "三色百子莲", seedType: "tri" },
 
-    { id: "mx-1", region: "mx", no: 1, name: "雪矿屿", type: "矿石", deep: false, card: "紫罗兰挂画", flower: "紫罗兰 ×3", tree: "杉树", bio: "2 虫", rich: "7 矿 / 0 虫", seeds: "白/红冰凌花", seedType: "special" },
-    { id: "mx-2", region: "mx", no: 2, name: "雪莓屿", type: "作物", deep: false, card: "黄小丽花挂画", flower: "冰凌花 ×4", tree: "蓝莓、李子树", bio: "4 虫 + 1 河鱼", rich: "4 虫 + 1 河鱼", seeds: "白/红冰凌花", seedType: "special" },
-    { id: "mx-3", region: "mx", no: 3, name: "田园屿", type: "昆虫", deep: false, card: "青风铃草挂画", flower: "风铃草 ×3", tree: "李子树", bio: "5 虫", rich: "7 虫", seeds: "白/红冰凌花", seedType: "special" },
-    { id: "mx-4", region: "mx", no: 4, name: "雪泉屿", type: "特产", deep: false, card: null, flower: "风铃草 ×3", tree: "迎客松", bio: "2 虫 + 3 河鱼", rich: "2 虫 + 3 河鱼", seeds: "白/红冰凌花", seedType: "special" },
-    { id: "mx-5", region: "mx", no: 5, name: "路之屿", type: "海鱼", deep: false, card: "白风铃草挂画", flower: "冰凌花 ×3", tree: "苹果树", bio: "5 海鱼", rich: "7 海鱼", seeds: "白/红冰凌花", seedType: "special" },
-    { id: "mx-6", region: "mx", no: 6, name: "小湖屿", type: "河鱼", deep: false, card: "粉月季挂画", flower: "小丽花 ×3", tree: "苹果树", bio: "5 河鱼", rich: "7 河鱼", seeds: "白/红冰凌花", seedType: "special" },
-    { id: "mx-7", region: "mx", no: 7, name: "松泉屿", type: "特产", deep: false, card: null, flower: "冰凌花 ×3", tree: "迎客松", bio: "2 虫 + 3 河鱼", rich: "2 虫 + 3 河鱼", seeds: "白/红冰凌花", seedType: "special" },
-    { id: "mx-8", region: "mx", no: 8, name: "海滩屿", type: "赶海", deep: false, card: "琉璃小灰蝶挂画", flower: "冰凌花 ×3", tree: "苹果树", bio: "5 海鲜", rich: "7 海鲜", seeds: "白/红冰凌花", seedType: "special" },
-    { id: "mx-9", region: "mx", no: 9, name: "雪涛屿", type: "河海鱼", deep: true, card: "青带凤蝶挂画", flower: "冰凌花 ×3", tree: "杉树", bio: "2 河鱼 + 3 海鱼", rich: "2 河鱼 + 5 海鱼", seeds: "白/红冰凌花", seedType: "special" },
-    { id: "mx-10", region: "mx", no: 10, name: "雪原屿", type: "昆虫", deep: true, card: null, flower: "冰凌花 ×4", tree: "苹果树", bio: "5 虫", rich: "7 虫", seeds: "白/红冰凌花", seedType: "special" },
-    { id: "mx-11", region: "mx", no: 11, name: "龙虾屿", type: "赶海", deep: true, card: "报喜斑粉蝶挂画", flower: "紫罗兰 ×4", tree: "苹果树", bio: "5 海鲜", rich: "7 海鲜", seeds: "白/红冰凌花", seedType: "special" },
+    { id: "mx-1", region: "mx", no: 1, name: "雪矿屿", type: "矿石", deep: false, card: "紫罗兰挂画", flower: "紫罗兰 ×3", flowerRich: "粉紫罗兰", flowerAbund: "青紫罗兰", tree: "杉树", bio: "2 虫", rich: "7 矿 / 0 虫", seeds: "白/红冰凌花", seedType: "special" },
+    { id: "mx-2", region: "mx", no: 2, name: "雪莓屿", type: "作物", deep: false, card: "黄小丽花挂画", flower: "白冰凌花 ×4", flowerRich: "红冰凌花", flowerAbund: "橙冰凌花", tree: "蓝莓、李子树", bio: "4 虫 + 1 河鱼", rich: "4 虫 + 1 河鱼", seeds: "白/红冰凌花", seedType: "special" },
+    { id: "mx-3", region: "mx", no: 3, name: "田园屿", type: "昆虫", deep: false, card: "青风铃草挂画", flower: "白风铃草 ×3", flowerRich: "青风铃草", flowerAbund: "黄风铃草", tree: "李子树", bio: "5 虫", rich: "7 虫", seeds: "白/红冰凌花", seedType: "special" },
+    { id: "mx-4", region: "mx", no: 4, name: "雪泉屿", type: "特产", deep: false, card: null, flower: "白风铃草 ×3", flowerRich: "青风铃草", flowerAbund: "黄风铃草", tree: "迎客松", bio: "2 虫 + 3 河鱼", rich: "2 虫 + 3 河鱼", seeds: "白/红冰凌花", seedType: "special" },
+    { id: "mx-5", region: "mx", no: 5, name: "路之屿", type: "海鱼", deep: false, card: "白风铃草挂画", flower: "白冰凌花 ×3", flowerRich: "红冰凌花", flowerAbund: "橙冰凌花", tree: "苹果树", bio: "5 海鱼", rich: "7 海鱼", seeds: "白/红冰凌花", seedType: "special" },
+    { id: "mx-6", region: "mx", no: 6, name: "小湖屿", type: "河鱼", deep: false, card: "粉月季挂画", flower: "黄小丽花 ×3", flowerRich: "橙小丽花", flowerAbund: "青小丽花", tree: "苹果树", bio: "5 河鱼", rich: "7 河鱼", seeds: "白/红冰凌花", seedType: "special" },
+    { id: "mx-7", region: "mx", no: 7, name: "松泉屿", type: "特产", deep: false, card: null, flower: "白冰凌花 ×3", flowerRich: "红冰凌花", flowerAbund: "橙冰凌花", tree: "迎客松", bio: "2 虫 + 3 河鱼", rich: "2 虫 + 3 河鱼", seeds: "白/红冰凌花", seedType: "special" },
+    { id: "mx-8", region: "mx", no: 8, name: "海滩屿", type: "赶海", deep: false, card: "琉璃小灰蝶挂画", flower: "白冰凌花 ×3", flowerRich: "红冰凌花", flowerAbund: "橙冰凌花", tree: "苹果树", bio: "5 海鲜", rich: "7 海鲜", seeds: "白/红冰凌花", seedType: "special" },
+    { id: "mx-9", region: "mx", no: 9, name: "雪涛屿", type: "河海鱼", deep: true, card: "青带凤蝶挂画", flower: "白冰凌花 ×3", flowerRich: "红冰凌花", flowerAbund: "橙冰凌花", tree: "杉树", bio: "2 河鱼 + 3 海鱼", rich: "2 河鱼 + 5 海鱼", seeds: "白/红冰凌花", seedType: "special" },
+    { id: "mx-10", region: "mx", no: 10, name: "雪原屿", type: "昆虫", deep: true, card: null, flower: "白冰凌花 ×4", flowerRich: "红冰凌花", flowerAbund: "橙冰凌花", tree: "苹果树", bio: "5 虫", rich: "7 虫", seeds: "白/红冰凌花", seedType: "special" },
+    { id: "mx-11", region: "mx", no: 11, name: "龙虾屿", type: "赶海", deep: true, card: "报喜斑粉蝶挂画", flower: "紫罗兰 ×4", flowerRich: "粉紫罗兰", flowerAbund: "青紫罗兰", tree: "苹果树", bio: "5 海鲜", rich: "7 海鲜", seeds: "白/红冰凌花", seedType: "special" },
     { id: "mx-12", region: "mx", no: 12, name: "雪栈之屿", type: "玩法", deep: true, card: null, flower: "黄小丽花 ×5", tree: "苹果树", bio: "5 虫 + 2 河鱼", rich: "无丰富丰饶", seeds: "白/红冰凌花", seedType: "special", note: "地图标为「12 雪栈（三星）」：本岛有 3 颗旅行漂流星" }
   ],
 
@@ -885,8 +910,21 @@ window.STARSEA_DATA = {
 
   function searchText(i) {
     const r = D.regions[i.region] || {};
-    return [i.name, i.card || '无创想卡', i.flower, i.tree, i.seeds, i.type, r.name, r.short]
+    return [i.name, i.card || '无创想卡', i.flower, i.flowerRich, i.flowerAbund,
+      i.tree, i.seeds, i.type, r.name, r.short]
       .join(' ').toLowerCase();
+  }
+
+  // 星海花：普通花 + 丰富 / 丰饶才长的花色（玩法岛没有等级之分，两栏为空）
+  function flowerHTML(i) {
+    let h = i.flower ? esc(i.flower) : '';
+    if (i.flowerRich) {
+      h += '<span class="fl-tier rich"><em>丰富</em>' + esc(i.flowerRich) + '</span>';
+    }
+    if (i.flowerAbund) {
+      h += '<span class="fl-tier bounty"><em>丰饶</em>' + esc(i.flowerAbund) + '</span>';
+    }
+    return h || '无';
   }
 
   /* ---------- 渲染岛屿卡片 ---------- */
@@ -911,7 +949,7 @@ window.STARSEA_DATA = {
       '<span class="open-state">未开</span>' +
       '</label>' +
       '<dl class="facts">' +
-      '<div class="fact"><dt>星海花</dt><dd>' + esc(i.flower) + '</dd></div>' +
+      '<div class="fact"><dt>星海花</dt><dd>' + flowerHTML(i) + '</dd></div>' +
       '<div class="fact"><dt>树 / 作物</dt><dd>' + esc(i.tree) + '</dd></div>' +
       '<div class="fact"><dt>生物</dt><dd>普通 ' + esc(i.bio) + ' · 丰富 ' + esc(i.rich) + '</dd></div>' +
       '<div class="fact"><dt>花种</dt><dd>' + esc(i.seeds) +

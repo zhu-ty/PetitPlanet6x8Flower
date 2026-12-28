@@ -205,6 +205,8 @@ main { padding: 14px clamp(14px, 3vw, 34px) 8px; }
 }
 
 .hintline strong { color: var(--ink-2); }
+.hintline b.fl-rich { color: #4c7245; }
+.hintline b.fl-bounty { color: #8a6013; }
 
 /* ---------- 岛屿卡片 ---------- */
 .island-grid {
@@ -352,6 +354,26 @@ main { padding: 14px clamp(14px, 3vw, 34px) 8px; }
   color: #7b6552;
   vertical-align: 1px;
 }
+
+/* 星海花的丰富 / 丰饶花色 */
+.fl-tier {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+.fl-tier em {
+  font-style: normal;
+  font-size: 9px;
+  opacity: .72;
+  margin-right: 3px;
+}
+.fl-tier.rich { background: #e6f1e2; color: #4c7245; }
+.fl-tier.bounty { background: #fbf0d2; color: #8a6013; }
 
 .island-note {
   margin: 7px 0 0;

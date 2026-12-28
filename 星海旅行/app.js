@@ -52,8 +52,21 @@
 
   function searchText(i) {
     const r = D.regions[i.region] || {};
-    return [i.name, i.card || '无创想卡', i.flower, i.tree, i.seeds, i.type, r.name, r.short]
+    return [i.name, i.card || '无创想卡', i.flower, i.flowerRich, i.flowerAbund,
+      i.tree, i.seeds, i.type, r.name, r.short]
       .join(' ').toLowerCase();
+  }
+
+  // 星海花：普通花 + 丰富 / 丰饶才长的花色（玩法岛没有等级之分，两栏为空）
+  function flowerHTML(i) {
+    let h = i.flower ? esc(i.flower) : '';
+    if (i.flowerRich) {
+      h += '<span class="fl-tier rich"><em>丰富</em>' + esc(i.flowerRich) + '</span>';
+    }
+    if (i.flowerAbund) {
+      h += '<span class="fl-tier bounty"><em>丰饶</em>' + esc(i.flowerAbund) + '</span>';
+    }
+    return h || '无';
   }
 
   /* ---------- 渲染岛屿卡片 ---------- */
@@ -78,7 +91,7 @@
       '<span class="open-state">未开</span>' +
       '</label>' +
       '<dl class="facts">' +
-      '<div class="fact"><dt>星海花</dt><dd>' + esc(i.flower) + '</dd></div>' +
+      '<div class="fact"><dt>星海花</dt><dd>' + flowerHTML(i) + '</dd></div>' +
       '<div class="fact"><dt>树 / 作物</dt><dd>' + esc(i.tree) + '</dd></div>' +
       '<div class="fact"><dt>生物</dt><dd>普通 ' + esc(i.bio) + ' · 丰富 ' + esc(i.rich) + '</dd></div>' +
       '<div class="fact"><dt>花种</dt><dd>' + esc(i.seeds) +
