@@ -388,10 +388,9 @@ html, body {
 
 .fname.result { color: var(--ink); font-weight: 700; }
 
-/* 完成的格子 */
+/* 完成的格子：保留品种底色，只用绿色边框 + ✓ 标识完成 */
 .cell.done {
   border-color: var(--ok);
-  background: #f2f8f1;
 }
 
 .cell.done .head .prog { color: var(--ok); }
