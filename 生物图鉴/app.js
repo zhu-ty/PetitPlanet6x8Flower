@@ -32,16 +32,17 @@
       cat: 'all',
       rarity: 'all',
       status: 'all',
-      avail: 'all',
-      type: 'all',
-      subtype: 'all',
-      group: 'all',
-      habitat: 'all',
-      season: 'all',
-      time: 'all',
-      weather: 'all',
-      region: 'all',
-      size: 'all',
+      // 下面 10 个都是多选：空 Set = 不限
+      type: new Set(),
+      subtype: new Set(),
+      group: new Set(),
+      habitat: new Set(),
+      season: new Set(),
+      time: new Set(),
+      weather: new Set(),
+      region: new Set(),
+      size: new Set(),
+      avail: new Set(),
       sort: 'order'
     },
     modal: null
@@ -361,13 +362,110 @@
   }
 
   /* ---------- 全生物速查 ---------- */
-  function fillSelect(id, values, placeholder, labelFn) {
-    const el = $(id);
-    if (!el) return;
-    el.innerHTML = '<option value="all">' + esc(placeholder) + '</option>' + values.map(v =>
-      '<option value="' + esc(v) + '">' + esc(labelFn ? labelFn(v) : v) + '</option>'
-    ).join('');
+  /* 多选下拉：空集合 = 不限；同一筛选里多值取「或」，不同筛选之间取「且」 */
+  const MSEL = {};
+
+  function countVal(key, v) {
+    let n = 0;
+    ALL.forEach(c => {
+      const val = Array.isArray(c[key]) ? c[key].join('、') : c[key];
+      if (val === v) n++;
+    });
+    return n;
   }
+
+  function closeAllMulti() {
+    Object.keys(MSEL).forEach(k => {
+      const m = MSEL[k];
+      m.pop.hidden = true;
+      m.btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function placePop(m) {
+    m.pop.classList.remove('align-right');
+    const r = m.btn.getBoundingClientRect();
+    const w = m.pop.offsetWidth || 210;
+    if (r.left + w > window.innerWidth - 10) m.pop.classList.add('align-right');
+  }
+
+  function initMulti(id, key, values, labelFn) {
+    const root = $(id);
+    if (!root) return;
+    const cap = root.dataset.label || '';
+    const opts = values.map(v => ({ v: v, text: labelFn ? labelFn(v) : v, n: countVal(key, v) }));
+    root.classList.add('msel');
+    root.innerHTML =
+      '<button class="msel-btn" type="button" aria-haspopup="true" aria-expanded="false">' +
+        '<span class="msel-cap">' + esc(cap) + '</span>' +
+        '<span class="msel-val">全部</span>' +
+        '<i class="msel-caret" aria-hidden="true">▾</i>' +
+      '</button>' +
+      '<div class="msel-pop" hidden>' +
+        '<div class="msel-tools">' +
+          '<button type="button" data-act="all">全选</button>' +
+          '<button type="button" data-act="clear">清空</button>' +
+          '<span class="msel-tip">可多选</span>' +
+        '</div>' +
+        opts.map(o => '<label class="msel-opt" title="' + esc(o.text) + '（' + o.n + '）">' +
+          '<input type="checkbox" value="' + esc(o.v) + '">' +
+          '<span>' + esc(o.text) + '</span><em>' + o.n + '</em></label>').join('') +
+      '</div>';
+
+    const btn = $('.msel-btn', root);
+    const pop = $('.msel-pop', root);
+    const m = { key: key, root: root, btn: btn, pop: pop, opts: opts };
+    MSEL[key] = m;
+
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = pop.hidden;
+      closeAllMulti();
+      if (!open) return;
+      pop.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      placePop(m);
+    });
+
+    pop.addEventListener('click', e => {
+      e.stopPropagation();
+      const act = e.target.closest('button[data-act]');
+      if (!act) return;
+      const set = state.wiki[key];
+      if (act.dataset.act === 'all') opts.forEach(o => set.add(o.v));
+      else set.clear();
+      syncMulti(key);
+      renderWikiGrid();
+    });
+
+    pop.addEventListener('change', e => {
+      const inp = e.target.closest('input[type="checkbox"]');
+      if (!inp) return;
+      const set = state.wiki[key];
+      if (inp.checked) set.add(inp.value); else set.delete(inp.value);
+      syncMulti(key);
+      renderWikiGrid();
+    });
+  }
+
+  function syncMulti(key) {
+    const m = MSEL[key];
+    if (!m) return;
+    const set = state.wiki[key];
+    $$('input[type="checkbox"]', m.pop).forEach(inp => { inp.checked = set.has(inp.value); });
+    m.root.classList.toggle('has-val', set.size > 0);
+    const valEl = $('.msel-val', m.btn);
+    if (!set.size) {
+      valEl.textContent = '全部';
+      m.btn.removeAttribute('title');
+      return;
+    }
+    const chosen = m.opts.filter(o => set.has(o.v));
+    valEl.textContent = chosen.length === 1 ? chosen[0].text : chosen[0].text + ' +' + (chosen.length - 1);
+    m.btn.title = chosen.map(o => o.text).join('、');
+  }
+
+  function syncAllMulti() { Object.keys(MSEL).forEach(syncMulti); }
 
   function uniqueVals(key) {
     const seen = new Set();
@@ -402,28 +500,23 @@
         return '<button class="chip-btn r' + r + '" data-rarity="' + r + '">' + esc(name) + '</button>';
       }).join('');
 
-    fillSelect('#w-type', uniqueVals('type'), '全部类型');
-    fillSelect('#w-subtype', uniqueVals('subtype'), '全部细分');
+    initMulti('#w-type', 'type', uniqueVals('type'));
+    initMulti('#w-subtype', 'subtype', uniqueVals('subtype'));
     const groupNames = GROUPS.map(g => g.name);
-    fillSelect('#w-group', groupNames, '全部图鉴分组', v => {
+    initMulti('#w-group', 'group', groupNames, v => {
       const g = GROUPS.find(x => x.name === v);
       const cat = g ? g.category.replace('生物', '') : '';
       return (cat ? cat + ' · ' : '') + v;
     });
-    fillSelect('#w-habitat', uniqueVals('habitat'), '全部出没地');
-    fillSelect('#w-season', orderBy(uniqueVals('season'), ['全年', '春季', '春季、夏季', '夏季', '秋季', '冬季', '冬季、春季']), '全部季节');
-    fillSelect('#w-time', orderBy(uniqueVals('time'), ['全天', '白天', '夜晚']), '全部时间');
-    fillSelect('#w-weather', orderBy(uniqueVals('weather'), ['任意天气', '雨天', '雪天']), '全部天气');
-    fillSelect('#w-region', orderBy(uniqueVals('region'), [
+    initMulti('#w-habitat', 'habitat', uniqueVals('habitat'));
+    initMulti('#w-season', 'season', orderBy(uniqueVals('season'), ['全年', '春季', '春季、夏季', '夏季', '秋季', '冬季', '冬季、春季']));
+    initMulti('#w-time', 'time', orderBy(uniqueVals('time'), ['全天', '白天', '夜晚']));
+    initMulti('#w-weather', 'weather', orderBy(uniqueVals('weather'), ['任意天气', '雨天', '雪天']));
+    initMulti('#w-region', 'region', orderBy(uniqueVals('region'), [
       '全地区', '禾夏', '塔法', '禾夏H83区星屿特产', '塔法T31区星屿特产', '沐雪季·禾夏H84区星屿特产'
-    ]), '全部产地', regionFull);
-    fillSelect('#w-size', orderBy(uniqueVals('size'), ['小', '中', '大', '巨型']), '全部体型');
-    const availEl = $('#w-avail');
-    if (availEl) {
-      availEl.innerHTML = '<option value="all">全部开放状态</option>' +
-        '<option value="open">已开放</option>' +
-        '<option value="spring">🌸 春季未开放</option>';
-    }
+    ]), regionFull);
+    initMulti('#w-size', 'size', orderBy(uniqueVals('size'), ['小', '中', '大', '巨型']));
+    initMulti('#w-avail', 'avail', ['open', 'spring'], v => (v === 'open' ? '已开放' : '🌸 春季未开放'));
 
     $$('button', els.wikiStatus).forEach(b => {
       b.addEventListener('click', () => {
@@ -451,20 +544,21 @@
       renderWikiGrid();
     });
 
-    const selectMap = {
-      '#w-type': 'type', '#w-subtype': 'subtype', '#w-group': 'group',
-      '#w-habitat': 'habitat', '#w-season': 'season', '#w-time': 'time',
-      '#w-weather': 'weather', '#w-region': 'region', '#w-size': 'size',
-      '#w-avail': 'avail', '#w-sort': 'sort'
-    };
-    Object.keys(selectMap).forEach(sel => {
-      const el = $(sel);
-      if (!el) return;
-      el.addEventListener('change', () => {
-        state.wiki[selectMap[sel]] = el.value;
+    const sortEl = $('#w-sort');
+    if (sortEl) {
+      sortEl.addEventListener('change', () => {
+        state.wiki.sort = sortEl.value;
         renderWikiGrid();
       });
+    }
+    // 点空白处 / Esc 收起多选面板
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.msel')) closeAllMulti();
     });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeAllMulti();
+    });
+    syncAllMulti();
     const resetBtn = $('#wiki-reset');
     if (resetBtn) resetBtn.addEventListener('click', resetWikiFilters);
   }
@@ -477,38 +571,39 @@
 
   function resetWikiFilters() {
     state.wiki = {
-      q: '', cat: 'all', rarity: 'all', status: 'all', avail: 'all',
-      type: 'all', subtype: 'all', group: 'all', habitat: 'all',
-      season: 'all', time: 'all', weather: 'all', region: 'all',
-      size: 'all', sort: 'order'
+      q: '', cat: 'all', rarity: 'all', status: 'all', sort: 'order',
+      type: new Set(), subtype: new Set(), group: new Set(), habitat: new Set(),
+      season: new Set(), time: new Set(), weather: new Set(), region: new Set(),
+      size: new Set(), avail: new Set()
     };
     els.wikiQ.value = '';
-    ['#w-type', '#w-subtype', '#w-group', '#w-habitat', '#w-season', '#w-time',
-      '#w-weather', '#w-region', '#w-size', '#w-avail', '#w-sort'].forEach(sel => {
-        const el = $(sel);
-        if (el) el.value = sel === '#w-sort' ? state.wiki.sort : (sel === '#w-avail' ? state.wiki.avail : state.wiki[sel.slice(3)]);
-      });
+    const sortEl = $('#w-sort');
+    if (sortEl) sortEl.value = 'order';
+    syncAllMulti();
     syncWikiChips();
     renderWikiGrid();
   }
 
   function matchWiki(c) {
     const w = state.wiki;
+    const inSet = (set, v) => set.size === 0 || set.has(v);
     if (w.cat !== 'all' && c.category !== w.cat) return false;
     if (w.rarity !== 'all' && String(c.rarity) !== w.rarity) return false;
     if (w.status === 'todo' && state.found.has(c.name)) return false;
     if (w.status === 'done' && !state.found.has(c.name)) return false;
-    if (w.avail === 'open' && isSpring(c)) return false;
-    if (w.avail === 'spring' && !isSpring(c)) return false;
-    if (w.type !== 'all' && c.type !== w.type) return false;
-    if (w.subtype !== 'all' && c.subtype !== w.subtype) return false;
-    if (w.group !== 'all' && c.group !== w.group) return false;
-    if (w.habitat !== 'all' && c.habitat !== w.habitat) return false;
-    if (w.season !== 'all' && c.season !== w.season) return false;
-    if (w.time !== 'all' && c.time !== w.time) return false;
-    if (w.weather !== 'all' && c.weather !== w.weather) return false;
-    if (w.region !== 'all' && c.region !== w.region) return false;
-    if (w.size !== 'all' && c.size !== w.size) return false;
+    if (w.avail.size === 1) {
+      if (w.avail.has('open') && isSpring(c)) return false;
+      if (w.avail.has('spring') && !isSpring(c)) return false;
+    }
+    if (!inSet(w.type, c.type)) return false;
+    if (!inSet(w.subtype, c.subtype)) return false;
+    if (!inSet(w.group, c.group)) return false;
+    if (!inSet(w.habitat, c.habitat)) return false;
+    if (!inSet(w.season, c.season)) return false;
+    if (!inSet(w.time, c.time)) return false;
+    if (!inSet(w.weather, c.weather)) return false;
+    if (!inSet(w.region, c.region)) return false;
+    if (!inSet(w.size, c.size)) return false;
     const q = w.q.trim().toLowerCase();
     if (q) {
       const words = q.split(/\s+/).filter(Boolean);

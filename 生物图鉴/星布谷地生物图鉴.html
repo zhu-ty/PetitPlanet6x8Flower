@@ -515,6 +515,91 @@ main { padding: 14px clamp(14px, 3vw, 34px) 8px; }
 .filters-row .select { font-size: 12px; padding: 6px 7px; max-width: 170px; }
 .filters-row .input { flex: 1 1 220px; max-width: 360px; }
 
+/* 多选下拉（类型 / 季节 / 分组… 都可以勾多个值） */
+.msel { position: relative; flex: none; }
+.msel-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 220px;
+  padding: 6px 8px;
+  background: var(--panel);
+  border: 1px solid #ddcfb9;
+  border-radius: 9px;
+  color: var(--ink);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.msel-btn:hover { border-color: #c7b295; }
+.msel-btn:focus-visible { outline: none; border-color: #b9a68a; box-shadow: 0 0 0 2px rgba(201, 148, 47, .12); }
+.msel-cap { flex: none; color: var(--ink-3); }
+.msel-val {
+  max-width: 128px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+.msel.has-val .msel-btn { border-color: #bcd4c4; background: var(--green-soft); }
+.msel.has-val .msel-val { color: var(--green); font-weight: 600; }
+.msel-caret { flex: none; color: var(--ink-3); font-size: 10px; }
+
+.msel-pop {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 5px);
+  left: 0;
+  width: max-content;
+  min-width: 200px;
+  max-width: 300px;
+  max-height: 310px;
+  overflow: auto;
+  padding: 6px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-pop);
+}
+.msel-pop.align-right { left: auto; right: 0; }
+.msel-tools {
+  position: sticky;
+  top: -6px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px 7px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--panel);
+}
+.msel-tools button {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--sea);
+  font-size: 12px;
+  cursor: pointer;
+}
+.msel-tools button:hover { text-decoration: underline; }
+.msel-tip { margin-left: auto; color: var(--ink-3); font-size: 11px; }
+.msel-opt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 6px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.msel-opt:hover { background: var(--panel-2); }
+.msel-opt input { flex: none; margin: 0; accent-color: var(--green); }
+.msel-opt span { flex: 1; min-width: 0; }
+.msel-opt em { flex: none; color: var(--ink-3); font-size: 11px; font-style: normal; }
+
 .wiki-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
@@ -997,16 +1082,16 @@ main { padding: 14px clamp(14px, 3vw, 34px) 8px; }
         </div>
       </div>
       <div class="filters-row" id="wiki-selects">
-        <select id="w-type" class="select" aria-label="类型"></select>
-        <select id="w-subtype" class="select" aria-label="细分"></select>
-        <select id="w-group" class="select" aria-label="图鉴分组"></select>
-        <select id="w-habitat" class="select" aria-label="出没地"></select>
-        <select id="w-season" class="select" aria-label="活跃季节"></select>
-        <select id="w-time" class="select" aria-label="出没时间"></select>
-        <select id="w-weather" class="select" aria-label="活跃天气"></select>
-        <select id="w-region" class="select" aria-label="产地"></select>
-        <select id="w-size" class="select" aria-label="体型"></select>
-        <select id="w-avail" class="select" aria-label="开放状态"></select>
+        <div class="msel" id="w-type" data-label="类型"></div>
+        <div class="msel" id="w-subtype" data-label="细分"></div>
+        <div class="msel" id="w-group" data-label="分组"></div>
+        <div class="msel" id="w-habitat" data-label="出没地"></div>
+        <div class="msel" id="w-season" data-label="季节"></div>
+        <div class="msel" id="w-time" data-label="时间"></div>
+        <div class="msel" id="w-weather" data-label="天气"></div>
+        <div class="msel" id="w-region" data-label="产地"></div>
+        <div class="msel" id="w-size" data-label="体型"></div>
+        <div class="msel" id="w-avail" data-label="开放"></div>
         <select id="w-sort" class="select" aria-label="排序">
           <option value="order">排序：图鉴顺序</option>
           <option value="rarity">排序：稀有度从高到低</option>
@@ -1017,6 +1102,10 @@ main { padding: 14px clamp(14px, 3vw, 34px) 8px; }
         <button id="wiki-reset" class="chip-btn reset-btn">重置筛选</button>
         <span class="filter-count" id="wiki-count"></span>
       </div>
+      <p class="hintline">
+        后面这些筛选都可以勾选多个值（例如季节同时选「春季、夏季」+「夏季」），点「全选 / 清空」快速改范围；空着 = 不限。
+        想给朋友看还缺什么：状态选「未收集」，再按分组 / 季节挑范围即可。
+      </p>
     </div>
     <div class="wiki-grid" id="wiki-grid"></div>
     <p id="wiki-empty" class="no-result" hidden>没有符合筛选条件的生物，试试放宽条件。</p>
@@ -1078,16 +1167,17 @@ window.CREATURE_DATA = {"version":1,"meta":{"title":"星布谷地 生物图鉴",
       cat: 'all',
       rarity: 'all',
       status: 'all',
-      avail: 'all',
-      type: 'all',
-      subtype: 'all',
-      group: 'all',
-      habitat: 'all',
-      season: 'all',
-      time: 'all',
-      weather: 'all',
-      region: 'all',
-      size: 'all',
+      // 下面 10 个都是多选：空 Set = 不限
+      type: new Set(),
+      subtype: new Set(),
+      group: new Set(),
+      habitat: new Set(),
+      season: new Set(),
+      time: new Set(),
+      weather: new Set(),
+      region: new Set(),
+      size: new Set(),
+      avail: new Set(),
       sort: 'order'
     },
     modal: null
@@ -1407,13 +1497,110 @@ window.CREATURE_DATA = {"version":1,"meta":{"title":"星布谷地 生物图鉴",
   }
 
   /* ---------- 全生物速查 ---------- */
-  function fillSelect(id, values, placeholder, labelFn) {
-    const el = $(id);
-    if (!el) return;
-    el.innerHTML = '<option value="all">' + esc(placeholder) + '</option>' + values.map(v =>
-      '<option value="' + esc(v) + '">' + esc(labelFn ? labelFn(v) : v) + '</option>'
-    ).join('');
+  /* 多选下拉：空集合 = 不限；同一筛选里多值取「或」，不同筛选之间取「且」 */
+  const MSEL = {};
+
+  function countVal(key, v) {
+    let n = 0;
+    ALL.forEach(c => {
+      const val = Array.isArray(c[key]) ? c[key].join('、') : c[key];
+      if (val === v) n++;
+    });
+    return n;
   }
+
+  function closeAllMulti() {
+    Object.keys(MSEL).forEach(k => {
+      const m = MSEL[k];
+      m.pop.hidden = true;
+      m.btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function placePop(m) {
+    m.pop.classList.remove('align-right');
+    const r = m.btn.getBoundingClientRect();
+    const w = m.pop.offsetWidth || 210;
+    if (r.left + w > window.innerWidth - 10) m.pop.classList.add('align-right');
+  }
+
+  function initMulti(id, key, values, labelFn) {
+    const root = $(id);
+    if (!root) return;
+    const cap = root.dataset.label || '';
+    const opts = values.map(v => ({ v: v, text: labelFn ? labelFn(v) : v, n: countVal(key, v) }));
+    root.classList.add('msel');
+    root.innerHTML =
+      '<button class="msel-btn" type="button" aria-haspopup="true" aria-expanded="false">' +
+        '<span class="msel-cap">' + esc(cap) + '</span>' +
+        '<span class="msel-val">全部</span>' +
+        '<i class="msel-caret" aria-hidden="true">▾</i>' +
+      '</button>' +
+      '<div class="msel-pop" hidden>' +
+        '<div class="msel-tools">' +
+          '<button type="button" data-act="all">全选</button>' +
+          '<button type="button" data-act="clear">清空</button>' +
+          '<span class="msel-tip">可多选</span>' +
+        '</div>' +
+        opts.map(o => '<label class="msel-opt" title="' + esc(o.text) + '（' + o.n + '）">' +
+          '<input type="checkbox" value="' + esc(o.v) + '">' +
+          '<span>' + esc(o.text) + '</span><em>' + o.n + '</em></label>').join('') +
+      '</div>';
+
+    const btn = $('.msel-btn', root);
+    const pop = $('.msel-pop', root);
+    const m = { key: key, root: root, btn: btn, pop: pop, opts: opts };
+    MSEL[key] = m;
+
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = pop.hidden;
+      closeAllMulti();
+      if (!open) return;
+      pop.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      placePop(m);
+    });
+
+    pop.addEventListener('click', e => {
+      e.stopPropagation();
+      const act = e.target.closest('button[data-act]');
+      if (!act) return;
+      const set = state.wiki[key];
+      if (act.dataset.act === 'all') opts.forEach(o => set.add(o.v));
+      else set.clear();
+      syncMulti(key);
+      renderWikiGrid();
+    });
+
+    pop.addEventListener('change', e => {
+      const inp = e.target.closest('input[type="checkbox"]');
+      if (!inp) return;
+      const set = state.wiki[key];
+      if (inp.checked) set.add(inp.value); else set.delete(inp.value);
+      syncMulti(key);
+      renderWikiGrid();
+    });
+  }
+
+  function syncMulti(key) {
+    const m = MSEL[key];
+    if (!m) return;
+    const set = state.wiki[key];
+    $$('input[type="checkbox"]', m.pop).forEach(inp => { inp.checked = set.has(inp.value); });
+    m.root.classList.toggle('has-val', set.size > 0);
+    const valEl = $('.msel-val', m.btn);
+    if (!set.size) {
+      valEl.textContent = '全部';
+      m.btn.removeAttribute('title');
+      return;
+    }
+    const chosen = m.opts.filter(o => set.has(o.v));
+    valEl.textContent = chosen.length === 1 ? chosen[0].text : chosen[0].text + ' +' + (chosen.length - 1);
+    m.btn.title = chosen.map(o => o.text).join('、');
+  }
+
+  function syncAllMulti() { Object.keys(MSEL).forEach(syncMulti); }
 
   function uniqueVals(key) {
     const seen = new Set();
@@ -1448,28 +1635,23 @@ window.CREATURE_DATA = {"version":1,"meta":{"title":"星布谷地 生物图鉴",
         return '<button class="chip-btn r' + r + '" data-rarity="' + r + '">' + esc(name) + '</button>';
       }).join('');
 
-    fillSelect('#w-type', uniqueVals('type'), '全部类型');
-    fillSelect('#w-subtype', uniqueVals('subtype'), '全部细分');
+    initMulti('#w-type', 'type', uniqueVals('type'));
+    initMulti('#w-subtype', 'subtype', uniqueVals('subtype'));
     const groupNames = GROUPS.map(g => g.name);
-    fillSelect('#w-group', groupNames, '全部图鉴分组', v => {
+    initMulti('#w-group', 'group', groupNames, v => {
       const g = GROUPS.find(x => x.name === v);
       const cat = g ? g.category.replace('生物', '') : '';
       return (cat ? cat + ' · ' : '') + v;
     });
-    fillSelect('#w-habitat', uniqueVals('habitat'), '全部出没地');
-    fillSelect('#w-season', orderBy(uniqueVals('season'), ['全年', '春季', '春季、夏季', '夏季', '秋季', '冬季', '冬季、春季']), '全部季节');
-    fillSelect('#w-time', orderBy(uniqueVals('time'), ['全天', '白天', '夜晚']), '全部时间');
-    fillSelect('#w-weather', orderBy(uniqueVals('weather'), ['任意天气', '雨天', '雪天']), '全部天气');
-    fillSelect('#w-region', orderBy(uniqueVals('region'), [
+    initMulti('#w-habitat', 'habitat', uniqueVals('habitat'));
+    initMulti('#w-season', 'season', orderBy(uniqueVals('season'), ['全年', '春季', '春季、夏季', '夏季', '秋季', '冬季', '冬季、春季']));
+    initMulti('#w-time', 'time', orderBy(uniqueVals('time'), ['全天', '白天', '夜晚']));
+    initMulti('#w-weather', 'weather', orderBy(uniqueVals('weather'), ['任意天气', '雨天', '雪天']));
+    initMulti('#w-region', 'region', orderBy(uniqueVals('region'), [
       '全地区', '禾夏', '塔法', '禾夏H83区星屿特产', '塔法T31区星屿特产', '沐雪季·禾夏H84区星屿特产'
-    ]), '全部产地', regionFull);
-    fillSelect('#w-size', orderBy(uniqueVals('size'), ['小', '中', '大', '巨型']), '全部体型');
-    const availEl = $('#w-avail');
-    if (availEl) {
-      availEl.innerHTML = '<option value="all">全部开放状态</option>' +
-        '<option value="open">已开放</option>' +
-        '<option value="spring">🌸 春季未开放</option>';
-    }
+    ]), regionFull);
+    initMulti('#w-size', 'size', orderBy(uniqueVals('size'), ['小', '中', '大', '巨型']));
+    initMulti('#w-avail', 'avail', ['open', 'spring'], v => (v === 'open' ? '已开放' : '🌸 春季未开放'));
 
     $$('button', els.wikiStatus).forEach(b => {
       b.addEventListener('click', () => {
@@ -1497,20 +1679,21 @@ window.CREATURE_DATA = {"version":1,"meta":{"title":"星布谷地 生物图鉴",
       renderWikiGrid();
     });
 
-    const selectMap = {
-      '#w-type': 'type', '#w-subtype': 'subtype', '#w-group': 'group',
-      '#w-habitat': 'habitat', '#w-season': 'season', '#w-time': 'time',
-      '#w-weather': 'weather', '#w-region': 'region', '#w-size': 'size',
-      '#w-avail': 'avail', '#w-sort': 'sort'
-    };
-    Object.keys(selectMap).forEach(sel => {
-      const el = $(sel);
-      if (!el) return;
-      el.addEventListener('change', () => {
-        state.wiki[selectMap[sel]] = el.value;
+    const sortEl = $('#w-sort');
+    if (sortEl) {
+      sortEl.addEventListener('change', () => {
+        state.wiki.sort = sortEl.value;
         renderWikiGrid();
       });
+    }
+    // 点空白处 / Esc 收起多选面板
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.msel')) closeAllMulti();
     });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeAllMulti();
+    });
+    syncAllMulti();
     const resetBtn = $('#wiki-reset');
     if (resetBtn) resetBtn.addEventListener('click', resetWikiFilters);
   }
@@ -1523,38 +1706,39 @@ window.CREATURE_DATA = {"version":1,"meta":{"title":"星布谷地 生物图鉴",
 
   function resetWikiFilters() {
     state.wiki = {
-      q: '', cat: 'all', rarity: 'all', status: 'all', avail: 'all',
-      type: 'all', subtype: 'all', group: 'all', habitat: 'all',
-      season: 'all', time: 'all', weather: 'all', region: 'all',
-      size: 'all', sort: 'order'
+      q: '', cat: 'all', rarity: 'all', status: 'all', sort: 'order',
+      type: new Set(), subtype: new Set(), group: new Set(), habitat: new Set(),
+      season: new Set(), time: new Set(), weather: new Set(), region: new Set(),
+      size: new Set(), avail: new Set()
     };
     els.wikiQ.value = '';
-    ['#w-type', '#w-subtype', '#w-group', '#w-habitat', '#w-season', '#w-time',
-      '#w-weather', '#w-region', '#w-size', '#w-avail', '#w-sort'].forEach(sel => {
-        const el = $(sel);
-        if (el) el.value = sel === '#w-sort' ? state.wiki.sort : (sel === '#w-avail' ? state.wiki.avail : state.wiki[sel.slice(3)]);
-      });
+    const sortEl = $('#w-sort');
+    if (sortEl) sortEl.value = 'order';
+    syncAllMulti();
     syncWikiChips();
     renderWikiGrid();
   }
 
   function matchWiki(c) {
     const w = state.wiki;
+    const inSet = (set, v) => set.size === 0 || set.has(v);
     if (w.cat !== 'all' && c.category !== w.cat) return false;
     if (w.rarity !== 'all' && String(c.rarity) !== w.rarity) return false;
     if (w.status === 'todo' && state.found.has(c.name)) return false;
     if (w.status === 'done' && !state.found.has(c.name)) return false;
-    if (w.avail === 'open' && isSpring(c)) return false;
-    if (w.avail === 'spring' && !isSpring(c)) return false;
-    if (w.type !== 'all' && c.type !== w.type) return false;
-    if (w.subtype !== 'all' && c.subtype !== w.subtype) return false;
-    if (w.group !== 'all' && c.group !== w.group) return false;
-    if (w.habitat !== 'all' && c.habitat !== w.habitat) return false;
-    if (w.season !== 'all' && c.season !== w.season) return false;
-    if (w.time !== 'all' && c.time !== w.time) return false;
-    if (w.weather !== 'all' && c.weather !== w.weather) return false;
-    if (w.region !== 'all' && c.region !== w.region) return false;
-    if (w.size !== 'all' && c.size !== w.size) return false;
+    if (w.avail.size === 1) {
+      if (w.avail.has('open') && isSpring(c)) return false;
+      if (w.avail.has('spring') && !isSpring(c)) return false;
+    }
+    if (!inSet(w.type, c.type)) return false;
+    if (!inSet(w.subtype, c.subtype)) return false;
+    if (!inSet(w.group, c.group)) return false;
+    if (!inSet(w.habitat, c.habitat)) return false;
+    if (!inSet(w.season, c.season)) return false;
+    if (!inSet(w.time, c.time)) return false;
+    if (!inSet(w.weather, c.weather)) return false;
+    if (!inSet(w.region, c.region)) return false;
+    if (!inSet(w.size, c.size)) return false;
     const q = w.q.trim().toLowerCase();
     if (q) {
       const words = q.split(/\s+/).filter(Boolean);

@@ -77,16 +77,16 @@
         </div>
       </div>
       <div class="filters-row" id="wiki-selects">
-        <select id="w-type" class="select" aria-label="类型"></select>
-        <select id="w-subtype" class="select" aria-label="细分"></select>
-        <select id="w-group" class="select" aria-label="图鉴分组"></select>
-        <select id="w-habitat" class="select" aria-label="出没地"></select>
-        <select id="w-season" class="select" aria-label="活跃季节"></select>
-        <select id="w-time" class="select" aria-label="出没时间"></select>
-        <select id="w-weather" class="select" aria-label="活跃天气"></select>
-        <select id="w-region" class="select" aria-label="产地"></select>
-        <select id="w-size" class="select" aria-label="体型"></select>
-        <select id="w-avail" class="select" aria-label="开放状态"></select>
+        <div class="msel" id="w-type" data-label="类型"></div>
+        <div class="msel" id="w-subtype" data-label="细分"></div>
+        <div class="msel" id="w-group" data-label="分组"></div>
+        <div class="msel" id="w-habitat" data-label="出没地"></div>
+        <div class="msel" id="w-season" data-label="季节"></div>
+        <div class="msel" id="w-time" data-label="时间"></div>
+        <div class="msel" id="w-weather" data-label="天气"></div>
+        <div class="msel" id="w-region" data-label="产地"></div>
+        <div class="msel" id="w-size" data-label="体型"></div>
+        <div class="msel" id="w-avail" data-label="开放"></div>
         <select id="w-sort" class="select" aria-label="排序">
           <option value="order">排序：图鉴顺序</option>
           <option value="rarity">排序：稀有度从高到低</option>
@@ -97,6 +97,10 @@
         <button id="wiki-reset" class="chip-btn reset-btn">重置筛选</button>
         <span class="filter-count" id="wiki-count"></span>
       </div>
+      <p class="hintline">
+        后面这些筛选都可以勾选多个值（例如季节同时选「春季、夏季」+「夏季」），点「全选 / 清空」快速改范围；空着 = 不限。
+        想给朋友看还缺什么：状态选「未收集」，再按分组 / 季节挑范围即可。
+      </p>
     </div>
     <div class="wiki-grid" id="wiki-grid"></div>
     <p id="wiki-empty" class="no-result" hidden>没有符合筛选条件的生物，试试放宽条件。</p>
