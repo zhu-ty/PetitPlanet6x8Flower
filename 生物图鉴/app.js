@@ -231,6 +231,24 @@
     window.scrollTo(0, scrollY);
   }
 
+  // 分组「全选」：本组当前显示的都被收集了就全部取消，否则全部标记
+  function toggleGroupFound(sec) {
+    const names = $$('.js-tile', sec).map(t => t.dataset.name);
+    if (!names.length) return;
+    const scrollY = window.scrollY;
+    const allDone = names.every(n => state.found.has(n));
+    names.forEach(n => {
+      if (allDone) state.found.delete(n); else state.found.add(n);
+    });
+    saveFound(true);
+    updateStatus();
+    renderActivePanel();
+    window.scrollTo(0, scrollY);
+    showToast(allDone
+      ? '已取消 ' + names.length + ' 只的收集标记'
+      : '已标记 ' + names.length + ' 只为已收集，点单个格子可取消');
+  }
+
   function updateStatus() {
     const total = ALL.length;
     const done = state.found.size;
@@ -310,12 +328,18 @@
         return '<span class="group-tag' + cls + '">' + esc(t) + '</span>';
       }).join('');
       const pct = total ? Math.round(done * 100 / total) : 0;
+      const shownDone = items.every(c => state.found.has(c.name));
       sections.push(
         '<section class="group-sec' + (folded ? ' fold' : '') + '" data-group="' + esc(g.name) + '">' +
         '<div class="group-head" role="button" tabindex="0" aria-expanded="' + (!folded) + '">' +
         '<span class="group-dot"></span>' +
         '<h2>' + esc(g.name) + '<small>' + total + ' 种</small></h2>' +
         '<span class="group-tags">' + tags + '</span>' +
+        '<button class="group-all js-group-all' + (shownDone ? ' on' : '') + '" type="button" title="' +
+        (shownDone
+          ? '取消本组当前显示的 ' + items.length + ' 只'
+          : '把本组当前显示的 ' + items.length + ' 只全部标记为已收集') +
+        '">' + (shownDone ? '取消全选' : '全选') + '</button>' +
         '<span class="group-progress">已收集 <b>' + done + '</b> / ' + total +
         '<span class="mini-bar"><i style="width:' + pct + '%"></i></span>' +
         '<span class="group-caret">▾</span></span>' +
@@ -869,6 +893,13 @@
       renderCodex();
     });
     els.codexBody.addEventListener('click', e => {
+      const allBtn = e.target.closest('.js-group-all');
+      if (allBtn) {
+        e.stopPropagation();
+        const sec = allBtn.closest('.group-sec');
+        if (sec) toggleGroupFound(sec);
+        return;
+      }
       const check = e.target.closest('.js-tile-check');
       if (check) {
         e.stopPropagation();
