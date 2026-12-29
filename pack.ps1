@@ -73,10 +73,20 @@ if ($missing.Count) {
 }
 if ($bad.Count) { throw ('打包后仍有链接指向不存在的文件：' + ($bad -join '、')) }
 
-$files = @(Get-ChildItem -LiteralPath $dest -File)
+# 5. 打成一个 zip，解压出来就是 6 个 html（不带目录）
+$zipName = '星布谷地攻略_bySK.zip'
+$zipPath = Join-Path $dest $zipName
+$items = @($rows | ForEach-Object { Join-Path $dest $_.'文件' })
+Write-Host "正在压缩 $zipName …"
+Compress-Archive -LiteralPath $items -DestinationPath $zipPath -CompressionLevel Optimal -Force
+$zipKB = [math]::Round((Get-Item -LiteralPath $zipPath).Length / 1KB)
+Write-Host ('  压缩包：{0}（{1:N0} KB）' -f $zipName, $zipKB) -ForegroundColor DarkGray
+Write-Host ''
+
+$files = @(Get-ChildItem -LiteralPath $dest -File | Where-Object { $_.Name -ne $zipName })
 $sizeMB = [math]::Round((($files | Measure-Object Length -Sum).Sum / 1MB), 1)
 
-Write-Host ("完成：{0} 个文件，共 {1} MB" -f $files.Count, $sizeMB) -ForegroundColor Green
+Write-Host ("完成：{0} 个页面（共 {1} MB）+ 1 个 zip（{2:N0} KB）" -f $files.Count, $sizeMB, $zipKB) -ForegroundColor Green
 Write-Host "输出目录：$dest"
-Write-Host '把整个「打包版」文件夹压缩或直接拷贝出去就能用。'
+Write-Host '发朋友直接发那个 zip；自己看就用文件夹里的 index.html。'
 Write-Host ''
