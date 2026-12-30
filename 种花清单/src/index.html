@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>星布谷地 · 种花清单（48 组合 + 23 成品）</title>
+<title>星布谷地 · 种花清单（51 组合 + 24 成品）</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,7 +11,7 @@
 <header class="topbar">
   <div class="brand">
     <h1>星布谷地 · 种花清单</h1>
-    <p class="sub">13 种花 · 48 个杂交组合 · 8 行 × 6 列 · 每格 4 株（两个父本各 2 株）· 禾夏 3 / 塔法 3 / 星屿 7 · 23 种成品花</p>
+    <p class="sub">14 种花 · 51 个杂交组合 · 8 行 × 6 列 + 矮牵牛额外区 · 每格 4 株（两个父本各 2 株）· 禾夏 3 / 塔法 3 / 星屿 7 / 矮牵牛 1 · 24 种成品花</p>
   </div>
   <div class="actions">
     <button id="btn-export" class="btn">导出存档</button>
@@ -25,9 +25,9 @@
   <div class="progress">
     <div class="bar"><i id="bar-fill"></i></div>
     <div class="nums">
-      已种 <b id="stat-done">0</b> / <span id="stat-total">192</span> 株
-      <span class="dot">·</span> 种满 <b id="stat-cells">0</b> / 48 格
-      <span class="dot">·</span> 还差 <b id="stat-left">192</b> 株
+      已种 <b id="stat-done">0</b> / <span id="stat-total">204</span> 株
+      <span class="dot">·</span> 种满 <b id="stat-cells">0</b> / <span id="stat-cells-total">51</span> 格
+      <span class="dot">·</span> 还差 <b id="stat-left">204</b> 株
     </div>
   </div>
   <div class="save-state" id="save-state">进度自动保存在本机浏览器</div>
@@ -41,7 +41,7 @@
 </div>
 
 <main class="grid-wrap">
-  <div id="grid" class="grid" aria-label="48 个杂交组合的种植清单"></div>
+  <div id="grid" class="grid" aria-label="51 个杂交组合的种植清单（8×6 + 矮牵牛 3 格）"></div>
 </main>
 
 <section class="stats" id="stats">
@@ -54,7 +54,7 @@
 
 <section class="stats finals" id="finals">
   <div class="stats-head">
-    <h2>成品花速查 · 23 种</h2>
+    <h2>成品花速查 · 24 种</h2>
     <span class="hint">这些花不再当父本：长出来就种到成品区，正常采摘，褪色后铲掉重配即可</span>
   </div>
   <div id="final-list" class="final-list"></div>
@@ -62,7 +62,9 @@
 
 <footer class="foot">
   <p>勾选 = 已经把这株种下去了；一个组合要把父本 A 两株、父本 B 两株都种上，收花后再去种下一格。</p>
-  <p>成品花速查 = 23 种「只出一次、不再当原料」的最终花色；上面 48 格里它们都是「=」右边那朵，悬停能看来自哪一格。</p>
+  <p>成品花速查 = 24 种「只出一次、不再当原料」的最终花色；上面的组合里它们都是「=」右边那朵，悬停能看来自哪一格。</p>
+  <p>矮牵牛是 2026-12 新增花（任务解锁：缇卡友邻事件拿 1 包白种子，之后格连商店卖白 / 红 / 紫）。
+     它的 3 条杂交配方来自玩家攻略（GameWith 等），游戏本身没有公布，也没有大面积实测记录，种的时候留意一下对不对。</p>
   <p>进度只存在这台电脑的浏览器里（localStorage）。换电脑、清缓存、换浏览器之前，记得先「导出存档」。</p>
 </footer>
 

@@ -94,6 +94,13 @@ window.FLOWER_DATA = {
    "fill": "#fbe4e8",
    "line": "#ce949e",
    "count": 3
+  },
+  {
+   "name": "矮牵牛",
+   "region": "任务",
+   "fill": "#f7eaf7",
+   "line": "#b47cb8",
+   "count": 3
   }
  ],
  "flowers": {
@@ -618,6 +625,42 @@ window.FLOWER_DATA = {
    "sp": "月季",
    "hybrid": true,
    "quality": 2
+  },
+  "白矮牵牛": {
+   "icon": "icons/88.png",
+   "sp": "矮牵牛",
+   "hybrid": false,
+   "quality": 0
+  },
+  "红矮牵牛": {
+   "icon": "icons/89.png",
+   "sp": "矮牵牛",
+   "hybrid": false,
+   "quality": 0
+  },
+  "朝颜矮牵牛": {
+   "icon": "icons/90.png",
+   "sp": "矮牵牛",
+   "hybrid": true,
+   "quality": 1
+  },
+  "紫矮牵牛": {
+   "icon": "icons/91.png",
+   "sp": "矮牵牛",
+   "hybrid": false,
+   "quality": 0
+  },
+  "浅紫矮牵牛": {
+   "icon": "icons/92.png",
+   "sp": "矮牵牛",
+   "hybrid": true,
+   "quality": 1
+  },
+  "浅蓝矮牵牛": {
+   "icon": "icons/93.png",
+   "sp": "矮牵牛",
+   "hybrid": true,
+   "quality": 2
   }
  },
  "cells": [
@@ -1052,6 +1095,33 @@ window.FLOWER_DATA = {
    "a": "雀黄朱顶红",
    "b": "雀黄朱顶红",
    "res": "青夏朱顶红"
+  },
+  {
+   "r": 8,
+   "col": 0,
+   "sp": "矮牵牛",
+   "idx": 0,
+   "a": "白矮牵牛",
+   "b": "红矮牵牛",
+   "res": "朝颜矮牵牛"
+  },
+  {
+   "r": 8,
+   "col": 1,
+   "sp": "矮牵牛",
+   "idx": 1,
+   "a": "紫矮牵牛",
+   "b": "紫矮牵牛",
+   "res": "浅紫矮牵牛"
+  },
+  {
+   "r": 8,
+   "col": 2,
+   "sp": "矮牵牛",
+   "idx": 2,
+   "a": "朝颜矮牵牛",
+   "b": "浅紫矮牵牛",
+   "res": "浅蓝矮牵牛"
   }
  ],
  "finals": [
@@ -1215,6 +1285,13 @@ window.FLOWER_DATA = {
    "name": "青夏朱顶红",
    "fromR": 7,
    "fromCol": 5
+  },
+  {
+   "sp": "矮牵牛",
+   "idx": 2,
+   "name": "浅蓝矮牵牛",
+   "fromR": 8,
+   "fromCol": 2
   }
  ]
 };

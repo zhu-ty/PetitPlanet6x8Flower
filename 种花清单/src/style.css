@@ -228,6 +228,40 @@ html, body {
   padding-bottom: 6px;
 }
 
+/* 第 9 行（矮牵牛额外杂交区）之前的分隔标题，横跨整行 */
+.extra-sep {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  margin-top: 6px;
+  padding: 12px 2px 2px;
+  border-top: 1px dashed #d8c8ae;
+}
+
+.extra-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: .2px;
+}
+
+.extra-title em {
+  margin-left: 8px;
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--ink-3);
+  letter-spacing: 0;
+}
+
+.extra-hint {
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+
 .cell {
   --fill: #fff;
   --line: #ddd;
@@ -387,6 +421,9 @@ html, body {
 }
 
 .fname.result { color: var(--ink); font-weight: 700; }
+
+/* 5 个字以上的花色名（淡粉小丽花 / 朝颜矮牵牛…）缩一点，免得挤到隔壁 */
+.fname.long { font-size: 8.5px; letter-spacing: -.1px; }
 
 /* 完成的格子：保留品种底色，只用绿色边框 + ✓ 标识完成 */
 .cell.done {

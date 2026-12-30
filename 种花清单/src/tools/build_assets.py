@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
-"""从两张攻略原图里导出 87 个花色图标 + 生成网页用的 data.js。
+"""从两张攻略原图里导出 87 个花色图标 + 6 个矮牵牛图标（BWIKI）+ 生成网页用的 data.js。
 
 用法：在 src/tools 下运行  python build_assets.py
 依赖：pillow、numpy
 原图放在本板块的  原图/攻略原图1.png、原图/攻略原图2.png
+矮牵牛图标（2026-12 新花，攻略图里还没有）放在  原图/矮牵牛/*.png
 """
 import json
 import os
@@ -46,6 +47,20 @@ SPECIES_ICON = [
 THR = 13
 OVR = {k: dict(y=(70, 102), xs=[(25 + 45 * i - 17, 25 + 45 * i + 17) for i in range(8)])
        for k in ("紫罗兰", "大花马齿苋")}
+
+# 矮牵牛：2026-12 新花，攻略原图里没有，图标取自 BWIKI（原图/矮牵牛/<花色>.png，256px 透明底）
+PETUNIA_ICON = ["白矮牵牛", "红矮牵牛", "紫矮牵牛", "朝颜矮牵牛", "浅紫矮牵牛", "浅蓝矮牵牛"]
+PETUNIA_DIR = os.path.join(SRC_DIR, "矮牵牛")
+PETUNIA_H = 90          # 最终图标高度；页面上 chip 只有 38px，留足 2 倍
+
+
+def fit_icon(im, target_h):
+    """裁掉透明边，按比例缩到 target_h 高（矮牵牛图标自带透明底，不用抠图）"""
+    bbox = im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()
+    if bbox:
+        im = im.crop(bbox)
+    w = max(1, round(im.width * target_h / im.height))
+    return im.resize((w, target_h), Image.LANCZOS)
 
 
 def find_label_band(a):
@@ -217,10 +232,14 @@ def combos_of():
                    ("蓝白百子莲", "白百子莲", "摇蓝百子莲"), ("奶桃百子莲", "紫百子莲", "黑绒百子莲")],
         "美人蕉": [("黄美人蕉", "黄美人蕉", "炽金美人蕉"), ("红美人蕉", "橙美人蕉", "奶桃美人蕉"),
                    ("炽金美人蕉", "炽金美人蕉", "玉金美人蕉"), ("奶桃美人蕉", "玉金美人蕉", "香槟美人蕉")],
+        # 矮牵牛：3 条配方来自 GameWith 的花卉攻略（2026-12），暂无玩家实测记录
+        "矮牵牛": [("白矮牵牛", "红矮牵牛", "朝颜矮牵牛"),
+                   ("紫矮牵牛", "紫矮牵牛", "浅紫矮牵牛"),
+                   ("朝颜矮牵牛", "浅紫矮牵牛", "浅蓝矮牵牛")],
     }
     # 按排布图里的阅读顺序（第 1 列开始）排列，统计区也跟着这个顺序
     order = ["小丽花", "风铃草", "冰凌花", "百子莲", "紫罗兰", "大花马齿苋",
-             "美人蕉", "百合花", "帝王花", "向日葵", "朱顶红", "雏菊", "月季"]
+             "美人蕉", "百合花", "帝王花", "向日葵", "朱顶红", "雏菊", "月季", "矮牵牛"]
     return {k: d[k] for k in order}
 
 
@@ -238,6 +257,7 @@ SPECIES_STYLE = {
     "朱顶红": ("#fbe3dc", "#d09482"),
     "雏菊": ("#fbf0d2", "#c8ac68"),
     "月季": ("#fbe4e8", "#ce949e"),
+    "矮牵牛": ("#f7eaf7", "#b47cb8"),
 }
 
 # 三种花所属区域（禾夏 / 塔法 是常驻商店，星屿是星海探索旅行带回来的 7 种）
@@ -246,6 +266,7 @@ REGION = {
     "向日葵": "塔法", "帝王花": "塔法", "朱顶红": "塔法",
     "小丽花": "星屿", "风铃草": "星屿", "紫罗兰": "星屿", "大花马齿苋": "星屿",
     "冰凌花": "星屿", "百子莲": "星屿", "美人蕉": "星屿",
+    "矮牵牛": "任务",
 }
 
 # 成品花速查：只列“不再当父本”的最终产物（当前 23 个）。
@@ -258,6 +279,7 @@ FINAL_ORDER = [
     ("大花马齿苋", 1), ("大花马齿苋", 3), ("大花马齿苋", 4),
     ("百合花", 0), ("百合花", 2), ("雏菊", 2), ("月季", 1), ("月季", 2),
     ("帝王花", 0), ("帝王花", 2), ("向日葵", 2), ("朱顶红", 0), ("朱顶红", 2),
+    ("矮牵牛", 2),
 ]
 
 GRID = [
@@ -271,6 +293,9 @@ GRID = [
     [("百子莲", 2), ("百子莲", 3), ("雏菊", 2), ("月季", 2), ("向日葵", 2), ("朱顶红", 2)],
 ]
 
+# 6×8 布局之外的新花：矮牵牛 3 个组合，横向排在最后（r = len(GRID)），不动原来的 48 格
+EXTRA = [("矮牵牛", 0), ("矮牵牛", 1), ("矮牵牛", 2)]
+
 
 def main():
     # 1. 抠图标
@@ -281,6 +306,13 @@ def main():
             if ic is None:
                 raise RuntimeError("图标缺失：" + n)
             icons[n] = ic
+
+    # 1b. 矮牵牛图标（BWIKI 原图，透明底，等比缩小即可）
+    for n in PETUNIA_ICON:
+        p = os.path.join(PETUNIA_DIR, n + ".png")
+        if not os.path.exists(p):
+            raise RuntimeError("矮牵牛图标缺失：" + p)
+        icons[n] = fit_icon(Image.open(p).convert("RGBA"), PETUNIA_H)
 
     # 2. 统一 2 倍尺寸导出
     os.makedirs(ICON_DIR, exist_ok=True)
@@ -314,7 +346,8 @@ def main():
     flowers = {}
     for i, n in enumerate(order, 1):
         ic = icons[n]
-        big = ic.resize((ic.width * 2, ic.height * 2), Image.LANCZOS)
+        # 攻略图抠出来的图标都是小图，统一放大 2 倍；矮牵牛已经是目标尺寸
+        big = ic if n in PETUNIA_ICON else ic.resize((ic.width * 2, ic.height * 2), Image.LANCZOS)
         fn = f"{i}.png"
         big.save(os.path.join(ICON_DIR, fn), optimize=True)
         flowers[n] = {"icon": f"icons/{fn}", "sp": None, "hybrid": n in hybrid,
@@ -331,6 +364,12 @@ def main():
             a, b, cc = combos[sp][idx]
             cells.append({"r": r, "col": c, "sp": sp, "idx": idx,
                           "a": a, "b": b, "res": cc})
+
+    # 额外区（矮牵牛）接在第 8 行下面，保持横向排列，不改动原来的 8×6
+    for c, (sp, idx) in enumerate(EXTRA):
+        a, b, cc = combos[sp][idx]
+        cells.append({"r": len(GRID), "col": c, "sp": sp, "idx": idx,
+                      "a": a, "b": b, "res": cc})
 
     # 最终产物 = 从没被当作父本用过的花色；它们的格子种完就不用再留种了
     used = set()
@@ -356,7 +395,7 @@ def main():
     species = [{"name": sp, "region": REGION[sp], "fill": SPECIES_STYLE[sp][0], "line": SPECIES_STYLE[sp][1],
                 "count": len(combos[sp])} for sp in combos]
 
-    data = {"version": 1, "rows": 8, "cols": 6,
+    data = {"version": 1, "rows": len(GRID), "cols": 6,
             "species": species, "flowers": flowers, "cells": cells, "finals": final_cells}
     js = "/* 由 tools/build_assets.py 自动生成，请勿手改 */\nwindow.FLOWER_DATA = " + \
          json.dumps(data, ensure_ascii=False, indent=1) + ";\n"

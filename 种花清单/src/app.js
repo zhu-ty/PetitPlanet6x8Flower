@@ -12,6 +12,9 @@
   const FLOWERS = D.flowers;
   const SPECIES = new Map(D.species.map(s => [s.name, s]));
   const TOTAL_PLANTS = CELLS.length * 4;
+  // 第 8 行之后是「额外杂交区」（2026-12 新增的矮牵牛），不改动原来的 8×6
+  const EXTRA_FROM = D.rows || 8;
+  const EXTRA_CELLS = CELLS.filter(c => c.r >= EXTRA_FROM);
 
   // 稀有度：0 白（基础色，不退化）、1 蓝、2 紫、3 金
   const QNAME = ['白', '蓝', '紫', '金'];
@@ -23,6 +26,7 @@
   const barEl = document.getElementById('bar-fill');
   const doneEl = document.getElementById('stat-done');
   const cellsEl = document.getElementById('stat-cells');
+  const cellsTotalEl = document.getElementById('stat-cells-total');
   const leftEl = document.getElementById('stat-left');
   const totalEl = document.getElementById('stat-total');
   const saveEl = document.getElementById('save-state');
@@ -82,7 +86,7 @@
       (final ? '<span class="final-tag">成</span>' : '') +
       '</div>' +
       '<div class="cbs' + (isResult ? ' placeholder' : '') + '"></div>' +
-      '<div class="fname' + (isResult ? ' result' : '') + '">' + name + '</div>' +
+      '<div class="fname' + (isResult ? ' result' : '') + (name.length >= 5 ? ' long' : '') + '">' + name + '</div>' +
       '</div>'
     );
   }
@@ -113,7 +117,24 @@
   }
 
   function buildGrid() {
-    gridEl.innerHTML = CELLS.map(cellHTML).join('');
+    let html = '';
+    let sepDone = false;
+    CELLS.forEach(cell => {
+      if (!sepDone && EXTRA_CELLS.length && cell.r >= EXTRA_FROM) {
+        sepDone = true;
+        const sps = Array.from(new Set(EXTRA_CELLS.map(c => c.sp)));
+        html +=
+          '<div class="extra-sep">' +
+          '<span class="extra-title">' + (sps.length === 1 ? sps[0] + ' · ' : '') + '额外杂交区' +
+          '<em>新花 · ' + EXTRA_CELLS.length + ' 个组合 · 排在 6×8 布局下面，不动原来的格子</em></span>' +
+          '<span class="extra-hint">' +
+          EXTRA_CELLS.map(c => c.a + ' + ' + c.b + ' → ' + c.res).join('　·　') +
+          '（配方来自玩家攻略，游戏未公布）</span>' +
+          '</div>';
+      }
+      html += cellHTML(cell);
+    });
+    gridEl.innerHTML = html;
   }
 
   /* ---------- 勾选框（建一次，事件挂网格上） ---------- */
@@ -198,6 +219,7 @@
     cellsEl.textContent = cells;
     leftEl.textContent = TOTAL_PLANTS - plants;
     totalEl.textContent = TOTAL_PLANTS;
+    if (cellsTotalEl) cellsTotalEl.textContent = CELLS.length;
     barEl.style.width = (plants / TOTAL_PLANTS * 100).toFixed(1) + '%';
     paintShortfall();
   }
