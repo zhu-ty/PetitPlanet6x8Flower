@@ -129,7 +129,7 @@
           '<em>新花 · ' + EXTRA_CELLS.length + ' 个组合 · 排在 6×8 布局下面，不动原来的格子</em></span>' +
           '<span class="extra-hint">' +
           EXTRA_CELLS.map(c => c.a + ' + ' + c.b + ' → ' + c.res).join('　·　') +
-          '（配方来自玩家攻略，游戏未公布）</span>' +
+          '（玩家整理，游戏未公布，暂无实测）</span>' +
           '</div>';
       }
       html += cellHTML(cell);
